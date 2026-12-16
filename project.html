@@ -1,9 +1,1 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>課堂投影</title><body style="font:24px system-ui;padding:8%">正在載入投影…
-<script>(async()=>{try{
-const h=location.hash.slice(1);
-if(!/^[a-f0-9]{64}$/.test(h))throw Error()
-const k=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
-const d=new Uint8Array(await (await fetch('deck.bin',{cache:'no-store'})).arrayBuffer())
-const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))
-document.open();document.write(new TextDecoder().decode(data));document.close()
-}catch{document.body.textContent='無法開啟投影。請核對網絡及完整教師連結。'}})()</script>
+<!doctype html><meta charset="utf-8"><script>location.replace("./t/")</script><a href="./t/">教師投影</a>

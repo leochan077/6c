@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教師投影｜網站導覽</title>
+<style>body{display:grid;place-items:center;margin:0;min-height:100vh;background:#f8efd9;color:#174838;font:18px/1.6 "Microsoft JhengHei",sans-serif}form{background:#fffdf7;border:3px solid;padding:32px;width:min(380px,70vw);box-shadow:7px 7px #a43631}b{color:#a43631}h1{margin:8px 0 24px}input,button{font:inherit;padding:10px;width:100%;box-sizing:border-box;margin:8px 0;border:2px solid #174838}button{background:#174838;color:white;cursor:pointer}p{color:#a43631;margin:0}</style>
+<form><b>高三 C　／　教師投影</b><h1>網站導覽設計與實作</h1><label>教師密碼<input type=password required autocomplete=off autocapitalize=none autofocus></label><button>開啟投影 →</button><p role=status></p></form>
+<script>
+document.querySelector('form').onsubmit=async function(e){
+e.preventDefault();const f=this.querySelector('input'),b=this.querySelector('button'),msg=this.querySelector('p')
+if(b.disabled)return
+b.disabled=true;msg.textContent='正在開啟…'
+let loaded=false
+try{
+const r=await fetch('../deck.bin',{cache:'no-store'})
+if(!r.ok)throw Error()
+const d=new Uint8Array(await r.arrayBuffer())
+const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(f.value.trim()),'PBKDF2',false,['deriveKey'])
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt'])
+loaded=true
+const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))
+f.value='';document.open();document.write(new TextDecoder().decode(data));document.close()
+}catch{msg.textContent=loaded?'密碼不正確，請再試。':'載入失敗，請檢查網絡後再試。';b.disabled=false;f.select()}
+}
+</script></html>
