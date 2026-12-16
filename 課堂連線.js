@@ -112,7 +112,7 @@ const LIVE_TEXT = {
 };
 
 /* 答案及統計（投影網頁和課堂數據頁共用） */
-const KEY_ANS = {A: 'about.html', q1: 'C', q2: 'D'};
+const KEY_ANS = {A: 'about.html', q1: 'C', q2: 'A'};
 const A_OPTS = ['學校介紹', 'about', 'about.html', 'index.html'];
 const LiveStat = {
   list(t, part) {
@@ -136,7 +136,7 @@ const LiveStat = {
     return {n: r.length, ok: dist[KEY_ANS.A], dist};
   },
   C(t) {
-    const r = this.list(t, 'C'), q1 = {A: 0, B: 0, C: 0, D: 0}, q2 = {A: 0, B: 0, C: 0, D: 0};
+    const r = this.list(t, 'C').filter(([, answer]) => answer.quizVersion === 2), q1 = {A: 0, B: 0, C: 0}, q2 = {A: 0, B: 0, C: 0};
     let both = 0;
     r.forEach(([, x]) => {
       if (x.q1 in q1) q1[x.q1]++;
