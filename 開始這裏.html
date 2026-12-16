@@ -3767,6 +3767,20 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 .recapList li:before{content:counter(sum);background:#123d6b;color:#fff;text-align:center;font-size:24px;font-weight:bold;transform:rotate(-4deg)}
 .recapList p{margin:0;color:#8b331e}.recapList strong{color:#12533c}
 @media(max-width:860px){#pages .testPanel,.recapList li{grid-template-columns:1fr;font-size:17px}.testRoute li{padding:5px}.recapList li:before{width:40px}#pages [data-leaf="2"] .azSchool{overflow-x:auto}#pages [data-leaf="2"] .azMenuCrop{min-width:760px}}
+</style><style>
+/* One local cue, rendered outside the scaled projection. */
+#lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
+#lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box}
+#lessonCue[hidden]{display:none!important}
+#lessonCue::before{content:"";position:absolute;inset:-3px;border:2px solid #e6930b;border-radius:5px;box-shadow:0 0 0 1px #fff7d3,0 0 0 2px #102c5350}
+#lessonCue[data-kind="read"]::before{display:none}
+#lessonCue[data-kind="error"]::before{border-color:#bc3927}
+#lessonCue .cueStem{position:absolute;display:block;width:var(--size);height:var(--size);transform:rotate(var(--angle));transform-origin:center}
+#lessonCue .cueStem svg{display:block!important;overflow:visible;width:100%!important;height:100%!important;filter:drop-shadow(-1px 2px 0 #09284966);animation:cuePoint .86s ease-in-out 4}
+#lessonCue[data-kind="error"] path.cueFace{fill:#ff9168}
+@keyframes cuePoint{0%,100%{transform:translateX(0)}48%{transform:translateX(-12%)}}
+@media(prefers-reduced-motion:reduce){#lessonCue .cueStem svg{animation:none!important}}
+@media print{#lessonCue{display:none!important}}
 </style></head>
 <body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
 
@@ -5046,7 +5060,7 @@ function studio(step,root,teacher){
  frame.onload=()=>{
   const doc=frame.contentDocument;if(!doc?.body)return;
   const style=doc.createElement('style');
-  style.textContent='body{margin:12px!important;padding:0 4px!important;font-size:17px!important}body a{display:inline-block;margin:0 6px 2px 0}nav{width:fit-content}a.stepLink{box-shadow:0 0 0 3px #c28a17;outline-offset:3px}a:focus-visible{outline:3px solid #b53220}'+(n===11?'nav{outline:3px dashed #b13b27;outline-offset:3px}nav+ p{margin-top:14px!important}':'')+'@media(prefers-reduced-motion:no-preference){@keyframes pulseLink{50%{box-shadow:0 0 0 6px #ffcf52}}a.stepLink{animation:pulseLink 1s 2}nav{animation:scopeIn .6s ease-out}@keyframes scopeIn{from{outline-offset:13px;opacity:.5}}}';
+  style.textContent='body{margin:12px!important;padding:0 4px!important;'+(n===11?'':'margin-top:34px!important;')+'font-size:17px!important}body a{display:inline-block;margin:0 6px 2px 0}nav{width:fit-content}a.stepLink{box-shadow:0 0 0 3px #c28a17;outline-offset:3px}a:focus-visible{outline:3px solid #b53220}'+(n===11?'nav{outline:3px dashed #b13b27;outline-offset:3px}nav+ p{margin-top:14px!important}':'')+'@media(prefers-reduced-motion:no-preference){@keyframes pulseLink{50%{box-shadow:0 0 0 6px #ffcf52}}a.stepLink{animation:pulseLink 1s 2}nav{animation:scopeIn .6s ease-out}@keyframes scopeIn{from{outline-offset:13px;opacity:.5}}}';
   doc.head.append(style);markPreview();
   doc.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a)return;e.preventDefault();
@@ -5212,9 +5226,10 @@ function studio(step,root,teacher){
     const advance=btn(end,n===10?'提高':'拓展',()=>go(n));
     advance.disabled=!z.b||!rec.b;advance.append(icon('turn'))
    }
-   if(n>10&&(!z.b||!rec.b)&&p.ready)btn(end,'回第 10 頁記錄',()=>go(9));
+   if(n>10&&(!z.b||!rec.b)&&p.ready)btn(end,'回第 10 頁記錄',()=>go(9)).dataset.needBase='yes';
   }
   if(student)btn(end,rec.help?'取消求助':'需要協助',async()=>{await save('P/'+sk(me),{help:!rec.help,t:Date.now()},null,'',true);status()},'askHelp').setAttribute('aria-pressed',String(!!rec.help));
+  root.dataset.hintStep=n===9?(ok?(at===2?'compare':'preview'):'edit'):!ok?'edit':n===11?(needsStyle?'scope':'finish'):missing?'preview':'finish';
   markPreview();restore?.()
  }
  function draw(i){
@@ -5277,7 +5292,7 @@ function personalTest(root){
    edit.textContent=part.issue?'修正這一頁':'修改選單';
    frame.onload=()=>{
      const doc=frame.contentDocument;if(!doc?.body)return;
-     const style=doc.createElement('style');style.textContent='body{margin:16px!important;font-size:18px!important;padding:0!important}a{display:inline-block;padding:5px}a:focus-visible{outline:3px solid #c23b18}';doc.head.append(style);
+     const style=doc.createElement('style');style.textContent='body{margin:34px 16px 16px!important;font-size:18px!important;padding:0!important}a{display:inline-block;padding:5px}a:focus-visible{outline:3px solid #c23b18}';doc.head.append(style);
      doc.addEventListener('click',e=>{
        const link=e.target.closest('a');if(!link)return;e.preventDefault();
        const dest=files.indexOf(link.getAttribute('href')),label=link.textContent.trim();
@@ -5345,7 +5360,7 @@ function setupRepair8(){
  function init(){
   phase='start';source=home;
   menus={[home]:[home,school,broken],[school]:[home,school,broken],[events]:originalMenu.slice()};
-  input.value=broken;
+  input.value=broken;input.dataset.dirty='';
   clearPreview();
  }
  init();
@@ -5429,7 +5444,7 @@ function setupRepair8(){
   }
   say('請修正「'+D.titles[source]+'」的連結，再按「套用並測試」。');
  }
- function applyChange(){
+ function applyChange(){input.dataset.dirty='error';
   if(phase!=='repair')return;
   const raw=input.value, name=raw.trim();
   if(!name||name!==raw||!/^[-.a-zA-Z0-9_一-鿿]+$/.test(name)){
@@ -5452,7 +5467,7 @@ function setupRepair8(){
  });
  input.addEventListener('click',()=>{if(phase==='repair')mark(2)});
  input.addEventListener('input',()=>{
-  if(phase==='repair'){mark(2);say('按「套用並測試」，核對開啟的頁面。')}
+  if(phase==='repair'){input.dataset.dirty='yes';mark(2);say('按「套用並測試」，核對開啟的頁面。')}
  });
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();applyChange()}});
  apply.onclick=applyChange;
@@ -5826,7 +5841,7 @@ function checkExport(){
    b.dataset.good=ok[k];
    b.querySelector('b').textContent=ok[k]?(liveOK()?'已送到老師 ✓':'已記錄 ✓'):k===1&&mine('P')?.b&&!sentW?'未送出':changed(['A','P','C'][k])?'有改動':'返回檢查'
  });
- const live=liveOK(),left=unsent(); $('#expectZip').textContent=!live?(HAS_LIVE&&lessonNetwork()==='connecting'?'連線中…':'未能連線：請下載 ZIP'):left.length?'未送出：'+left.join('、'):'✓ 已全部送到老師'; $('#expectZip').dataset.good=live&&!left.length; $('#exportLocal').textContent=live?'另存一份 ZIP（可選）':'下載作品 ZIP'; if(!live&&!hasExported&&picked('q1')&&picked('q2'))finishHint('保留本頁，再按「下載作品 ZIP」。');else if(!ok[2])finishHint('完成兩題後按「'+$('[data-submit=C]').textContent+'」。'); else if(!hasExported||$('#exportNote').textContent.startsWith('請回第 15 頁'))$('#exportNote').textContent=!live?'暫時連不上老師的電腦。請下載 ZIP，課後交回。':left.length?'按上方「返回檢查」，完成後再回到這頁。':'老師已收到你的作答和作品，不用另外交功課，可以關閉分頁。'
+ const live=liveOK(),left=unsent(); $('#expectZip').textContent=!live?(HAS_LIVE&&lessonNetwork()==='connecting'?'連線中…':'未能連線：請下載 ZIP'):left.length?'未送出：'+left.join('、'):'✓ 已全部送到老師'; $('#expectZip').dataset.good=live&&!left.length; $('#exportLocal').dataset.required=!live&&!hasExported?'yes':'no';$('#exportLocal').textContent=live?'另存一份 ZIP（可選）':'下載作品 ZIP'; if(!live&&!hasExported&&picked('q1')&&picked('q2'))finishHint('保留本頁，再按「下載作品 ZIP」。');else if(!ok[2])finishHint('完成兩題後按「'+$('[data-submit=C]').textContent+'」。'); else if(!hasExported||$('#exportNote').textContent.startsWith('請回第 15 頁'))$('#exportNote').textContent=!live?'暫時連不上老師的電腦。請下載 ZIP，課後交回。':left.length?'按上方「返回檢查」，完成後再回到這頁。':'老師已收到你的作答和作品，不用另外交功課，可以關閉分頁。'
 }
 ENTER[LAST]=()=>{checkExport();saveWork()};
 $$('.checks16 button').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.back)-1)));
@@ -5847,7 +5862,7 @@ $('#exportLocal').addEventListener('click',()=>{
  const evidence=proofSummary();
  rows.push('第 13 頁另試路線　'+evidence.personal+'/3','基礎核對　'+(evidence.first==='pass'?'首次正確':evidence.first==='retry'?(P.b?'修正後完成':'待修正'):'未核對')+'　試走 '+evidence.tests+'/3','曾出錯　'+(evidence.errors.join('、')||'無紀錄'),'已比較樣式及解釋　'+(evidence.css?'是':'否'));
  items.push(['作答紀錄.txt','\ufeff'+rows.join('\r\n')],['原始輸入.txt','\ufeff'+src]);
- const l=document.createElement('a');l.download='網站導覽_'+me+'號.zip';l.href=URL.createObjectURL(makeArchive(items));l.click();hasExported=true;exportSig=workSig();setTimeout(()=>URL.revokeObjectURL(l.href),4000);
+ const l=document.createElement('a');l.download='網站導覽_'+me+'號.zip';l.href=URL.createObjectURL(makeArchive(items));l.click();hasExported=true;$('#exportLocal').dataset.required='no';exportSig=workSig();setTimeout(()=>URL.revokeObjectURL(l.href),4000);
  $('#exportNote').textContent=liveOK()?'已另存「'+l.download+'」。老師已收到記錄，不用交回。':'請確認已下載「'+l.download+'」，課後交回。'
 });
 const hashPage = () => {
@@ -5895,4 +5910,198 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
 
 
 <script>
- </script></body></html>
+ </script><script>
+/* Guidance mirrors the current task. Never change focus, answers, or completion. */
+(()=>{
+ const doc=document,one=(s,root=doc)=>root.querySelector(s),teacher=!!one('#stage');
+ const cue=doc.createElement('div');
+ cue.hidden=true;cue.id='lessonCue';cue.setAttribute('aria-hidden','true');
+ cue.innerHTML='<div class="cueStem"><svg viewBox="0 0 40 40" focusable="false"><path d="M3 13H18V4L38 20 18 36V27H3Z" stroke="white" stroke-linejoin="round" stroke-width="5" fill="white"/><path class="cueFace" d="M3 13H18V4L38 20 18 36V27H3Z" stroke="#0b2e55" stroke-linejoin="round" stroke-width="3" fill="#ffcb39"/><path d="M7 17H22V12L28 17" stroke="#fff4ad" stroke-width="2.7" fill="none"/></svg></div>';
+ const stem=cue.firstChild,graphic=stem.firstChild;
+ const visible=e=>!!e&&!!e.getClientRects().length&&!e.closest('[hidden],[inert]')&&getComputedStyle(e).visibility==='visible';
+ const pick=(el,kind='read',key='')=>el&&{el,kind,key};
+ function question(q,n){
+   if(teacher){
+     const block=q(n===8?'#q6':'#q11');
+     if(block.matches('.revealed'))return null;
+     const button=q('[data-act^=reveal]');
+     if(button?.disabled&&visible(one('#bAnalysis')))return pick(one('#bAnalysis'),'action');
+     return pick(q(n===8?'.qtext':'.exitRecap'));
+   }
+   const part=q('.part'),badge=q('.badge')?.textContent||'';
+   if(part.matches('.locked'))return pick(q('.lockmsg'));
+   if(/已提交|已記錄|已截止|答對|解說|暫存中|傳送中/.test(badge)){
+     if(n===8)return null;
+     const gap=q('.checks16 [data-good=false]');
+     if(gap)return pick(gap,'error');
+     return pick(q('#exportLocal[data-required=yes]'),'action');
+   }
+   for(const row of part.querySelectorAll('.opts')){
+     if(!row.querySelector('input:checked'))return pick(row.parentNode.querySelector('.qtext'));
+   }
+   return pick(q('[data-submit]:enabled'),'action');
+ }
+ function previewLink(frame,file,label){
+   const links=frame?.contentDocument?.querySelectorAll('a[href]:not(p a)')||[];
+   const dest=[...links].find(a=>file?a.getAttribute('href')===file:label?a.textContent.trim()===label:a.classList.contains('stepLink'));
+   return pick(dest,'action');
+ }
+ function studio(q,n){
+   const box=q('.studioNew'),step=box.dataset.hintStep;
+   const add=q('.addPage button'),act=q('.labStep button.accent');
+   if(add||act)return pick(add||act,'action');
+   if(q('.labStep button'))return pick(q('.labStep>span'));
+   if(step==='finish'){
+     const ready=q('.confirmWork:enabled');
+     return ready?pick(ready,'action'):pick(q('[data-need-base]'),'action');
+   }
+   if(step==='compare')return pick(q('.labStep span'));
+   if(step==='preview'){
+     const frame=q('.duoNew iframe');
+     return previewLink(frame,n===9?'events.html':null)||pick(q('.labStep span'));
+   }
+   if(n===9){
+     const field=q('input.fieldNext');
+     if(teacher&&q('.demoCell:enabled'))return pick(q('.demoCell'),'action',field?.dataset.idx);
+     if(field)return pick(field,field.matches('.fieldError')?'error':'action');
+     return pick(q('.labStep span'));
+   }
+   if(q('.copySite:enabled'))return pick(q('.copySite'),'action');
+   if(q('.msgNew.trouble'))return pick(q('.msgNew.trouble'),'error');
+   return pick(q('.azNumbers .fault')||q('.codeNew textarea'),'action');
+ }
+ function choose(sc,n,modal){
+   const q=s=>one(s,sc);
+   if(modal){
+     if(modal.id==='classAnalysis'){
+       const btn=one('#analysisAct',modal);
+       return visible(btn)&&btn.matches(':enabled')&&!btn.textContent.includes('揭答')?pick(btn,'action'):pick(one('#analysisNext',modal));
+     }
+     if(modal.classList.contains('popNew')&&q('.studioNew[data-hint-step="preview"]'))return previewLink(one('iframe',modal),n===9?'events.html':null);
+     if(modal.id==='questions4'){
+       if(teacher)return pick(one('.q:not(:has(.shown))>button',modal)||one(':scope>button',modal),'action');
+       return one('.choices.solved',modal)?pick(one(':scope>button',modal),'action'):pick(one('.qbox',modal));
+     }
+     if(modal.matches('#taskThree,#mission4'))return pick(one('button',modal),'action');
+     return null;
+   }
+   if(teacher&&['#menu','#notes','#help'].some(s=>visible(one(s))))return null;
+   if(q('.wide5'))return null;
+   switch(n){
+    case 1:
+      if(teacher)return pick(visible(q('.coverUrl'))?q('.coverUrl'):q('.lead'));
+      if(!visible(q('#num')))return pick(q('#waitMsg'));
+      return pick(Number.isInteger(+q('#num').value)&&+q('#num').value>=1&&+q('#num').value<=50?q('#goBtn'):q('#num'),'action');
+    case 2:return pick(q('.schoolBtn'),'action');
+    case 3:return pick(sc.matches('.azAtGoal')?q('.discussThree'):q('.siteTools3 strong'), 'read',q('.azTravel ol').childElementCount);
+    case 4:{
+      const ask=q('.controls45 .azReady');
+      if(ask)return q('#q4b.solved,.q .shown')?pick(q('#firstRouteCard p')):pick(ask,'action');
+      const panel=[...sc.querySelectorAll('.duelSite:not(.found5)')].find(visible);
+      return pick(panel?.querySelector('.siteTools3 strong')||q('.task'));
+    }
+    case 5:return q('.azItinerary li:not(.azSeen)')?previewLink(q('#productFrame'),q('.azItinerary li:not(.azSeen) code')?.textContent):pick(q('#azGuideHint'));
+    case 6:
+      if(teacher)return pick(q('.play6'),'action',q('.road6').dataset.shot);
+      return q('#keys5 li.cur')?pick(q('.task'),'read',q('#ask5').textContent):null;
+    case 7:{
+      if(sc.dataset.phase==='done')return pick(q('#cueFix8'));
+      if(sc.dataset.phase==='start'){
+        const frame=q('.preview8 iframe');
+        return pick(frame.contentDocument?.querySelector('nav a:last-child'),'action')||pick(q('#cueFix8'));
+      }
+      const field=q('#fileFix8');
+      if(field.dataset.dirty==='yes'&&field.value.trim()&&(/\.html$/i.test(field.value.trim())||doc.activeElement!==field))return pick(q('#apply8'),'action');
+      if(field.dataset.dirty==='error')return pick(field,'error');
+      return field.dataset.dirty==='yes'||q('[data-read8][aria-pressed=true]')||doc.activeElement===field?pick(field,'action'):pick(q('.winList8'),'action');
+    }
+    case 8:case 15:return question(q,n);
+    case 9:case 10:case 11:case 12:return studio(q,n);
+    case 13:
+      if(q('.testPanel .warn'))return pick(q('.testPanel .warn'),'error');
+      return q('.testRoute .next')?(previewLink(q('.testSite iframe'),null,q('.testRoute .next').textContent.split('→').pop().trim())||pick(q('.editCheck'),'action')):null;
+    case 14:return teacher?pick(q('.rules li:not(.shown)'),'action'):pick(q('.summaryQ'));
+   }
+ }
+ // Use viewport coordinates, including the projection scale and any inner preview zoom.
+ function bounds(el){
+   const r=el.getBoundingClientRect(),fr=el.ownerDocument.defaultView.frameElement;
+   if(!fr)return r;
+   const f=fr.getBoundingClientRect(),sx=f.width/fr.offsetWidth,sy=f.height/fr.offsetHeight;
+   if(r.bottom>fr.clientHeight+1||r.top<0||r.right>fr.clientWidth+1||r.left<0)return null;
+   return new DOMRect(f.x+(fr.clientLeft+r.left)*sx,f.y+(fr.clientTop+r.top)*sy,r.width*sx,r.height*sy);
+ }
+ // Prefer a free margin next to the target. Protect adjacent text and controls.
+ function place(el,r,read){
+   const small=innerWidth<700,normal=small?22:Math.max(27,Math.min(38,Math.round(innerWidth/39)));
+   const root=el.ownerDocument,fr=root.defaultView.frameElement;
+   const obstacles=[],walker=root.createTreeWalker(fr?root.body:el.closest('dialog,section')||el.parentElement,NodeFilter.SHOW_TEXT);
+   const range=root.createRange();
+   while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(!node.data.trim()||el.contains(node)||node.parentElement.closest('style,script,#lessonCue'))continue;
+    range.selectNodeContents(node);
+    for(const b of range.getClientRects()){
+     if(!fr&&(b.bottom<r.top-60||b.top>r.bottom+60||b.right<r.left-60||b.left>r.right+60))continue;
+     obstacles.push(fr?bounds(node.parentElement):b);
+    }
+   }
+   const d=fr?fr.getBoundingClientRect():null;
+   for(const size of [normal,Math.round(normal*.72),16]){
+    const gap=size*.5+(read?2:5),mid=r.left+Math.min(r.width*.5,36);
+    const choices=[[r.left-gap,r.top+r.height/2,0],[r.right+gap,r.top+r.height/2,180],
+     [mid,r.top-gap,90],[mid,r.bottom+gap,-90],[r.left+r.width*.5,r.top-gap,90],[r.left+r.width*.5,r.bottom+gap,-90]];
+
+    for(const [x,y,a] of choices){
+     const pad=size*.57;
+     if(x-pad<1||y-pad<1||x+pad>innerWidth-1||y+pad>innerHeight-1)continue;
+     if(d&&(x-pad<d.left||x+pad>d.right||y-pad<d.top||y+pad>d.bottom))continue;
+     if(obstacles.some(b=>b&&b.width&&b.height&&b.right>x-pad&&b.left<x+pad&&b.bottom>y-pad&&b.top<y+pad))continue;
+     const hit=doc.elementFromPoint(x,y);
+     if(hit?.closest('button,input,textarea,select,a,[role=button],svg,img')||(!d&&hit?.matches('iframe')))continue;
+     return [x-size/2-r.left,y-size/2-r.top,a,size];
+    }
+   }
+   return null;
+ }
+ let last='',layout='',raf=0;
+ function hide(){cue.hidden=true;last=layout=''}
+ function paint(){
+   raf=0;
+   const sc=one('section[data-leaf].on'),n=Number(sc?.dataset.leaf);
+   if(!n)return hide();
+   const modal=one('dialog[open]'),target=choose(sc,n,modal);
+   if(!target||!visible(target.el))return hide();
+   const {el,kind,key}=target;
+   const r=bounds(el);
+   if(!r||r.width<1||r.height<1||r.top<0||r.top>innerHeight-8||r.left<0||r.left>=innerWidth)return hide();
+   const id=[n,modal?.id,kind,key,el.id||el.className,el.getAttribute('aria-label'),el.dataset.idx,
+     el.parentElement&&[...el.parentElement.children].indexOf(el),kind==='error'?'':el.innerText?.slice(0,28)].join('|');
+   const box=[id,r.left,r.top,r.width,r.height,innerWidth,innerHeight].join(':');
+   if(layout===box&&!cue.hidden&&cue.isConnected)return;
+   const coord=place(el,r,kind==='read');
+   const host=modal||doc.body;
+   if(cue.parentElement!==host)host.append(cue);
+   cue.dataset.kind=kind==='read'&&!coord?'action':kind;
+   Object.assign(cue.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+   stem.style.display=coord?'block':'none';
+   if(coord){
+    const [x,y,a,size]=coord;
+    stem.style.left=x+'px';stem.style.top=y+'px';
+    stem.style.setProperty('--size',size+'px');stem.style.setProperty('--angle',a+'deg');
+   }
+   cue.hidden=false;
+   if(id!==last){for(const anim of graphic.getAnimations())anim.currentTime=0}
+   last=id;layout=box;
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
+ const watch=new MutationObserver(list=>{
+   if(list.some(m=>m.target!==cue&&!cue.contains(m.target)))schedule();
+ });
+ watch.observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','disabled','open','aria-pressed','data-hint-step','data-phase','data-required','data-good','data-dirty','data-shot']});
+ for(const name of ['input','click','change','focusin','focusout','scroll','close','transitionend','animationend'])doc.addEventListener(name,schedule,true);
+ doc.addEventListener('load',e=>{if(e.target.matches?.('iframe')){e.target.contentDocument?.addEventListener('scroll',schedule,{passive:true});schedule()}},true);
+ window.addEventListener('resize',schedule);window.addEventListener('pageshow',schedule);
+ doc.fonts?.ready.then(schedule);schedule();
+})();
+</script></body></html>
