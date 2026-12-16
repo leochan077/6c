@@ -2244,8 +2244,61 @@ body.earlyLesson :is(#quest,#qcountBox),body:has(.cover.on) :is(#who,.brand,.cov
 .screen .studioNew[data-lesson="12"] .codeNew textarea{font-size:18px}
 .studioNew .confirmWork:disabled{opacity:1;color:#4e534b;background:#fcf2da}
 </style>
-</head>
-<body>
+<style id="finishLesson">/* The comic stage and student workbook share controls, focus and reading contrast. */
+:root{--lesson-ink:#133d35;--lesson-board:#173f37;--lesson-paper:#fffaf0;--lesson-gold:#f6d48b;--lesson-red:#9e3020;--lesson-line:#c2d3c5;--lesson-soft:#ebf2e9;--lesson-clear:transparent}
+html,body{overflow-x:clip}
+:where(h1,h2,h3){overflow-wrap:break-word;min-width:0}
+::selection{background:var(--lesson-gold);color:var(--lesson-ink)}
+:where(input,textarea){caret-color:currentColor}
+:where(button,a,input,summary,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--lesson-red)!important;outline-offset:2px;box-shadow:0 0 0 6px var(--lesson-paper)!important}
+#stage :is(.chip,.nb):focus-visible,.hud a:focus-visible,#classAnalysis header button:focus-visible,.pager button:focus-visible{outline:3px solid var(--lesson-gold)!important;outline-offset:2px;box-shadow:none!important}
+#stage :is(.chip,.nb),.pager :is(.dot,.nb),.studioNew :is(.tabsNew,.toolsNew,.labStep,.endNew,.barNew) button,.pg :is(.ch,.btn){transition:background-color .14s,color .14s,border-color .14s;touch-action:manipulation}
+#stage .chip{min-height:37px;align-items:center;padding:3px 11px;letter-spacing:normal}
+#stage .chip small{font-size:14px;opacity:1}
+#stage .chip.done{color:var(--lesson-paper)}
+#stage .chip.on{color:var(--lesson-ink)}
+#bottombar{gap:9px}
+#bottombar button.nb{height:35px;min-width:42px;padding:2px 11px;border-radius:4px;font-size:16px;letter-spacing:normal}
+#bottombar #bAnalysis{background:var(--lesson-gold);color:var(--lesson-ink);border:2px solid var(--lesson-gold);display:flex;align-items:center;gap:7px;font-weight:900}
+#bottombar #bAnalysis:hover,#bottombar #bAnalysis:active{background:var(--lesson-paper);border-color:var(--lesson-paper)}
+#analysisCount:not(:empty){padding-inline-start:9px;border-left:1px solid var(--lesson-ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#analysisCount:empty{display:none}
+#bottombar #bAnalysis svg{width:21px;height:21px;fill:currentColor}
+#bottombar #bMenu,#bottombar #bNotes,#bottombar #bFull,#bottombar #bHelp{background:var(--lesson-clear);color:var(--lesson-paper);border:1px solid var(--lesson-line)}
+#bottombar :is(#bMenu,#bNotes,#bFull,#bHelp):is(:hover,.on){background:var(--lesson-paper);color:var(--lesson-ink)}
+#practiceReport{font-variant-numeric:tabular-nums;line-height:1.5}
+#notes .teachRow{gap:16px}
+#notes .teachRow details summary{padding:2px 4px}
+#notes .teachRow details[open] summary{font-size:16px}
+#stage .st,.pg .pt{letter-spacing:normal;text-wrap:balance}
+#stage .livechip .lvb{font-size:19px;padding:5px 16px}
+#stage .calc.preScore .in,#stage .calc.preScore .bar,#stage .calc.preScore .vd{visibility:hidden}
+#stage .screen .unitNew:has(.timer)>.livechip{display:none}
+#stage .screen .unitNew:has(.timer) .studioNew textarea{height:160px}
+#stage .calc.preScore[data-feed=C]{min-height:46px;visibility:visible}
+#stage .calc.preScore[data-feed=C]::before{content:attr(data-status) "　揭答後按「作答分析」看每題分布。";color:var(--lesson-ink);font-size:21px;font-weight:700;display:block;position:absolute;inset:16px 20px auto}
+#stage .calc.preScore[data-feed=C]::after{content:"";background:linear-gradient(to right,var(--lesson-board) var(--received,0%),var(--lesson-soft) var(--received,0%));height:14px;position:absolute;inset:auto 20px 22px}
+#stage .calc{position:relative}
+#stage .calc[data-feed=C]:not(.preScore) input[readonly]{border:0;background:var(--lesson-soft);color:var(--lesson-ink);font-size:20px;font-weight:800}
+#stage .roll9 strong,#stage .roll9 b,.pager,.hud,.walkTrail,.checks16{font-variant-numeric:tabular-nums}
+#stage .screen .rules li:focus-visible{outline-offset:-5px}
+.pg .pt .no{font-variant-numeric:tabular-nums}
+.pg .part :is(.badge,.msg){font-weight:700}
+.pg .part .msg.ok{color:var(--lesson-ink)}
+#partA .opt,#partC .opt{transition:background-color .14s,border-color .14s}
+#partA .opt:focus-within,#partC .opt:focus-within{outline:3px solid var(--lesson-red);outline-offset:2px}
+.pg .studioNew :is(.toolsNew,.endNew,.barNew) button{min-height:34px}
+.studioNew .doneTab,.studioNew .selected,.studioNew .endNew button,.studioNew .toolsNew button,.studioNew .barNew button{border-radius:4px}
+.studioNew .endNew .confirmWork:enabled{background:var(--lesson-board);color:var(--lesson-paper)}
+.studioNew .endNew .confirmWork:enabled:hover{background:var(--lesson-gold);color:var(--lesson-ink)}
+#pager .dot{font-weight:700}
+#pager .dot.on{outline:2px solid var(--lesson-gold);outline-offset:2px}
+#pager .dot:enabled:hover{background:var(--lesson-paper);color:var(--lesson-ink)}
+#pager button:disabled,.studioNew button:disabled{cursor:not-allowed}
+@media(min-width:1150px){#pager .dot{width:36px;height:36px;font-size:17px}#pager .dots{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
 
 <header class="hud" id="hud">
   <span class="brand">高三電腦｜網站導覽</span>

@@ -2193,8 +2193,161 @@ body.showing12{overflow:hidden}
 .screen .studioNew[data-lesson="12"] .codeNew textarea{font-size:18px}
 .studioNew .confirmWork:disabled{opacity:1;color:#4e534b;background:#fcf2da}
 </style>
-</head>
-<body>
+<style id="reportTheme">/* Hallmark · shape: app screen · theme: Macau classroom comic (pinned by request) · posture: restrained · genre: playful · signature: each wrong choice returns to the matching hyperlink · nav: lesson phases · footer: teacher controls */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V3 · weakest: V, generic reporting removed in favour of the actual link that students misread */
+:root{
+ --ca-paper:#fffaf0;--ca-white:#fffefa;--ca-ink:#113b32;--ca-board:#153f36;--ca-muted:#425f56;
+ --ca-rule:#b3c6ba;--ca-track:#e3ebe5;--ca-plot:#557368;--ca-good:#08604b;
+ --ca-warm:#f6d48b;--ca-note:#fff0cb;--ca-shadow:#0b2822a6;--ca-scrim:#082b27a8;
+ --ca-rust:#942e1e;--ca-aim:#af311e;--ca-none:transparent;
+ --ca-ui:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;
+ --ca-speed:155ms;--ca-move:cubic-bezier(.2,.72,.2,1)
+}
+html,body{overflow-x:clip}
+#classAnalysis,#classAnalysis *{box-sizing:border-box;min-width:0}
+#classAnalysis{
+ padding:0;margin:auto;width:min(1110px,95%);max-width:95%;max-height:94dvh;
+ overflow-y:auto;overscroll-behavior:contain;border:3px solid var(--ca-board);border-radius:6px;
+ box-shadow:0 14px 46px var(--ca-shadow);color:var(--ca-ink);background:var(--ca-white);
+ font:600 20px/1.46 var(--ca-ui);font-variant-numeric:tabular-nums;scrollbar-color:var(--ca-plot) var(--ca-paper)
+}
+#classAnalysis::backdrop{background:var(--ca-scrim)}
+#classAnalysis :is(h2,h3,p,ul){margin:0;overflow-wrap:break-word}
+#classAnalysis header{display:flex;align-items:center;gap:24px;background:var(--ca-board);color:var(--ca-white);padding:16px 28px}
+#classAnalysis h2{text-wrap:balance;font:bold 29px/1.3 var(--ca-ui);letter-spacing:normal;color:inherit}
+#analysisNetwork{margin-inline-start:auto;color:var(--ca-note);font-size:18px}
+#classAnalysis button{
+ position:relative;min-height:40px;padding:4px 16px;display:inline-flex;align-items:center;justify-content:center;
+ background:var(--ca-board);color:var(--ca-white);font:700 18px/1.4 var(--ca-ui);border-radius:4px;border:2px solid var(--ca-board);
+ cursor:pointer;touch-action:manipulation;transition:background-color var(--ca-speed),color var(--ca-speed)
+}
+#classAnalysis button::before{content:"";position:absolute;inset:-4px 0}
+#classAnalysis button[hidden]{display:none}
+#classAnalysis button:disabled{opacity:.55;cursor:not-allowed}
+#classAnalysis header button{border-color:var(--ca-rule)}
+#classAnalysis button:enabled:hover{background:var(--ca-note);color:var(--ca-board)}
+#classAnalysis button:enabled:active{background:var(--ca-warm);color:var(--ca-ink)}
+#classAnalysis nav{display:flex;align-items:stretch;border-bottom:1px solid var(--ca-rule);background:var(--ca-paper);padding-inline:20px}
+#classAnalysis nav button{
+ flex:1;gap:8px;min-height:54px;border:0;border-radius:0;border-bottom:4px solid var(--ca-none);
+ background:var(--ca-none);color:var(--ca-muted);padding:8px 8px 4px;font-size:20px
+}
+#classAnalysis nav small{font-size:16px;font-weight:600}
+#classAnalysis nav button[aria-pressed=true]{border-color:var(--ca-rust);color:var(--ca-ink);background:var(--ca-note)}
+#classAnalysis button:focus-visible{outline:3px solid var(--ca-aim);outline-offset:2px;box-shadow:0 0 0 3px var(--ca-white);z-index:1}
+#classAnalysis header button:focus-visible{outline-color:var(--ca-warm);box-shadow:none}
+#classAnalysis .caSheet{padding:24px 32px 28px}
+#classAnalysis .caMain{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+#classAnalysis .caMain h3{font-size:24px;font-weight:800}
+#classAnalysis .caMain p{font-size:27px;font-weight:800;color:var(--ca-good)}
+#classAnalysis .caMeta{font-size:18px;font-weight:600;color:var(--ca-muted);margin-top:8px}
+#classAnalysis .caColumns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));column-gap:36px}
+#classAnalysis .caPlot{margin-top:20px;border-top:2px solid var(--ca-board)}
+#classAnalysis .caKey{white-space:nowrap;display:inline-block;color:var(--ca-good);font-size:18px}
+#classAnalysis .caPlot h3{display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;font-size:20px;margin:8px 0;color:var(--ca-muted)}
+#classAnalysis .caPlot ul{list-style:none;padding:0;display:grid}
+#classAnalysis .caPlot li{display:flex;gap:12px;min-height:47px;align-items:center;border-top:1px solid var(--ca-rule);padding:8px 12px}
+#classAnalysis .caPlot li>span:first-child{flex:0 1 35%;overflow-wrap:anywhere}
+#classAnalysis .caPlot li strong{min-width:3.2em;text-align:right}
+#classAnalysis .caPlot li.right{font-weight:800;color:var(--ca-good);background:var(--ca-track)}
+#classAnalysis .caPct{width:3.3em;text-align:right;font-size:18px;color:var(--ca-muted)}
+#classAnalysis .caPlot svg{flex:1;width:0;height:16px;fill:var(--ca-track)}
+#classAnalysis .caPlot rect+rect{fill:var(--ca-plot)}
+#classAnalysis .right rect:first-child{fill:var(--ca-white)}
+#classAnalysis .right rect+rect{fill:var(--ca-good)}
+#classAnalysis .caFoot{background:var(--ca-note);border-block:1px solid var(--ca-warm);margin-top:24px;display:flex;align-items:center;gap:16px;padding:12px 16px}
+#analysisNext{flex:1;line-height:1.55}
+#classAnalysis .caWaiting{margin:24px 0 16px;border-block:1px solid var(--ca-rule);padding:24px 0;color:var(--ca-muted)}
+#classAnalysis .caWaiting strong{font-size:25px;color:var(--ca-ink)}
+#classAnalysis progress{display:block;width:100%;height:20px;margin:16px 0 12px;accent-color:var(--ca-good)}
+.caSpeak{clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:clip;white-space:nowrap}
+@media(min-width:1500px) and (min-height:840px){
+ #classAnalysis{width:min(1280px,92%);font-size:23px}
+ #classAnalysis .caSheet{padding:32px 44px}
+ #classAnalysis .caPlot li{min-height:55px}
+}
+@media(max-width:850px){
+ #classAnalysis{font-size:17px}
+ #classAnalysis header{padding:12px 16px;gap:12px}
+ #classAnalysis h2{font-size:22px}
+ #classAnalysis nav{padding:0}
+ #classAnalysis nav button{font-size:17px;flex-direction:column;gap:0}
+ #classAnalysis .caSheet{padding:16px}
+ #classAnalysis .caMain p,#classAnalysis .caMain h3{font-size:20px}
+ #classAnalysis .caFoot{flex-wrap:wrap;gap:8px}
+ #analysisNext{flex-basis:100%}
+ #classAnalysis .caPlot li{gap:4px;padding-inline:8px}
+ #classAnalysis .caPct,#classAnalysis .caMeta,#classAnalysis nav small,#analysisNetwork{font-size:16px}
+}
+@media(max-width:540px){
+ #classAnalysis header{flex-wrap:wrap;gap:8px}
+ #classAnalysis h2{font-size:19px}
+ #analysisNetwork{order:3;width:100%}
+ #analysisClose{margin-left:auto}
+ #classAnalysis button{font-size:16px;padding-inline:8px}
+ #classAnalysis .caPlot li>span:first-child{flex-basis:44%}
+}
+@media(pointer:coarse){#classAnalysis button{min-height:48px}}
+@media(prefers-reduced-motion:no-preference){
+ #classAnalysis[open]{animation:caSlide var(--ca-speed) var(--ca-move)}
+ @keyframes caSlide{from{opacity:.82;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){#classAnalysis,#classAnalysis *{animation:none!important;transition:none!important}}
+</style><style id="finishLesson">/* The comic stage and student workbook share controls, focus and reading contrast. */
+:root{--lesson-ink:#133d35;--lesson-board:#173f37;--lesson-paper:#fffaf0;--lesson-gold:#f6d48b;--lesson-red:#9e3020;--lesson-line:#c2d3c5;--lesson-soft:#ebf2e9;--lesson-clear:transparent}
+html,body{overflow-x:clip}
+:where(h1,h2,h3){overflow-wrap:break-word;min-width:0}
+::selection{background:var(--lesson-gold);color:var(--lesson-ink)}
+:where(input,textarea){caret-color:currentColor}
+:where(button,a,input,summary,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--lesson-red)!important;outline-offset:2px;box-shadow:0 0 0 6px var(--lesson-paper)!important}
+#stage :is(.chip,.nb):focus-visible,.hud a:focus-visible,#classAnalysis header button:focus-visible,.pager button:focus-visible{outline:3px solid var(--lesson-gold)!important;outline-offset:2px;box-shadow:none!important}
+#stage :is(.chip,.nb),.pager :is(.dot,.nb),.studioNew :is(.tabsNew,.toolsNew,.labStep,.endNew,.barNew) button,.pg :is(.ch,.btn){transition:background-color .14s,color .14s,border-color .14s;touch-action:manipulation}
+#stage .chip{min-height:37px;align-items:center;padding:3px 11px;letter-spacing:normal}
+#stage .chip small{font-size:14px;opacity:1}
+#stage .chip.done{color:var(--lesson-paper)}
+#stage .chip.on{color:var(--lesson-ink)}
+#bottombar{gap:9px}
+#bottombar button.nb{height:35px;min-width:42px;padding:2px 11px;border-radius:4px;font-size:16px;letter-spacing:normal}
+#bottombar #bAnalysis{background:var(--lesson-gold);color:var(--lesson-ink);border:2px solid var(--lesson-gold);display:flex;align-items:center;gap:7px;font-weight:900}
+#bottombar #bAnalysis:hover,#bottombar #bAnalysis:active{background:var(--lesson-paper);border-color:var(--lesson-paper)}
+#analysisCount:not(:empty){padding-inline-start:9px;border-left:1px solid var(--lesson-ink);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#analysisCount:empty{display:none}
+#bottombar #bAnalysis svg{width:21px;height:21px;fill:currentColor}
+#bottombar #bMenu,#bottombar #bNotes,#bottombar #bFull,#bottombar #bHelp{background:var(--lesson-clear);color:var(--lesson-paper);border:1px solid var(--lesson-line)}
+#bottombar :is(#bMenu,#bNotes,#bFull,#bHelp):is(:hover,.on){background:var(--lesson-paper);color:var(--lesson-ink)}
+#practiceReport{font-variant-numeric:tabular-nums;line-height:1.5}
+#notes .teachRow{gap:16px}
+#notes .teachRow details summary{padding:2px 4px}
+#notes .teachRow details[open] summary{font-size:16px}
+#stage .st,.pg .pt{letter-spacing:normal;text-wrap:balance}
+#stage .livechip .lvb{font-size:19px;padding:5px 16px}
+#stage .calc.preScore .in,#stage .calc.preScore .bar,#stage .calc.preScore .vd{visibility:hidden}
+#stage .screen .unitNew:has(.timer)>.livechip{display:none}
+#stage .screen .unitNew:has(.timer) .studioNew textarea{height:160px}
+#stage .calc.preScore[data-feed=C]{min-height:46px;visibility:visible}
+#stage .calc.preScore[data-feed=C]::before{content:attr(data-status) "　揭答後按「作答分析」看每題分布。";color:var(--lesson-ink);font-size:21px;font-weight:700;display:block;position:absolute;inset:16px 20px auto}
+#stage .calc.preScore[data-feed=C]::after{content:"";background:linear-gradient(to right,var(--lesson-board) var(--received,0%),var(--lesson-soft) var(--received,0%));height:14px;position:absolute;inset:auto 20px 22px}
+#stage .calc{position:relative}
+#stage .calc[data-feed=C]:not(.preScore) input[readonly]{border:0;background:var(--lesson-soft);color:var(--lesson-ink);font-size:20px;font-weight:800}
+#stage .roll9 strong,#stage .roll9 b,.pager,.hud,.walkTrail,.checks16{font-variant-numeric:tabular-nums}
+#stage .screen .rules li:focus-visible{outline-offset:-5px}
+.pg .pt .no{font-variant-numeric:tabular-nums}
+.pg .part :is(.badge,.msg){font-weight:700}
+.pg .part .msg.ok{color:var(--lesson-ink)}
+#partA .opt,#partC .opt{transition:background-color .14s,border-color .14s}
+#partA .opt:focus-within,#partC .opt:focus-within{outline:3px solid var(--lesson-red);outline-offset:2px}
+.pg .studioNew :is(.toolsNew,.endNew,.barNew) button{min-height:34px}
+.studioNew .doneTab,.studioNew .selected,.studioNew .endNew button,.studioNew .toolsNew button,.studioNew .barNew button{border-radius:4px}
+.studioNew .endNew .confirmWork:enabled{background:var(--lesson-board);color:var(--lesson-paper)}
+.studioNew .endNew .confirmWork:enabled:hover{background:var(--lesson-gold);color:var(--lesson-ink)}
+#pager .dot{font-weight:700}
+#pager .dot.on{outline:2px solid var(--lesson-gold);outline-offset:2px}
+#pager .dot:enabled:hover{background:var(--lesson-paper);color:var(--lesson-ink)}
+#pager button:disabled,.studioNew button:disabled{cursor:not-allowed}
+@media(min-width:1150px){#pager .dot{width:36px;height:36px;font-size:17px}#pager .dots{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
 <div id="stage">
 <header id="topbar">
   <span class="brand">網站導覽設計與實作</span>
@@ -2646,7 +2799,8 @@ body.showing12{overflow:hidden}
   <button class="nb" id="bPrev" type="button" aria-label="上一頁">◀</button>
   <button class="nb main" id="bNext" type="button" aria-label="下一頁">▶</button>
   <button class="nb" id="bMenu" type="button">目錄</button>
-  <button class="nb" id="bNotes" type="button">講稿及數據</button>
+  <button type="button" class="nb" id="bAnalysis" aria-expanded="false" aria-controls="classAnalysis" aria-haspopup="dialog" aria-keyshortcuts="D" title="全班作答分析 (D)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h4v10H3zm7-8h4v18h-4zm7 4h4v14h-4z"/></svg>作答分析<span id="analysisCount"></span></button>
+  <button class="nb" id="bNotes" type="button">講稿</button>
   <button class="nb" id="bFull" type="button">全螢幕</button>
   <button class="nb" id="bHelp" type="button" aria-label="按鍵說明">?</button>
 </footer>
@@ -2668,7 +2822,7 @@ body.showing12{overflow:hidden}
     <tr><td>←　PageUp</td><td>上一步</td></tr>
     <tr><td>Home／End</td><td>第一頁／最後一頁</td></tr>
     <tr><td>N</td><td>打開或收起講稿</td></tr>
-    <tr><td>M</td><td>目錄</td></tr>
+    <tr><td>D</td><td>開啟或收起全班作答分析，不會翻動學生頁</td></tr><tr><td>M</td><td>目錄</td></tr>
     <tr><td>G</td><td>顯示或隱藏下方的「本頁重點」</td></tr>
     <tr><td>F</td><td>全螢幕</td></tr>
     <tr><td>Esc</td><td>離開程式碼編輯、關閉目錄</td></tr>
@@ -2763,6 +2917,7 @@ function prev() {
 
 /* ---------- 換頁 ---------- */
 function go(i, back) {
+  responseBoard?.refresh();
   i = Math.max(0, Math.min(screens.length - 1, i));
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (i !== cur || !screens[i].classList.contains('on')) {
@@ -2811,7 +2966,7 @@ function practiceDigest(t){
 function tipForLesson(i){
  return [
  ['確認學號，先讓大家停在封面。','做完後，訪客應能從哪裏出發？','從任一頁直達另一頁。','核對登入及連線，未連線先用離線版。'],
- ['請大家先看投影。示範後切回課堂頁。','要找校長介紹，你會先看哪一欄？','請一人指出欄目，接受合理猜想。','若校網開啟太慢，改用截圖指認。'],
+ ['請大家先看投影。示範後切回課堂頁。','要找校長介紹，你會先看哪一欄？','先聽猜想，再到「學校組織」選「領導人士」。','若校網開啟太慢，改用截圖指認。'],
  ['讓學生自己找，暫不指路。','哪一步最不方便？你會怎樣改？','要先回首頁。可在介紹頁加連結。','分開看實走和最短路線。繞路也能提出改善。'],
  ['用同一起點試 B。','A 最少兩步，B 一步。換頁後甚麼保持不變？','各頁都保留相同的選項和次序。','有人多按了幾次，追問最短路線。'],
  ['示範三頁成品，讓學生試不同起點。','若只在首頁放選單，從活動頁怎樣去介紹頁？','還要先回首頁。每頁都要能直達。','請學生指向成品的同一個欄目。'],
@@ -2839,7 +2994,7 @@ function makeNotes(){
   }else line.append(document.createTextNode(t));
   body.append(line)
  });
- if((cur===0||cur===7)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
+ if((cur===0||cur===7||cur===14)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
   const form=document.createElement('form');form.className='rollEdit';
   form.innerHTML='<label>實到人數　<input type="number" min="1" max="50" required id="presentCount"></label> <button>確認實到</button> <span role="status"></span>';
   const field=form.querySelector('input'),out=form.querySelector('span');
@@ -2859,7 +3014,7 @@ function reportLesson(){
  const out=$('#practiceReport');if(!out)return;
  const data=typeof Live!=='undefined'&&Live.loaded&&['local','online'].includes(Live.status)?Live.get(''):null;
  if(!data){out.textContent='未同步全班數據。請按學生畫面核對進度。';return}
- out.textContent=practiceDigest(data)
+ out.textContent=data.reveal?.A?practiceDigest(data):'第 8 頁已交 '+LiveStat.A(data).n+' 人。按「作答分析」查看進度，揭答後才顯示選項分布。'
 }
 function fillNotes() {
   if (notes.hidden) return;
@@ -2901,6 +3056,9 @@ $('#bHelp').addEventListener('click', toggleHelp);
 const NAV_KEYS = ['ArrowRight', 'ArrowLeft', 'PageUp', 'PageDown', ' ', 'Spacebar', 'Home', 'End'];
 function typing(t) { return !!t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable); }
 function onKey(e) {
+  if(document.querySelector('dialog[open]'))return;
+  if(!typing(e.target)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&['d','D'].includes(e.key)&&!e.repeat){e.preventDefault();responseBoard?.show();return}
+  if(e.key===' '&&e.target?.closest?.('button,summary'))return;
   if(e.target?.tagName==='SELECT')return;
   if(document.querySelector('.ask45[open]')||document.getElementById('lab').open||document.querySelector('.mcWindow[open]'))return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2926,7 +3084,7 @@ function onKey(e) {
 }
 document.addEventListener('keydown', onKey);
 // 按鈕按完即放開焦點，避免空白鍵重複按同一個按鈕
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTimeout(() => b.blur(), 0); });
+document.addEventListener('click', e => { const b=e.target.closest('button'); if(b&&e.detail&&!b.closest('#classAnalysis')&&b.id!=='bAnalysis')setTimeout(()=>b.blur(),0); });
 
 /* ---------- 計時器 ---------- */
 const timers = [];
@@ -4570,12 +4728,13 @@ function openPart(p) {
   LV.update('open', {[p]: Date.now()}).catch(() => {});
 }
 function doReveal(p,b,id){
+  responseBoard?.refresh();
   if(p==='A'&&LV?.status==='connecting')return;
   if(LV?.canWrite && LV.status!=='offline' && !LV.get('open/'+p)){openPart(p);return}
   $(id).classList.add('revealed');b.disabled=true;b.textContent='已揭答';revealPart(p);
 }
 function revealPart(p) {
-  if (LV && LV.canWrite) LV.update('reveal', {[p]: Date.now()}).catch(()=>{liveDraw()});
+  if (LV && LV.canWrite && LV.status!=='offline') LV.update('reveal', {[p]: Date.now()}).catch(()=>{liveDraw()});
 }
 function setCounts(opts, counts) {   // 顯示答案後每個選項旁的人數；紅底＝最多人選的錯誤選項（同票全部標出）
   let max = 0;
@@ -4609,7 +4768,7 @@ function drawCheck9(t,answers) {
    reveal.disabled=mode==='connecting'||$('#q6').classList.contains('revealed');
    reveal.textContent=reveal.disabled?'顯示答案':'本機揭答';
    msg=mode==='connecting'||mode==='online'?'正在連線…':mode==='denied'?'未能讀取課堂數據，請老師核對權限。':'未能同步，請老師檢查連線。';
- }else if(!size){msg='在「講稿及數據」確認實到人數。';box.dataset.state='warn'}
+ }else if(!size){msg='在「講稿」確認實到人數。';box.dataset.state='warn'}
  else if(conflict){msg='登記或提交人數超出實到，請核對學號。';box.dataset.state='warn'}
  else if(shown&&!ready){msg='已截止，尚有 '+(size-n)+' 人未提交。';box.dataset.state='warn'}
  else if(shown){msg=answers.ok*5>=size*4?'全班答對率達八成。':({'學校介紹':'最多人填了頁名。對照連結文字與目的頁檔名。','about':'先看副檔名。校園地圖應填 map 還是 map.html？','index.html':'先辨認目的頁。index.html 會開啟哪一頁？'}[Object.keys(answers.dist||{}).filter(v=>v!=='about.html').sort((a,b)=>answers.dist[b]-answers.dist[a])[0]]||'一起試按錯項。')}
@@ -4620,6 +4779,7 @@ function drawCheck9(t,answers) {
 }
 
 function liveDraw() {
+  responseBoard?.refresh();
   reportLesson();
   if(typeof syncGallery12==="function")syncGallery12();
   if (!LV) return;
@@ -4653,7 +4813,7 @@ function liveDraw() {
     const p = ch.dataset.live;
     if (!LV.canWrite || st==='offline') {
       ch.innerHTML = st === 'connecting' ? '<span class="lvs">連線中…</span>' :
-        '<span class="lvs off">未連線' + (p === 'A' || p === 'C' ? '：手動輸入人數' : '') + '</span>';
+        '<span class="lvs off">未連線' + (p === 'C' || (p==='A' && $('.calc[data-feed=A]')) ? '：手動輸入人數' : '') + '</span>';
       return;
     }
     if(p==='A' && !LV.loaded){ch.textContent='';return}
@@ -4670,20 +4830,26 @@ function liveDraw() {
     const automatic=LV.loaded && LV.canWrite && st!=='offline' && (!!s.n || (open[cl.dataset.feed]!=null && !!LiveStat.expected(t)));
     if(automatic){
       cl.dataset.auto='1';nI.readOnly=kI.readOnly=true;
-      nI.value=LiveStat.denominator(t,s.n);kI.value=s.k;
+      nI.value=LiveStat.denominator(t,s.n);kI.value=t.reveal?.[cl.dataset.feed]?s.k:'';
       kI.dispatchEvent(new Event('input'));
       const pending=LiveStat.verdict(t,s.n,s.k,+cl.dataset.num,+cl.dataset.den);
-      if(pending){const v=$('.vd',cl);v.className='vd hold';v.textContent=pending}
+      if(pending&&t.reveal?.[cl.dataset.feed]){const v=$('.vd',cl);v.className='vd hold';v.textContent=!LiveStat.expected(t)?'按「講稿」確認實到人數，再查看全班結果。':pending}
     } else if(cl.dataset.auto){
       delete cl.dataset.auto;nI.readOnly=kI.readOnly=false;nI.value=kI.value='';kI.dispatchEvent(new Event('input'));
     }
   });
-  for(const cl of $$('.calc'))cl.classList.toggle('preScore',(!!open[cl.dataset.feed]||!!cl.dataset.auto)&&!t.reveal?.[cl.dataset.feed]&&LV.canWrite&&st!=='offline');
+  for(const cl of $$('.calc'))cl.classList.toggle('preScore',LV.loaded&&!t.reveal?.[cl.dataset.feed]&&LV.canWrite&&st!=='offline');
+  const summaryBox=$('.calc[data-feed=C]');
+  if(summaryBox?.classList.contains('preScore')){
+    const present=LiveStat.expected(t),conflict=present&&Math.max(LiveStat.logged(t),c.n)>present;
+    summaryBox.dataset.status=!open.C?'請大家獨立完成兩題。':!present?'按「講稿」確認實到人數。':conflict?'人數超出實到，請核對學號。':present===c.n?'已收齊，可以揭答。':'尚有 '+(present-c.n)+' 人未提交。';
+    summaryBox.style.setProperty('--received', (present&&!conflict?Math.min(100,c.n*100/present):0)+'%')
+  }
   drawCheck9(t,a);
   setCounts($$('#q6 .opt'), $$('#q6 .opt').map(o => LV.loaded && LV.canWrite && ['online','local'].includes(st) && t.reveal?.A ? a.dist[o.dataset.v] : null));
   const cards = $$('#q11 .qcard');
-  setCounts($$('.opt', cards[0]), c.n ? ['A', 'B', 'C'].map(k => c.q1[k]) : []);
-  setCounts($$('.opt', cards[1]), c.n ? ['A', 'B', 'C'].map(k => c.q2[k]) : []);
+  setCounts($$('.opt', cards[0]), LV.loaded && ['local','online'].includes(st) && t.reveal?.C && c.n ? ['A', 'B', 'C'].map(k => c.q1[k]) : []);
+  setCounts($$('.opt', cards[1]), LV.loaded && ['local','online'].includes(st) && t.reveal?.C && c.n ? ['A', 'B', 'C'].map(k => c.q2[k]) : []);
 }
 if (LV) { LV.onStatus(liveDraw); LV.watch(liveDraw); LV.start(); } else drawCheck9({},{});
 
@@ -5126,6 +5292,182 @@ function syncGallery12(){gallery12?.sync()}
 
 
 /* ---------- 開始 ---------- */
+// Projection shows anonymous counts. Reading other groups must never change Live.now.
+function createResponseBoard(){
+ const button=$('#bAnalysis'),panel=document.createElement('dialog');
+ const groups=[['I','探究','3至7'],['A','檢核','8'],['P','實作','9至12'],['B','觀摩','13'],['C','總結','15']];
+ panel.id='classAnalysis';panel.setAttribute('aria-labelledby','analysisTitle');
+ panel.innerHTML='<header><h2 id="analysisTitle">全班作答分析</h2><span id="analysisNetwork"></span><button type="button" id="analysisClose" autofocus>返回投影</button></header>'+
+ '<nav aria-label="切換分析內容">'+groups.map(([k,n,page])=>'<button type="button" data-report="'+k+'" aria-controls="analysisContent">'+n+' <small>'+page+'</small></button>').join('')+'</nav>'+
+ '<div class="caSheet"><div id="analysisContent"></div><div class="caFoot"><p id="analysisNext"></p><button type="button" id="analysisAct" hidden></button></div></div>'+
+ '<div class="caSpeak" role="status" aria-atomic="true"></div>';
+ document.body.append(panel);
+ const get=s=>panel.querySelector(s),content=get('#analysisContent'),next=get('#analysisNext'),act=get('#analysisAct'),tabs=Array.from(panel.querySelectorAll('[data-report]'));
+ const current=()=>cur<7?'I':cur===7?'A':cur<=11?'P':cur===12?'B':'C';
+ const stamp=(node,value)=>{if(node.textContent!==value)node.textContent=value};
+ const online=()=>!!LV&&LV.loaded&&['online','local'].includes(LV.status);
+ const rate=(v,n)=>n?Math.round(100*v/n)+'%':'—';
+ const share=(v,n)=>n?Math.min(1,v/n):0;
+ let mode='',job=null,frame=0,old='',pending='',announcement;
+ function bars(title,items,n,formula=true){
+  return '<section class="caPlot"><h3>'+title+'</h3><ul>'+items.map(([name,v,mark])=>
+   '<li'+(mark?' class="'+mark+'"':'')+'><span>'+name+'</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10"/><rect width="'+(share(v,n)*100)+'" height="10"/></svg><strong>'+v+' 人</strong>'+(formula?'<span class="caPct">'+rate(v,n)+'</span>':'')+'</li>').join('')+'</ul></section>'
+ }
+ function main(title,text,meta=''){
+  return '<div class="caMain"><h3>'+title+'</h3><p>'+text+'</p></div>'+(meta?'<p class="caMeta">'+meta+'</p>':'')
+ }
+ function focusAction(label,fn){job=fn;stamp(act,label);act.hidden=false}
+ function goBack(sel){panel.close();document.querySelector(sel)?.focus({preventScroll:true})}
+ function setView(data,advice,summary){
+  if(old!==data){content.innerHTML=data;old=data}
+  stamp(next,advice);if(!job)act.hidden=true;
+  if(summary!==pending){
+   pending=summary;clearTimeout(announcement);stamp(get('.caSpeak'),'');
+   announcement=setTimeout(()=>{if(panel.open)stamp(get('.caSpeak'),summary)},350)
+  }
+ }
+ const scoreNames={A:'答對',C:'兩題全對'};
+ function manual(){
+  const feed=mode==='A'||mode==='C';
+  const table=feed?$('.calc[data-feed="'+mode+'"]'):null;
+  const currentFeed=cur===(mode==='A'?7:14);
+  const report=mode==='A'?'第 8 頁':'第 15 頁';
+  const waiting=LV&&(LV.status==='connecting'||(!LV.loaded&&LV.status==='online'));
+  const lost=LV&&LV.status==='offline';
+  const name=waiting?'正在連線':lost?'連線中斷':LV?'未能同步':'離線授課';
+  let title=waiting?'正在讀取班級紀錄':lost?'已暫停顯示班級統計':'這個畫面沒有即時作答資料';
+  let desc=waiting?'連線後會自動顯示最新進度。':'請查看學生畫面或口頭核對，未收到數據的項目不計作零分。';
+  if(table&&!waiting){
+   const [a,b]=$$('input',table).map(q=>q.valueAsNumber),ok=Number.isInteger(a)&&a>0&&a<=50&&Number.isInteger(b)&&b>=0&&b<=a;
+   const shown=$(mode==='A'?'#q6':'#q11').classList.contains('revealed');
+   if(shown&&ok&&!table.dataset.auto){title=report+'手動統計';desc=scoreNames[mode]+' '+b+' / '+a+' 人，'+rate(b,a)+'。手動統計不含選項分布。'}
+   if(currentFeed&&shown&&!table.dataset.auto)focusAction('填寫手動統計',()=>{const box=table.closest('details');if(box)box.open=true;goBack('.calc[data-feed="'+mode+'"] input')});
+  }
+  setView(main(title,name)+'<div class="caWaiting">'+desc+'</div>',waiting?'請稍候。若無法連線，可用離線練習。':table?'揭答後可在'+report+'手動輸入實到和'+scoreNames[mode]+'人數。':feed?'如需手動統計，請使用離線教師版。':'保留練習分頁，課末下載作品 ZIP。',name)
+ }
+ function attendance(t,n){
+  const size=LiveStat.expected(t),joined=LiveStat.logged(t);
+  return {size,joined,conflict:!!size&&Math.max(joined,n)>size,full:!!size&&size===n&&joined<=size}
+ }
+ function quiz(t){
+  const first=mode==='A',s=first?LiveStat.A(t):LiveStat.C(t);
+  const {size,joined,conflict,full}=attendance(t,s.n),page=first?8:15,visible=cur===page-1;
+  const nn=s.n,open=!!t.open?.[mode],shown=!!t.reveal?.[mode],who=scoreNames[mode];
+  const caption=first?'第 8 頁　目的頁檔名':'第 15 頁　總結兩題';
+  const receipt='已交 '+nn+(size?' / '+size:'')+' 人';
+  const wait=!size?'尚未確認實到人數':conflict?'登記或提交人數超過實到，請核對學號。':full?'已收齊':(shown?'尚欠 ':'待交 ')+(size-nn)+' 人';
+  const config=()=>{if(cur===0||cur===7||cur===14)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};
+  if(!size||conflict)config();
+  if(!shown){
+   const reminder=!open?'尚未開放作答':wait;
+   let hint=!open?'請在第 '+page+' 頁開放作答。':!size||conflict?'在第 1、8 或 15 頁的「講稿」核對實到人數。':full?'全班已提交。揭答後可查看各選項和跟進建議。':'等同學完成後再揭答。揭答前只顯示收卷進度。';
+   if(visible&&!open)focusAction('開放作答',()=>openPart(mode));
+   if(visible&&open&&full)focusAction('揭答並查看分布',()=>{const key=first?'reveal6':'reveal11';$('[data-act="'+key+'"]').click();update()});
+   const progress=size?'<progress value="'+Math.min(nn,size)+'" max="'+size+'" aria-label="已交份數"></progress>':'';
+   setView(main(caption,receipt)+'<div class="caWaiting"><strong>'+reminder+'</strong>'+progress+'<p>已登記 '+joined+' 人</p></div>',hint,caption+'，'+receipt+'，'+reminder);return
+  }
+  if(!nn){setView(main(caption,receipt)+'<div class="caWaiting">已揭答，未收到本題作答。</div>','請以口頭提問核對理解，不計算全班達標率。',caption+'未收到作答');return}
+  const k=first?s.ok:s.both,goal=first?Math.ceil(size*4/5):Math.ceil(size*2/3);
+  const targets=first?'八成':'三分之二';
+  const follow=first?(k>=goal?'可開始實作':'先示範常見錯誤'):(k>=goal?'下節按原定進度':'下節先重溫易錯處');
+  const verdict=full?targets+'為 '+goal+' 人，'+follow:wait+'，暫不判斷全班進度。';
+  const frame=main(caption,who+' '+k+' / '+nn+' 人　'+rate(k,nn),receipt+'　'+verdict+'　百分比按已交人數計');
+  const sets=first?[
+   ['「學校介紹」的 href',s.dist,['學校介紹','about','about.html','index.html'],['學校介紹','about','about.html','index.html'],2,
+    ['把連結文字當成了檔名。請學生指出引號內應填甚麼。','漏了副檔名。追問校園地圖應填 map 還是 map.html？','','連到了首頁。請學生找出「學校介紹」的實際檔名。']]
+  ]:[
+   ['第一題　修正圖書館連結',s.q1,['A','B','C'],['只改文字','library','library.html'],2,
+    ['只改文字，目的頁會改變嗎？請指出 href。','請對照檔名，檢查是否漏掉 .html。','']],
+   ['第二題　新增報名頁',s.q2,['A','B','C'],['五頁都更新','只改首頁','漏了新頁'],0,
+    ['','試從另一個舊頁出發，找得到報名頁嗎？','已到報名頁，怎樣直接回到圖書館？']]
+  ];
+  let errors=[];
+  const plots=sets.map(([label,dist,keys,titles,ans,ideas],i)=>{
+   const rows=keys.map((key,j)=>{
+    const v=dist[key]||0,letter='ABCD'[j];
+    if(j!==ans&&v)errors.push({id:(first?'':(i?'第二題 ':'第一題 '))+letter,v,tip:ideas[j],j});
+    return [letter+'　'+titles[j],v,j===ans?'right':'']
+   });
+   return bars(label+' <span class="caKey">正解 '+'ABCD'[ans]+(first?'':'　'+dist[keys[ans]]+' 人答對')+'</span>',rows,nn)
+  });
+  errors.sort((a,b)=>b.v-a.v);
+  let advice=first?'已交的同學全答對。請一位同學說明檔名與連結文字的分別。':'已交的同學兩題都答對。請說出新舊頁如何互相測試。';
+  if(errors.length){
+   const max=errors[0],ties=errors.filter(e=>e.v===max.v);
+   advice=(ties.length>1?'最多人選錯的選項為 '+ties.map(e=>e.id).join('、')+'，各 '+max.v+' 人。':'有 '+max.v+' 人誤選 '+max.id+'。')+max.tip;
+   if(first&&visible&&!job)focusAction('示範選項 '+max.id,()=>{panel.close();$$('#q6 .opt')[max.j].click()})
+  }
+  setView(frame+'<div class="caColumns">'+plots.join('')+'</div>',advice,caption+'，'+receipt+'，'+who+' '+k+' 人，'+verdict)
+ }
+ function practice(t){
+  const pr=LiveStat.P(t),rows=LiveStat.list(t,'P').map(([,r])=>({b:r.b,...recordedEvidence(r)}));
+  const first=rows.filter(r=>r.first==='pass').length,fixed=rows.filter(r=>r.first==='retry'&&r.b).length;
+  const checked=rows.filter(r=>r.first==='pass'||r.first==='retry').length;
+  const err=['缺項','檔名','去向','標籤','次序'].map(k=>[k,rows.filter(e=>Array.isArray(e.errors)&&e.errors.includes(k)).length]);
+  const mx=Math.max(...err.map(x=>x[1])),most=err.filter(x=>x[1]===mx).map(x=>x[0]);
+  const {size,joined,conflict}=attendance(t,pr.b),den=size||joined;
+  const lead='基礎通過 '+pr.b+' 人　求助 '+pr.help.length+' 人';
+  const tip={'缺項':'先逐頁找出少了哪一個選項。','檔名':'請對照分頁檔名及 .html。','去向':'從學校介紹按活動資訊，對照目的頁標題。','標籤':'指出連結的起始和結束標籤。','次序':'以首頁作對照，逐頁核對選項次序。'};
+  const advice=pr.help.length?'先巡視求助的同學。':!checked?'請學生完成選單後核對，再實際試走。':'基礎完成後可選做提高或拓展。';
+  const data=main('第 9 至 12 頁　分層實作',lead,conflict?'人數超過實到，請核對學號。':(size?'實到 '+size+' 人':'已登記 '+joined+' 人，實到待確認')+'　已核對 '+checked+' 人　首次正確 '+first+' 人　修正後完成 '+fixed+' 人')+
+   '<div class="caColumns">'+bars('已記錄完成',[['基礎',pr.b,'right'],['提高',pr.h],['拓展',pr.x]],Math.max(1,den,pr.b),false)+bars('核對時曾出錯，可重複計人',err,Math.max(1,checked),false)+'</div>';
+  setView(data,advice+(mx?' 常見錯誤為'+most.join('、')+'。'+tip[most[0]]:''),lead)
+ }
+ function observe(t){
+  const rows=LiveStat.list(t,'B').map(([,v])=>v).filter(e=>e.kind==='compare'),n=rows.length;
+  const counts=(keys,field)=>keys.map(k=>[k,rows.filter(r=>r[field]===k).length]);
+  const {size,conflict}=attendance(t,n);
+  const results=counts(['核對無誤','已修改再試','仍需幫助'],'result'),help=results[2][1];
+  const summary='已交 '+n+(size?' / '+size:'')+' 人　求助 '+help+' 人';
+  setView(main('第 13 頁　作品觀摩',summary,conflict?'人數超過實到，請核對學號。':'核對通過 '+(results[0][1]+results[1][1])+' 人，求助另計。')+
+    '<div class="caColumns">'+bars('自查結果',results,n)+bars('核對重點',counts(['連結去向','名稱和次序','文字與底色','交通指南'],'focus'),n)+'</div>',
+    help?'請有需要的同學保留畫面，示範從「學校介紹」按「活動資訊」，再核對頁面標題。':!n?'請兩邊都試按一次，再記錄發現。':'請一位同學說明如何確認目的頁正確。',summary)
+ }
+ function initial(t){
+  const rows=LiveStat.list(t,'students').map(([,r])=>r).filter(r=>!r.left),total=rows.length;
+  const results=[['parent','第 3 頁　排出最短路線'],['compare','第 4 頁　辨認相同選單'],['fill','第 7 頁　修好失效連結'],['guess','第 7 頁　試走回程']].map(([k,title])=>[title,rows.filter(x=>x.g?.[k]).length]);
+  const label='已登記 '+LiveStat.logged(t)+' 人';
+  setView(main('第 3 至 7 頁　探究進度',label,'按已完成活動的人數統計，可重試，不代表首次答對。')+
+    bars('課堂活動',results,Math.max(1,total),false),
+    results[2][1]>results[3][1]?'有同學已修好連結，請再從活動資訊返回首頁。':'請學生說明從學校介紹前往活動資訊時，哪一步可以省去。',label)
+ }
+ function update(){
+  const t=online()?LV.get('')||{}:null;
+  let short='';
+  if(t){
+   if(cur===7||cur===14){
+    const p=cur===7?'A':'C',n=LiveStat[p](t).n,size=LiveStat.expected(t);
+    short=t.reveal?.[p]?'看分布':t.open?.[p]?'已交 '+n+(size?'/'+size:''):'待開放'
+   }else if(cur>=8&&cur<=11){const pr=LiveStat.P(t);short='基礎 '+pr.b+(pr.help.length?'　求助 '+pr.help.length:'')}
+   else if(cur===12)short='已交 '+LiveStat.B(t).n;
+   else if(cur===0)short='登記 '+LiveStat.logged(t)
+  }
+  stamp($('#analysisCount'),short);
+  if(!panel.open)return;
+  job=null;
+  stamp(get('#analysisNetwork'),t?LV.status==='local'?'本機排練':'即時同步':LV?.status==='connecting'?'連線中':LV?'未同步':'離線版');
+  if(!t)return manual();
+  if(mode==='I')initial(t);else if(mode==='P')practice(t);else if(mode==='B')observe(t);else quiz(t)
+ }
+ function select(k){
+  mode=k;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.report===k)));update();panel.scrollTop=0
+ }
+ function show(){
+  if(panel.open){panel.close();return}
+  if(document.querySelector('dialog[open]')||!menu.hidden||!help.hidden)return;
+  if(!notes.hidden)toggleNotes();
+  panel.showModal();select(current());button.setAttribute('aria-expanded','true')
+ }
+ tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.report)));
+ button.addEventListener('click',show);
+ get('#analysisClose').addEventListener('click',()=>panel.close());
+ act.addEventListener('click',()=>{if(job)job()});
+ panel.addEventListener('close',()=>{clearTimeout(announcement);pending='';button.setAttribute('aria-expanded','false')});
+ panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key.toLowerCase()==='d'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat)panel.close()});
+ return {show,refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;update()})}}
+}
+
+var responseBoard=createResponseBoard();
 const startAt = /^#s(\d+)$/.exec(location.hash);
 screens[0].classList.add('on');
 go(startAt ? +startAt[1] - 1 : 0);
