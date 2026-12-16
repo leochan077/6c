@@ -2192,7 +2192,31 @@ body.showing12{overflow:hidden}
 </div>
 </div><aside class="notes" hidden><p class="say">先請學生說怎樣改善。大家都要做到三頁互通，完成後才挑戰另外兩項。</p><p class="do"></p></aside></section>
 
-<section class="screen " data-title="拆解一條連結" data-stage="2" data-min="1.5"><div class="unitNew"><h2 class="st">拆解一條連結</h2><p>按下連結前，先猜訪客會看到甚麼、按下會去哪裏。</p><div class="productNew"><code>&lt;a href="events.html"&gt;活動資訊&lt;/a&gt;</code></div><button onclick="this.nextElementSibling.hidden=false;this.hidden=true">揭示連結文字</button><div hidden>訪客看到「活動資訊」。 <button onclick="this.nextElementSibling.hidden=false;this.hidden=true">揭示目的地</button><div hidden>href 指向 events.html。 <button onclick="this.nextElementSibling.hidden=false;this.hidden=true">看完整連結</button><b hidden> 用 &lt;a href="…"&gt; 和 &lt;/a&gt; 包住文字，建立連結。</b></div></div></div><div hidden inert class="oldNew"><h2 class="st">三條連結怎樣組成選單？</h2><div class="walk" data-walk="nav">
+<section class="screen " data-title="拆解一條連結" data-stage="2" data-min="1.5"><div class="unitNew"><h2 class="st">拆解一條連結</h2><div id="linkLab">
+<div class="source6"><code>&lt;a href="<button data-part="1">events.html</button>"&gt;<button data-part="0">活動資訊</button>&lt;/a&gt;</code></div>
+<div class="pair6"><div class="guide6"><strong></strong><div role="status"></div><button type="button">重新試一次</button></div>
+<div class="web6"><div>● ● ●　 <span>index.html</span></div><iframe title="蓮灣中學連結測試"></iframe></div></div></div>
+<style>
+#linkLab{font-size:clamp(18px,1.78vw,27px);line-height:1.5;color:#183e35}
+#linkLab .source6{background:#122e34;color:#f8f4df;text-align:center;padding:.62em 0;box-shadow:5px 5px #bc9b66;border-radius:7px;margin:0 0 1em}
+#linkLab code{font:bold 2.85vw/1.5 Consolas,monospace;white-space:nowrap;background:none;color:inherit;padding:0}
+#linkLab code button{font:inherit;margin:0;padding:0 .12em;border:2px dashed #bbd3cb;color:white;background:#21454c;vertical-align:baseline}
+#linkLab code button:hover,#linkLab code button:focus-visible{border-color:#ffcb57;background:#395761}
+#linkLab [data-part="0"].hit{background:#ffda73;color:#193636;border-color:transparent}
+#linkLab [data-part="1"].hit{background:#a2eacf;color:#123935;border-color:transparent}
+#linkLab .pair6{display:grid;grid-template-columns:31% 1fr;gap:2%;align-items:center}
+#linkLab .guide6{border-left:6px solid #b1402c;padding-left:1em}
+#linkLab strong{font-size:.86em;color:#a33121;letter-spacing:.06em}
+#linkLab [role=status]{margin:.5em 0;font-size:1.1em;font-weight:800}
+#linkLab .guide6 button{background:none;color:#214b41;border:0;text-decoration:underline;padding:0;margin:.6em 0;font-size:.8em}
+#linkLab .web6{border:3px solid #173d35;background:#dfeae5;border-radius:10px;overflow:hidden;box-shadow:5px 5px #173d35}
+#linkLab .web6>div{padding:.32em .8em;font:700 .85em/1.4 Consolas,monospace}
+#linkLab iframe{display:block;width:100%;height:43vh;border:0}
+.screen #linkLab iframe{height:370px}
+@media(max-width:800px){#linkLab .pair6{display:block}#linkLab .guide6{margin-bottom:1em}#linkLab code{font-size:3.4vw}}
+@media(prefers-reduced-motion:no-preference){#linkLab .hit,#linkLab .flash6{animation:popLink .46s ease-out}@keyframes popLink{45%{transform:scale(1.09);box-shadow:0 0 0 5px #ffca57}}}
+</style>
+</div><div hidden inert class="oldNew"><h2 class="st">三條連結怎樣組成選單？</h2><div class="walk" data-walk="nav">
  <div class="hopRail" role="group" aria-label="選擇示範步驟"><button type="button" data-hop="0"><i>01</i>一條連結</button><button type="button" data-hop="1"><i>02</i>三條連結</button><button type="button" data-hop="2"><i>03</i>加上 &lt;nav&gt;</button><button type="button" data-hop="3"><i>04</i>跳到導覽區</button></div>
  <div class="twinDemo">
  <div class="typeBoard"><div class="editBand"></div><div class="typed" id="navExample"></div><div class="typeFoot"></div></div>
@@ -2602,7 +2626,7 @@ function next() {
   if(cur===2){go(3);return}
   const intro=window.macPrelude;
   if(intro?.active()){intro.advance();return}
-  if(cur===5){const b=[...screens[cur].querySelectorAll(".unitNew button")].find(v=>v.offsetWidth);if(b){b.click();return}}
+  if(cur===5){if(!document.getElementById("linkLab").advance())go(6);return}
   if(walkAction(1))return;
   const f = frags(screens[cur]).find(x => !x.classList.contains('shown'));
   if (f) setFrag(f, true); else go(cur + 1);
@@ -2939,12 +2963,44 @@ function miniSite(v,f,css=''){
 }
 
 function demoPage(v){return (f,sim)=>({title:pageTitle(f),html:docStart(pageTitle(f),'')+miniSite(v,f,sim?.extraCss||'')})}
+function setupLinkLab(){
+ const lab=document.getElementById('linkLab'),frame=lab.querySelector('iframe'),status=lab.querySelector('[role=status]'),url=lab.querySelector('.web6 span')
+ const prompts=['訪客會看到哪幾個字？請在上方的程式碼按一下。','訪客看到「活動資訊」。按下去會開啟哪個檔案？請在程式碼找出來。','href 指向 events.html。試按校網上的「活動資訊」，看看網址有甚麼變化。','成功開啟活動資訊！連結文字告訴訪客去哪裏，href 告訴瀏覽器開啟哪個檔案。']
+ let step=0
+ function update(){
+  lab.querySelector('strong').textContent=['01　找出連結文字','02　找出目的地','03　試按連結','✓　核對網址'][step]
+  status.textContent=prompts[step]
+  lab.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('hit',Number(b.dataset.part)<step))
+  url.textContent=F3[step===3?2:0]
+  url.style.background=step===3?'#a2eacf':''
+  const color=step===1?'#ffda73':'#a2eacf'
+  frame.onload=()=>{
+   const doc=frame.contentDocument;if(typeof bindLabKeys==='function')bindLabKeys(doc)
+   doc.querySelectorAll('nav a').forEach(a=>{
+    if(a.getAttribute('href')!=='events.html'){a.removeAttribute('href');return}
+    if(step===0){a.textContent='？';a.removeAttribute('href')}
+    a.onclick=e=>{e.preventDefault();if(step===2)advance();else if(step<2)status.textContent=prompts[step]}
+   })
+  }
+  frame.srcdoc='<!doctype html><html lang="zh-Hant">'+miniSite('B',url.textContent,'nav a:last-child{background:'+color+';color:#123935;border-bottom-color:#ecae36}nav a:not([href]){pointer-events:none}'+(step===2?'@media(prefers-reduced-motion:no-preference){nav a:last-child{animation:cue 1s 3}@keyframes cue{50%{box-shadow:inset 0 0 0 4px #da8624}}}':''))
+ }
+ function advance(){if(step===3)return false;step++;update();return true}
+ lab.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{
+  if(+b.dataset.part===step)advance()
+  else if(step<2)status.textContent=step?'「活動資訊」是顯示的文字。看看 href 的引號內寫了甚麼。':'這是檔名。再看看兩個標籤之間的文字。'
+ })
+ lab.querySelector('.guide6 button').onclick=()=>{step=0;update()}
+ lab.advance=advance;update()
+}
+window.addEventListener('DOMContentLoaded',setupLinkLab)
+
+function bindLabKeys(doc){doc.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))onKey(e)})}
 function showProduct(f){
  const view=document.getElementById('productFrame')
  document.getElementById('productURL').textContent=f
- view.onload=()=>view.contentDocument.addEventListener('click',e=>{
+ view.onload=()=>{bindLabKeys(view.contentDocument);view.contentDocument.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a)return;e.preventDefault();const dest=a.getAttribute('href');if(F3.includes(dest))showProduct(dest)
- })
+ })}
  view.srcdoc='<!doctype html><html lang="zh-Hant">'+miniSite('B',f,'')
 }
 function campusPage(f,sim){return demoPage('A')(f,sim)}
