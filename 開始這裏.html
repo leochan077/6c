@@ -2115,6 +2115,36 @@ body.earlyLesson :is(#quest,#qcountBox),body:has(.cover.on) :is(#who,.brand,.cov
 .schoolBtn:after{content:"";position:absolute;inset:-6px;border:2px solid #c28b31;border-radius:13px;pointer-events:none}
 .unitNew .frameNew .schoolBtn:is(:hover,:focus-visible){background:#206454;transform:translateY(-2px);outline:3px solid #ffda83;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.on .schoolBtn:after{animation:schoolRing 1.75s ease-out 3}@keyframes schoolRing{0%,100%{box-shadow:0 0 0 0 #e7a72d00}20%{box-shadow:0 0 0 1px #e7a72daa}90%{box-shadow:0 0 0 10px #e7a72d00}}}
+</style><style id="lessonRouteStyle">
+#quizThree [hidden],.routePage :is(.found3,.wideMsg3) [hidden]{display:none!important}
+#quizThree .reviewThree{font-size:clamp(17px,2.6vh,24px);line-height:1.5}
+#quizThree .reviewThree strong{display:block;color:#154839}
+#quizThree .reviewThree ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;padding:5px 4px;margin:4px 0 16px;gap:8px 32px;max-height:22vh;overflow:auto}
+#quizThree .reviewThree li{position:relative;background:#dcefe1;color:#133f31;border:2px solid #48785e;border-radius:6px;font-weight:800;padding:.25em .52em}
+#quizThree .reviewThree li+li:before{position:absolute;left:-29px;content:"→";color:#436457}
+#quizThree .reviewThree .extraThree{background:#fff1cb;color:#824422;border-color:#c98e47}
+#quizThree .sortFeedbackThree{color:#a52d20;font-weight:700;margin:8px 0}
+#quizThree .pickThree button{background:#f8f4e8;border:2px solid #194d40;color:#194d40;border-radius:6px;font-weight:750;cursor:pointer;padding-block:.36em}
+#quizThree .pickThree button:disabled{opacity:.42;cursor:default}
+#quizThree .pickThree button:is(:hover,:focus-visible):enabled{background:#ffe29f}
+#quizThree .reviewThree .routeFactThree{font-weight:800;color:#173f34;margin:.5em 0;border-left:5px solid #bc452f;padding-left:.55em}
+#quizThree .actionsThree button{font:inherit;font-size:clamp(16px,2.4vh,21px);padding:7px 11px;cursor:pointer;border-radius:6px}
+#quizThree .actionsThree button:disabled{cursor:default}
+#quizThree .exerciseThree[hidden]~.actionsThree button[data-close3]{background:#184a3a;color:white}
+.routePage .found3:has(.discussThree:not([hidden])){font-size:clamp(16px,2.5vh,22px);line-height:1.45}
+.routePage .discussThree p{color:#123c32}
+.routePage .discussThree p+p{color:#922f23}
+.routePage .wideMsg3 .discussThree p{display:inline-block;margin-right:14px}
+#firstRouteCard ol:has(li:nth-child(4)){display:flex;gap:5px;flex-wrap:wrap;max-height:22vh;overflow:auto;font-size:.93em}
+#firstRouteCard ol:has(li:nth-child(4)) li{border:0;border-radius:4px;padding:3px 6px;margin:0}
+#firstRouteCard ol:has(li:nth-child(4)) li+li:before{content:'→ ';color:#27684e}
+#firstRouteCard ol:has(li:nth-child(4)) li:not(:first-child):not(:nth-last-child(-n+2)){background:#fff1cb;color:#824422}
+.routePage .found3 .discussThree p{line-height:1.5}
+#quizThree .reviewThree .actualThree ol:has(.extraThree) li.extraThree{border-style:dashed}
+@media(prefers-reduced-motion:no-preference){
+ #quizThree .reviewThree li{animation:stepInThree .35s var(--delay) ease-out backwards}
+ @keyframes stepInThree{from{transform:translateX(-7px);opacity:.1}65%{background-color:#ffe28d}}
+}
 </style></head>
 <body>
 
@@ -2211,7 +2241,7 @@ body.earlyLesson :is(#quest,#qcountBox),body:has(.cover.on) :is(#who,.brand,.cov
         </div>
         <div class="journey3">
   <div class="ask3" id="guide2"></div>
-  <div class="found3" hidden><b>✓ 找到「活動資訊」了！</b><span data-count3></span><p class="sortedPathThree" hidden><small>最短路線</small>學校介紹 → 首頁 → 活動資訊</p><button class="btn45" type="button" data-again3>排列路線</button><div class="discussThree" hidden>等老師抽問，接着到第 4 頁試版本 B。</div></div>
+  <div class="found3" hidden><b>✓ 找到「活動資訊」了！</b><span data-count3></span><p class="sortedPathThree" hidden><small>最短路線</small>學校介紹 → 首頁 → 活動資訊</p><button class="btn45" type="button" data-again3>排列路線</button><div class="discussThree" hidden><p>剛才哪一步最不方便？</p><p>換你來設計，你會怎樣改善？</p></div></div>
   <div class="count3" hidden></div>
   <ol class="log" id="log2"></ol>
  </div></div>
@@ -2230,13 +2260,13 @@ body.earlyLesson :is(#quest,#qcountBox),body:has(.cover.on) :is(#who,.brand,.cov
   <div class="wideMsg3" role="status"></div>
  </div>
  </div>
- <div class="core" id="core2" hidden><small>核心問題</small>怎樣讓家長從介紹頁一按就找到工作坊時間？</div>
+ <div class="core" id="core2" hidden><small>核心問題</small>剛才哪一步最不方便？你會怎樣改善？</div>
   </div>
 
 <dialog class="ask45" id="taskThree"><h2>換個網站試試</h2><p></p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog>
  <dialog class="ask45" id="quizThree" aria-labelledby="sortThreeTitle">
    <h2 id="sortThreeTitle">排出版本 A 的最短路線</h2>
-   <p class="sortInstructionThree"><span data-sort-count3></span>按先後次序選出三個頁面。</p>
+   <div class="exerciseThree"><p class="sortInstructionThree">從「學校介紹」出發，按順序選出三個頁面。重複走過的頁面只選一次。</p>
    <div class="pickThree" role="group" aria-label="可選頁面">
      <button type="button" data-sort3="首頁">首頁</button>
      <button type="button" data-sort3="活動資訊">活動資訊</button>
@@ -2244,7 +2274,7 @@ body.earlyLesson :is(#quest,#qcountBox),body:has(.cover.on) :is(#who,.brand,.cov
    </div>
    <ol class="slotsThree" aria-label="已排列的頁面"><li></li><li></li><li></li></ol>
    <p class="sortFeedbackThree" role="status" aria-live="polite"></p>
-   <div class="actionsThree">
+   </div><div class="reviewThree" hidden><div class="actualThree"></div><div class="bestThree"></div><p class="routeFactThree"></p></div><div class="actionsThree">
      <button class="btn45" type="button" data-check3>核對次序</button>
      <button type="button" data-clear3>重新排列</button>
      <button type="button" data-close3>返回網站</button>
@@ -2911,7 +2941,7 @@ function taskThree(){
  d.showModal()
 }
 function blankRouteThree(){
- return {clicks:0, arrived:false, log:[], firstRoute:null, order:[], solved:false};
+ return {clicks:0, arrived:false, log:[], firstRoute:null, order:[], routeHint:"", solved:false};
 }
 function recordRouteThree(state, from, to, draw){
  if(state.arrived || from===to)return;
@@ -2922,41 +2952,65 @@ function recordRouteThree(state, from, to, draw){
  draw();
  if(state.arrived)quizThree(state,draw);
 }
-function quizThree(state, draw){
+function quizThree(state,draw){
  const q=$('#quizThree');
  if(q.open||!state.firstRoute)return;
- const tiles=$$('[data-sort3]',q), slots=$$('.slotsThree li',q), hint=$('.sortFeedbackThree',q);
- const check=$('[data-check3]',q), reset=$('[data-clear3]',q), close=$('[data-close3]',q);
  const route=['學校介紹','首頁','活動資訊'];
+ const tiles=$$('[data-sort3]',q),slots=$$('.slotsThree li',q);
+ const check=$('[data-check3]',q),reset=$('[data-clear3]',q),close=$('[data-close3]',q),hint=$('.sortFeedbackThree',q);
+ const result=$('.reviewThree',q), exercise=$('.exerciseThree',q);
  function paint(){
-   slots.forEach((slot,i)=>{slot.textContent=state.order[i]||'待選';slot.classList.toggle('filled',!!state.order[i])});
-   tiles.forEach(tile=>{tile.disabled=state.solved||state.order.includes(tile.dataset.sort3)});
-   check.disabled=state.solved||state.order.length<route.length;
-   reset.disabled=state.solved||!state.order.length;
-   close.textContent=state.solved?'完成，返回網站':'返回網站';
-   if(state.solved)hint.textContent='次序正確。這條最短路線要按兩次。';
+  const done=state.solved;
+  $('#sortThreeTitle',q).textContent=done?'排對了！回看剛才的路線':'排出版本 A 的最短路線';
+  exercise.hidden=check.hidden=reset.hidden=done;result.hidden=!done;
+  close.textContent=done?'想一想 →':'返回網站';
+  if(done){
+   const n=state.firstRoute.length-1;
+   const render=(box,path,label)=>{
+    box.replaceChildren();
+    const head=document.createElement('strong');head.textContent=label;box.append(head);
+    const list=document.createElement('ol');
+    for(const [i,title] of path.entries()){
+     const item=document.createElement('li');
+     item.textContent=title;item.style.setProperty('--delay',Math.min(i*230,1350)+'ms');
+     if(path.length>3&&i>0&&i<path.length-2)item.className='extraThree';
+     list.append(item);
+    }
+    box.append(list);
+   };
+   render($('.actualThree',q),state.firstRoute,n===2?'你走的就是最短路線':'實際路線　｜　換頁 '+n+' 次');
+   const best=$('.bestThree',q);best.hidden=n===2;
+   if(n>2)render(best,route,'最短路線　｜　少走 '+(n-2)+' 步');
+   $('.routeFactThree',q).textContent='最短路線經過 3 個頁面，換頁 2 次。';
+   return;
+  }
+  slots.forEach((slot,i)=>{slot.textContent=state.order[i]||'待選';slot.classList.toggle('filled',!!state.order[i])});
+  tiles.forEach(tile=>tile.disabled=state.order.includes(tile.dataset.sort3));
+  check.disabled=state.order.length<3;reset.disabled=!state.order.length;
+  hint.textContent=state.routeHint||'';
  }
  tiles.forEach(tile=>tile.onclick=()=>{
-   state.order.push(tile.dataset.sort3);
-   hint.textContent='';paint();
-   (tiles.find(button=>!button.disabled)||check).focus();
+  state.order.push(tile.dataset.sort3);state.routeHint='';paint();
+  (tiles.find(b=>!b.disabled)||check).focus();
  });
- reset.onclick=()=>{state.order=[];hint.textContent='';paint();tiles[0].focus()};
+ reset.onclick=()=>{state.order=[];state.routeHint='';paint();tiles[0].focus()};
  check.onclick=()=>{
-   if(!route.every((title,i)=>title===state.order[i])){
-     hint.textContent='次序未正確。想想從哪一頁出發，再重新排列。';
-     reset.focus();return;
-   }
-   state.solved=true;draw();paint();close.focus();
-   if(typeof award==='function'&&document.getElementById('log2'))award('parent',close,'次序正確！');
+  if(state.solved)return;
+  const i=route.findIndex((v,j)=>v!==state.order[j]);
+  if(i>=0){
+   state.order.length=i;
+   state.routeHint=i===0?'先選你一開始所在的頁面。':'起點正確。「學校介紹」沒有直達連結，要先去哪一頁？';
+   paint();tiles.find(b=>!b.disabled).focus();return;
+  }
+  state.solved=true;draw();paint();close.focus();
+  if(typeof award==='function'&&document.getElementById('log2'))award('parent',close,'次序正確！');
  };
  close.onclick=()=>q.close();
- q.addEventListener('close',()=>{
-   const opener=document.querySelector('.routeWide3 .wideMsg3 [data-again3]')||document.querySelector('.found3 [data-again3]');
-   opener?.focus({preventScroll:true});
- },{once:true});
- $('[data-sort-count3]',q).textContent='首次到達時按了 '+state.clicks+' 次。';
- hint.textContent='';paint();q.showModal();
+ q.onclose=()=>{
+  const opener=document.querySelector('.routeWide3 .wideMsg3 [data-again3]')||document.querySelector('.found3 [data-again3]');
+  opener?.focus({preventScroll:true});
+ };
+ paint();q.showModal();q.scrollTop=0;
 }
 
 
@@ -3274,8 +3328,10 @@ function equipSchoolPreview(sim){
   const goal=state.arrived, n=state.clicks;
   const feedback=sheet.querySelector('.found3'), ask=sheet.querySelector('.ask3'),note=sheet.querySelector('.count3');
   feedback.hidden=!goal;
-  feedback.querySelector('[data-count3]').textContent='首次到達時按了 '+n+' 次。';
-   feedback.querySelector('[data-again3]').textContent=state.solved?'重看排列':'排列路線';
+  const count=feedback.querySelector('[data-count3]');
+  count.hidden=!state.solved;
+  count.textContent=state.solved?'實際換頁 '+n+' 次　｜　最少 2 次':'';
+   feedback.querySelector('[data-again3]').textContent=state.solved?'重看路線':'排列路線';
    feedback.querySelector('.sortedPathThree').hidden=!state.solved;
    feedback.querySelector('.discussThree').hidden=!state.solved;
    panel.querySelector('.wideMsg3').innerHTML=goal?feedback.innerHTML:'';
@@ -3283,7 +3339,7 @@ function equipSchoolPreview(sim){
   if(!goal){
     const home=sim.loc.file==='index.html';
     ask.innerHTML=home?'<b>已回到首頁。接下來按哪裏？</b><small>看看哪一項和你要找的資料有關。</small>':
-      (teacher?'<b>你會先按哪裏？</b><small>試試看，家長要怎樣查找花磚工作坊？</small>':'<b>你會先按哪裏？</b><small>看看頁面上有哪些選擇。</small>')
+      (teacher?'<b>你會先按哪裏？</b><small>看看頁面上有哪些選擇。</small>':'<b>你會先按哪裏？</b><small>看看頁面上有哪些選擇。</small>')
   }
   note.hidden=!n||goal;note.textContent='已按 '+n+' 次';
   const log=sheet.querySelector('.log');
@@ -3386,7 +3442,7 @@ function useFirstRoute(){
  }
  panel.style.setProperty('display','none','important');card.hidden=false
  cnt.A=route.length-1;cnt.aA=true
- card.querySelector('strong').textContent='首次到達時按了 '+cnt.A+' 次'
+ card.querySelector('strong').textContent='實際換頁 '+cnt.A+' 次'+(cnt.A>2?'　｜　最少 2 次':'')
  const list=card.querySelector('ol');list.replaceChildren()
  for(const title of route){const li=document.createElement('li');li.textContent=title;list.append(li)}
  feedback5('A')
