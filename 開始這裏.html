@@ -3806,6 +3806,26 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 #taskThree .tryRoute{border-left:5px solid var(--az-gold);padding-left:17px;margin:0 0 25px;line-height:1.56;text-wrap:pretty}
 #taskThree .tryRoute strong{color:var(--az-red);font-weight:850;white-space:nowrap}
 #taskThree h2{font-size:clamp(23px,3.1vw,38px)}
+
+/* Page 4. Keep the first trip distinct from the shortest route. */
+[data-leaf].comparePage #mission4 .aim4{padding:12px 16px;background:var(--az-pale);border-left:5px solid var(--az-blue);color:var(--az-deep)}
+[data-leaf].comparePage .controls45 .btn45:disabled{opacity:.58;cursor:default;pointer-events:none}
+[data-leaf].comparePage #questions4{padding:clamp(18px,3vw,34px)}
+[data-leaf].comparePage #questions4 h2{margin-bottom:12px;font-size:clamp(25px,3vw,36px)}
+[data-leaf].comparePage .paths4{display:grid;gap:5px;margin:0 0 12px;font:750 clamp(18px,1.75vw,24px)/1.4 var(--az-font)}
+[data-leaf].comparePage .paths4>div{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:10px 14px;background:var(--az-pale);color:var(--az-deep)}
+[data-leaf].comparePage .paths4>div+div{background:var(--az-mint);color:var(--az-green)}
+[data-leaf].comparePage .paths4 strong{color:var(--az-red);background:var(--az-white);padding:0 4px}
+[data-leaf].comparePage #questions4 #after4{font-size:18px;color:var(--az-muted);margin:4px 0 14px}
+[data-leaf].comparePage #questions4 .qbox p{margin:4px 0 10px;font-size:clamp(19px,2vw,25px)}
+[data-leaf].comparePage #q4b{display:grid;grid-template-columns:1fr;gap:6px;margin:0}
+[data-leaf].comparePage #questions4 #q4b .ch{width:100%;text-align:left;margin:0;padding:7px 14px;line-height:1.35}
+[data-leaf].comparePage #fb4{margin:10px 0 0;min-height:0;font:700 19px/1.45 var(--az-font)}
+[data-leaf].comparePage #fb4:empty{display:none}
+@media(max-width:640px){
+ [data-leaf].comparePage .paths4>div{grid-template-columns:1fr auto;gap:3px;padding:8px}
+ [data-leaf].comparePage .paths4 span{grid-row:2;grid-column:1/-1;font-size:16px}
+}
 </style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
@@ -3921,16 +3941,15 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 <section class="pg comparePage" data-title="比較兩個版本" data-stage="1" data-min="2" data-leaf="4">
   <div class="wrap">
     <h2 class="pt" tabindex="-1"><span class="no">4</span>比較兩個版本</h2>
-    <div class="azCompareBrief"><p class="task"><b>任務</b><span><span id="guide4" role="status">兩版都從「學校介紹」找「活動資訊」。</span></span></p>
-    <dialog class="ask45" id="mission4"><h2>嘗試此網的第二版本</h2><p>從同一頁「學校介紹」出發，找到「活動資訊」。</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>觀察版本 B 的選單</h2><div id="after4" hidden>
-      <div class="race"><p class="recap5">兩版實際換頁次數</p>
-        <div class="lane"><span class="tag tagA">版本A</span><div class="bar a"><i id="raceA"></i></div><span id="raceAn"></span></div>
-        <div class="lane"><span class="tag tagB">版本B</span><div class="bar b"><i id="raceB"></i></div><span id="raceBn"></span></div>
-      </div>
-    </div><div class="qbox">
-        <p>在版本 B 換頁後，甚麼保持不變？</p><div class="choices" id="q4b"></div>
-        <div class="fb" id="fb4"></div>
-      </div><button class="btn45" onclick="this.closest('dialog').close()">返回網站</button></dialog><div class="controls45"><button class="btn45" onclick="document.getElementById('mission4').showModal()">重看任務</button><button class="btn45" onclick="document.getElementById('questions4').showModal()">觀察選單</button></div></div><div class="compareGrid"><div class="siteArea3 duelSite" role="group" aria-label="版本 A"><div class="siteTools3">
+    <div class="azCompareBrief"><p class="task"><b>任務</b><span><span id="guide4" role="status">從「學校介紹」找「活動資訊」，比較兩版的路線。</span></span></p>
+    <dialog class="ask45" id="mission4"><h2>嘗試此網的第二版本</h2><p>從「學校介紹」出發，找出「活動資訊」。</p><p class="aim4">比一比，兩個版本最少各要換頁幾次？</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>版本 B 省去了哪一步？</h2>
+ <div class="paths4" aria-label="兩個版本的最短路線">
+  <div><b>版本 A</b><span>學校介紹 → <strong>首頁</strong> → 活動資訊</span><small>最少 2 次</small></div>
+  <div><b>版本 B</b><span>學校介紹 → 活動資訊</span><small>最少 1 次</small></div>
+ </div><p id="after4" hidden></p><div class="qbox">
+        <p>版本 B 的哪個設計，讓你可以省去這一步？</p><div class="choices" id="q4b"></div>
+        <div class="fb" id="fb4" role="status"></div>
+      </div><button class="btn45" onclick="this.closest('dialog').close()">返回網站</button></dialog><div class="controls45"><button class="btn45" onclick="document.getElementById('mission4').showModal()">重看任務</button><button class="btn45" disabled onclick="document.getElementById('questions4').showModal()">比較路線</button></div></div><div class="compareGrid"><div class="siteArea3 duelSite" role="group" aria-label="版本 A"><div class="siteTools3">
    <strong>版本 A</strong>
    <div class="zoomStep3" role="group" aria-label="版本 A 網站縮放">
     <button type="button" data-zoom="-1" aria-label="縮小網頁" title="縮小網頁">−</button>
@@ -4428,11 +4447,13 @@ function lessonPopup(section){document.querySelectorAll('.ask45[open]').forEach(
  if(!task.dataset.seen){
    const hasA=!!s2.firstRoute;
    task.querySelector('h2').textContent=hasA?'嘗試此網的第二版本':'試走兩個版本';
-   task.querySelector('p').textContent=hasA?'從「學校介紹」出發，再找一次「活動資訊」。':'由「學校介紹」到「活動資訊」。若未試過版本 A，請兩版都試一次。';
+   task.querySelector('button').textContent=hasA?'試試版本 B':'開始比較';
+   if(hasA)task.querySelector('.aim4').textContent='同樣從「學校介紹」找「活動資訊」。比一比，兩個版本最少各要換頁幾次？';
+   task.querySelector('p').textContent=hasA?'剛才，你要先回首頁，才能找到「活動資訊」。換了設計，還需要這一步嗎？':'先試版本 A，再試版本 B。兩次都從「學校介紹」出發，找出「活動資訊」。';
 
    task.dataset.seen='1';
    task.addEventListener('close',()=>{
-    if(innerWidth<=960&&section.classList.contains('on'))$('#simB').scrollIntoView({block:'center',behavior:'instant'});
+    if(innerWidth<=960&&section.classList.contains('on'))$(hasA?'#simB':'#simA').scrollIntoView({block:'center',behavior:'instant'});
    });
    task.showModal();
   }
@@ -4763,16 +4784,17 @@ function feedback5(v){
   const card=document.getElementById('firstRouteCard');
   if(card&&!card.hidden){
     const hint=card.querySelector('p');
-    hint.textContent=b?'同一起點和目的頁，最少換頁次數有何不同？':'試試版本 B。由同一頁出發，你要換頁幾次？';
+    hint.textContent=b?'比較最短路線，看看哪一步可以省去。':'留意沿途經過哪些頁面。';
     card.querySelector('.azRouteCount').hidden=!b;
     card.querySelector('.azRouteCount b').innerHTML='實走 '+Number(cnt.B)+' 次，<em>最少 1 次</em>';
   }
  const label=banner.querySelector('b');
  if(label)label.textContent=a&&b?'已找到':'任務';
- const message=a&&b?'兩版都找到了。試在版本 B 換頁，看看選單有甚麼不變。':a?'在版本 B 從「學校介紹」找到「活動資訊」。':b?'試試版本 A，從同一起點找到「活動資訊」。':initialPrompt5;
+ const message=a&&b?'按「比較路線」，看看版本 B 少了哪一步。':a?'在版本 B 找「活動資訊」。還要先回首頁嗎？':b?'再試版本 A，從「學校介紹」找「活動資訊」。':initialPrompt5;
   prompt5.textContent=message;
   const ask=document.querySelector('.controls45 button:last-child');
   ask.classList.toggle('azReady',a&&b);
+  if(student)ask.disabled=!(a&&b);
  if(!student)return;
  clearTimeout(follow5);
  if(!cnt['a'+v]||panel.classList.contains('wide5'))return;
@@ -4852,28 +4874,23 @@ function guide4(v){
  const a=cnt.aA,b=cnt.aB;
  if(!a||!b)return;
  $('#after4').hidden=false;
- const mx=Math.max(cnt.A,cnt.B,2);
- for(const k of ['A','B']){
-  $('#race'+k+'n').textContent=cnt[k]+' 次';
-  requestAnimationFrame(()=>{const bar=$('#race'+k);bar.style.removeProperty('width');bar.style.transform='scaleX('+(cnt[k]/mx)+')'});
- }
- if(cnt.A>2||cnt.B>1)$('#fb4').textContent='你走過的路線和最短路線有何不同？';
-
+ const recap=$('#after4');
+ recap.textContent='你實際換頁的次數　A '+cnt.A+' 次，B '+cnt.B+' 次。'+(cnt.A>2||cnt.B>1?'試對照上面的最短路線。':'');
 }
 $$('[data-reset4]').forEach(b=>b.onclick=()=>{
  const v=b.dataset.reset4;
  resetVersion5(v);$('#after4').hidden=true;guide4(v);
  $('#fb4').className='fb';$('#fb4').textContent='';
  $$('#questions4 .choices,#questions4 .ch').forEach(e=>e.classList.remove('solved','ok','no'));
- $('#raceA').style.width=$('#raceB').style.width='0';
+
 });
 function done4(){
  $('#fb4').className='fb ok';
- $('#fb4').textContent='答對了。換頁後，選項名稱和次序都保持一致。';
+ $('#fb4').textContent='答對了！在「學校介紹」按「活動資訊」就能直達，無須先回首頁。';
  award('compare',$('#q4b'),'答對了！');
 }
-choices($('#q4b'),['選項名稱和次序','網頁標題','網址列的檔名','頁面的主要內容'],0,done4,()=>{
- $('#fb4').className='fb no';$('#fb4').textContent='在版本 B 換一頁，看看哪一部分仍然一樣。';
+choices($('#q4b'),['每頁都有相同的導覽選單','每頁都加上「返回首頁」的連結','只在首頁列出其他頁面的連結'],0,done4,b=>{
+ $('#fb4').className='fb no';$('#fb4').textContent=b.dataset.i==='1'?'按「返回首頁」仍要多走一步。哪個設計讓你直接前往「活動資訊」？':'如果連結只放在首頁，從「學校介紹」出發，還要先去哪一頁？';
 });
 
 /* ---------- 5 從一條連結到一組選單：拆解一條連結 ---------- */
@@ -6117,7 +6134,7 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
      if(modal.classList.contains('popNew')&&q('.studioNew[data-hint-step="preview"]'))return previewLink(one('iframe',modal),n===9?'events.html':null);
      if(modal.id==='questions4'){
        if(teacher)return pick(one('.q:not(:has(.shown))>button',modal)||one(':scope>button',modal),'action');
-       return one('.choices.solved',modal)?pick(one(':scope>button',modal),'action'):task(one('.qbox',modal),one('.choices',modal));
+       return one('.choices.solved',modal)?pick(one(':scope>button',modal),'action'):task(one('.qbox > p',modal),one('.choices',modal));
      }
      if(modal.matches('#taskThree,#mission4'))return pick(one('button',modal),'action');
      return null;
