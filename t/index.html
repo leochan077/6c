@@ -4039,9 +4039,9 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 
 </section>
 
-<section class="screen " data-title="今天的作品" data-stage="1" data-min="1" data-leaf="5"><div class="unitNew"><h2 class="st">今天的作品</h2><div class="show45"><div class="azGuide"><h3>試用三頁選單</h3><p id="azGuideHint" role="status">從首頁按「學校介紹」，再按「活動資訊」。</p>
+<section class="screen " data-title="今天的作品" data-stage="1" data-min="1" data-leaf="5"><div class="unitNew"><h2 class="st">今天的作品</h2><div class="show45"><div class="azGuide"><h3>試用導覽選單</h3><p id="azGuideHint" role="status">從首頁按「學校介紹」，再按「活動資訊」。</p>
     <ol class="azItinerary"><li>首頁<code>index.html</code></li><li>學校介紹<code>about.html</code></li><li>活動資訊<code>events.html</code></li></ol>
-    <p>你的作品也要在三頁放上相同的選單，讓訪客直接往返。</p></div><div class="browser45"><div id="productURL"></div><iframe sandbox="allow-same-origin" id="productFrame" title="完成示例"></iframe></div></div></div></section>
+    <p>在本課中，你的作品也會在每頁中，都放上相同的導覽選單，方便訪客直達想要的頁面。</p></div><div class="browser45"><div id="productURL"></div><iframe sandbox="allow-same-origin" id="productFrame" title="完成示例"></iframe></div></div></div></section>
 
 <section class="screen" data-title="澳門街角的路牌" data-stage="2" data-min="2" data-leaf="6"><h2 class="st">澳門街角的路牌</h2><div class="singleLink"><div><div class="unit5"><b>想一想</b>程式碼的哪一部分像路牌？</div>
       <div class="code" aria-label="一條連結"><span class="hl" data-k="a">&lt;a</span> <span class="hl" data-k="href">href="events.html"</span><span class="hl" data-k="a">&gt;</span><span class="hl" data-k="text">活動資訊</span><span class="hl" data-k="a">&lt;/a&gt;</span></div>
@@ -4690,7 +4690,6 @@ function miniSite(v,f,css=''){
  header svg{width:2.35em;height:2.7em}
  header b{display:block;font:800 1.35em/1.3 var(--az-serif)}
  header small{display:block;font-size:.65em;font-weight:600}
- header span{margin-left:auto;font-size:.9em;color:var(--az-site)}
  nav{display:flex;gap:.7em;padding:0 3%;background:var(--az-site)}
  a,summary{cursor:pointer;font-weight:700;color:var(--az-link);text-underline-offset:.2em}
  nav a{text-decoration:none;color:var(--az-white);padding:.34em .8em;border-bottom:4px solid var(--az-clear)}
@@ -4717,7 +4716,7 @@ function miniSite(v,f,css=''){
  @media(max-height:450px){header{padding:.8vh 4%}header svg{height:2.1em;width:2em}header b{font-size:1.12em}nav a{padding:.23em .65em}article{padding:1vh 5%}h1{font-size:1.34em;margin-bottom:.3em}h1:after,footer{display:none}p,details{margin:.23em 0}.links{margin-top:.2em}.links a,.event{padding:.25em 0}}
  @media(min-width:660px) and (min-height:341px) and (max-height:450px){body{font-size:clamp(18px,min(3vw,5.5vh),22px)}}
  @media(max-height:340px){body{font-size:clamp(15px,min(2.6vw,5.3vh),19px)}header small{display:none}header svg{height:1.7em;width:1.7em}.links a{min-height:2em}}
- @media(max-width:560px){header span{display:none}main{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr)}nav{gap:0}nav a{padding:.46em}h1{font-size:1.23em}footer{display:none}.event{display:block}.photo small{font-size:.82em}}
+ @media(max-width:560px){main{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr)}nav{gap:0}nav a{padding:.46em}h1{font-size:1.23em}footer{display:none}.event{display:block}.photo small{font-size:.82em}}
  @media(max-width:390px){main{display:block}article{padding:.7em 4%}.photo{height:32vh}header small{display:none}}
  `+css
  const crest='<svg viewBox="0 0 52 60" aria-hidden="true"><path d="M2 3H50V31Q49 47 26 57Q3 47 2 31Z" fill="#153f58" stroke="#bc892f" stroke-width="3"/><path fill="#ffda83" d="M26 10Q14 23 26 33Q38 23 26 10M9 19Q9 33 24 34Q22 22 9 19M43 19Q43 33 28 34Q30 22 43 19"/><path d="M10 37Q19 35 26 40Q33 35 42 37M14 42Q21 41 26 45Q31 41 38 42" stroke="white" stroke-width="2.5" fill="none"/></svg>'
@@ -4727,7 +4726,7 @@ function miniSite(v,f,css=''){
  '<div class="event"><time>10:00</time><div>聖誕合唱<small>地下禮堂</small></div></div><div class="event"><time>10:30</time><div><b>葡式花磚聖誕工作坊</b><small>三樓美術室，手繪花磚掛飾</small></div></div>'
  ]
  const caption=['校園嘉年華','蓮灣中學校舍','葡式花磚彩繪'][i]
- return '<style>'+style+'</style><header>'+crest+'<div><b>蓮灣中學</b><small>Lotus Bay Secondary School</small></div><span>澳門文化及聖誕嘉年華</span></header>'+(v==='B'?'<nav>'+[0,1,2].map(link).join('')+'</nav>':'')+'<main><article><h1>'+['澳門文化及聖誕嘉年華','學校介紹','活動資訊'][i]+'</h1>'+contents[i]+(v==='A'?'<div class="links">'+(i?link(0):link(1)+link(2))+'</div>':'')+'</article><div class="photo" role="img" aria-label="'+caption+'"><small>'+caption+'</small></div></main><footer><span>蓮灣中學</span><span>澳門文化及聖誕嘉年華</span></footer>'
+ return '<style>'+style+'</style><header>'+crest+'<div><b>蓮灣中學</b><small>Lotus Bay Secondary School</small></div></header>'+(v==='B'?'<nav>'+[0,1,2].map(link).join('')+'</nav>':'')+'<main><article><h1>'+['澳門文化及聖誕嘉年華','學校介紹','活動資訊'][i]+'</h1>'+contents[i]+(v==='A'?'<div class="links">'+(i?link(0):link(1)+link(2))+'</div>':'')+'</article><div class="photo" role="img" aria-label="'+caption+'"><small>'+caption+'</small></div></main><footer><span>蓮灣中學</span><span>澳門文化及聖誕嘉年華</span></footer>'
 }
 
 function demoPage(v){return (f,sim)=>({title:pageTitle(f),html:docStart(pageTitle(f),'')+miniSite(v,f,sim?.extraCss||'')})}
@@ -4739,7 +4738,7 @@ function showProduct(f,seen=new Set()){
    item.classList.toggle('azSeen',seen.has(F3[j]));
    item.setAttribute('aria-current',j===i?'page':'false')
  });
- document.getElementById('azGuideHint').textContent=seen.size===3?'三頁都看過了。換頁時，哪些選項一直留在原位？':i===0?'從首頁按「學校介紹」，再按「活動資訊」。':'在這頁直接按「'+D.titles[F3.find(name=>!seen.has(name))]+'」，試試看。';
+ document.getElementById('azGuideHint').textContent=seen.size===3?'每頁都看過了。跳轉不同網頁時，有沒有發現甚麼文字一直留在原位？':i===0?'從首頁按「學校介紹」，再按「活動資訊」。':'在這頁直接按「'+D.titles[F3.find(name=>!seen.has(name))]+'」，試試看。';
 
  const view=document.getElementById('productFrame')
  document.getElementById('productURL').textContent=f
