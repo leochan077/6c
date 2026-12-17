@@ -3844,7 +3844,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 
 /* Page 7: a saved edit needs a separate click to test the link. */
 [data-leaf].fixPage .desk8 :is(.retryLink7,.repairDone){padding:0;line-height:1.5;font-size:clamp(17px,3.6cqw,22px)}
-[data-leaf].fixPage .desk8 :is(.retryLink7,.recap7){background:var(--az-pale);padding:12px 16px;border-left:5px solid var(--az-blue);border-radius:4px}
+[data-leaf].fixPage .desk8 .recap7{background:var(--az-pale);padding:12px 16px;border-left:5px solid var(--az-blue);border-radius:4px}
 [data-leaf].fixPage .desk8 .recap7{background:var(--az-mint);border-color:var(--az-green)}
 [data-leaf].fixPage .desk8 .recap7 strong{color:var(--az-green)}
 [data-leaf].fixPage .desk8 .retryLink7 strong{color:var(--az-deep)}
@@ -3854,6 +3854,35 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 [data-leaf].fixPage .desk8 .next7{margin-top:14px;background:var(--az-blue);color:var(--az-white)}
 [data-leaf].fixPage .desk8 :is(.next7,.redo7):hover{background:var(--az-deep);color:white}
 [data-leaf].fixPage .desk8 .wait7{color:var(--az-deep);margin:12px 0 0}
+
+/* One instruction at the same position throughout the repair. */
+[data-leaf].fixPage .task7{display:flex;align-items:center;gap:12px;min-height:46px;line-height:1.35;color:var(--az-deep)}
+[data-leaf].fixPage .step7{flex:none;min-width:3.5em;padding:5px 9px;background:var(--az-deep);color:white;border-radius:5px;font:800 clamp(15px,3cqw,18px)/1.35 var(--az-font);text-align:center}
+[data-leaf].fixPage .task7 .status8{padding:0;margin:0;background:none;color:inherit;font:800 clamp(17px,3.8cqw,24px)/1.38 var(--az-font)}
+[data-leaf].fixPage .task7[data-tone=ok]{color:var(--az-green)}
+[data-leaf].fixPage .task7[data-tone=ok] .step7{background:var(--az-green)}
+[data-leaf].fixPage .task7[data-tone=error]{color:var(--az-red)}
+[data-leaf].fixPage .winPeek8 #extract8:has(svg){display:grid;place-items:center;color:#8298ac}
+[data-leaf].fixPage .desk8 [data-part8=repair]{padding:0}
+[data-leaf].fixPage .desk8 .actions8{justify-content:flex-end}
+[data-leaf].fixPage .desk8 .retryLink7{padding:0;text-align:right;background:none;border:0}
+[data-leaf].fixPage:is([data-phase=start],[data-phase=verify]) .edit8 .line8{line-height:1.85;font-size:min(3.95cqw,26px)}
+[data-leaf].fixPage:is([data-phase=start],[data-phase=verify]) .edit8 .tab8+.line8{padding-top:20px}
+[data-leaf].fixPage:is([data-phase=start],[data-phase=verify]) .edit8 :is(.codeEdit8,.testCode8){padding-block:0 20px}
+[data-leaf].fixPage:is([data-phase=start],[data-phase=verify]) .task7 .status8{font-size:clamp(18px,4.4cqw,28px)}
+[data-leaf].fixPage .preview8:not(.wide5) .sim{height:clamp(360px,59vh,520px)!important}
+@media(max-width:960px){
+ [data-leaf].pg.fixPage .task7{min-height:38px;gap:8px}
+ [data-leaf].pg.fixPage .preview8:not(.wide5) .sim{height:clamp(300px,47vh,440px)!important}
+}
+
+[data-leaf].fixPage[data-step="2"] .desk8 #fileFix8{color:var(--az-gold);background:transparent;box-shadow:inset 0 -2px var(--az-gold)}
+[data-leaf].fixPage[data-step="2"] .actions8{visibility:hidden}
+@media(max-width:515px){
+ body #pager #prevBtn::before,body #pager #nextBtn::before{content:none}
+ body #pager button.nb{min-width:max-content;width:auto;white-space:nowrap}
+ body #pager .dots{min-width:0;flex:1}
+}
 </style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
@@ -4056,17 +4085,13 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 
 <section class="pg fixPage" data-title="修復失效的連結" data-stage="2" data-min="2" data-leaf="7"><div class="wrap"><h2 class="pt" tabindex="-1"><span class="no">7</span>修復失效的連結</h2><div class="fixGrid8">
  <div class="desk8">
-  <div class="trail8" aria-label="修復步驟"><span>① 試按</span><span>② 查檔案</span><span>③ 改連結</span><span>④ 再試連結</span></div>
+  <div class="task7" role="status" aria-atomic="true"><span class="step7">1 / 4</span><div class="status8">試按選單中的「活動資訊」。</div></div>
   <div class="edit8">
    <div class="tab8"><strong>index.html</strong><span>首頁的導覽選單</span></div>
    <div class="line8 sampleLink7">&lt;a href="<span>index.html</span>"&gt;首頁&lt;/a&gt;</div>
    <div class="line8 sampleLink7">&lt;a href="<span>about.html</span>"&gt;學校介紹&lt;/a&gt;</div>
    <div class="line8 testCode8">&lt;a href="<b>workshop.html</b>"&gt;活動資訊&lt;/a&gt;</div>
    <div class="line8 codeEdit8" hidden>&lt;a href="<input type="text" id="fileFix8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="首頁內活動資訊的 href 檔名" maxlength="48" value="workshop.html" readonly>"&gt;活動資訊&lt;/a&gt;</div>
-  </div>
-  <div class="try8" data-part8="start">
-
-   <div><strong>連結打不開</strong><p>試按「活動資訊」，再對照資料夾內的檔名。</p></div>
   </div>
   <div data-part8="repair" hidden>
    <div class="explorer8" role="group" aria-label="模擬 Windows 檔案總管">
@@ -4080,22 +4105,20 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
      <div class="winPeek8"><div class="winCol8 peekLabel8">預覽</div><div id="extract8"></div></div>
     </div>
    </div>
-   <div class="actions8"><button type="button" id="apply8">套用修改</button><span id="tipFix8">在黃色框填入檔名，按 Enter 也可套用。</span></div>
+   <div class="actions8"><button type="button" id="apply8">套用修改</button></div>
   </div>
   <div data-part8="verify" class="retryLink7" hidden>
-   <strong>再試一次</strong>
-   <p>請在「<span class="source7"></span>」的選單按「活動資訊」，看看開啟的網頁標題是否相符。</p>
    <button type="button" class="redo7">再改檔名</button>
   </div>
   <div data-part8="done" hidden class="repairDone">
    <div class="recap7"><strong>小結</strong>
-    <p>「活動資訊」是訪客看到的連結文字。<code>href</code> 指定要開啟的檔案，這裏是 <code>events.html</code>。</p>
-    <p>改好連結後，記得試按，再核對網頁標題。</p>
+    <p>「活動資訊」是連結文字，<code>href</code> 指向 <code>events.html</code>。</p>
+    <p>改好連結後，試按並核對網頁標題。</p>
    </div>
    <button type="button" class="next7">前往第 8 頁　即時檢核 →</button>
    <p class="wait7" hidden>請等老師翻到第 8 頁，再獨立作答。</p>
   </div>
-<div class="mobileMsg8" aria-hidden="true"></div><div id="cueFix8" role="status"></div>
+
  </div>
  <div class="siteArea3 preview8">
   <div class="siteTools3">
@@ -4109,7 +4132,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
    <button type="button" class="resetFix8">重試</button>
   </div>
   <div class="sim" id="sim6" data-w="614" data-h="372"></div>
-  <div class="status8" role="status">請在預覽中按「活動資訊」。</div>
+
  </div>
 </div></div></section>
 
@@ -5510,7 +5533,7 @@ draw5();
 /* 第 7 頁按實際出發頁修復連結，每頁保留自己的選單。 */
 function setupRepair8(){
  const sheet=document.querySelector('.fixPage'),one=s=>sheet.querySelector(s);
- const input=one('#fileFix8'),hint=one('#cueFix8'),message=one('.status8');
+ const input=one('#fileFix8'),message=one('.status8');
  const preview=one('.preview8'),desk=one('.desk8'),apply=one('#apply8');
  const [home,school,events]=F3,broken='workshop.html';
  const samples=sheet.querySelectorAll('[data-read8]'),extract=one('#extract8');
@@ -5533,13 +5556,13 @@ function setupRepair8(){
   },
   before(from,to,label){
    if(phase==='verify'&&label!=='活動資訊'){
-    say('要測試剛修改的連結，請按「活動資訊」。');return false;
+    say('再按「活動資訊」，核對網頁標題。');return false;
    }
    if(phase==='repair'&&from.file===source&&input.value!==menus[source][2]&&label==='活動資訊'){
     say('黃色框的檔名還未套用。請按「套用修改」。','error');toDesk();return false;
    }
    if(from.file===to.file&&label===D.titles[from.file]){
-    say('現在是「'+label+'」。'+'請試按另一個選項。');return false;
+    say(phase==='start'?'試按選單中的「活動資訊」。':'已在「'+label+'」。');return false;
    }
   },
   onNav(from,to,label){
@@ -5548,13 +5571,13 @@ function setupRepair8(){
     source=from.file;
     input.value=menus[source][2];
     if(to.file!==events){
-     const wrong=to.found?'開啟了「'+D.titles[to.file]+'」，但這頁沒有工作坊時間。':'找不到檔案「'+to.attempt+'」。';
+     const wrong=to.found?'開啟了「'+D.titles[to.file]+'」。再找找「活動資訊」。':'按檔名，找出「活動資訊」那一頁。';
      edit(wrong);
      return;
     }
     phase='done';render();
-    say('✓ 已修好！標題是「活動資訊」，檔名是 events.html。','ok');
-    if(!podium)award('fill',hint);
+    say('已修好！成功開啟「活動資訊」。','ok');
+    if(!podium)award('fill');
     toDesk();return;
    }
    orient(to.file);
@@ -5570,7 +5593,10 @@ function setupRepair8(){
   orient(sim.loc.file);
  },true);
  equipSchoolPreview(sim);
- function say(text,tone=''){message.textContent=text;message.dataset.tone=tone;one('.mobileMsg8').textContent=tone?text:'';one('.mobileMsg8').dataset.tone=tone}
+ function say(text,tone=''){
+  message.textContent=text;
+  one('.task7').dataset.tone=tone;
+ }
  function toDesk(){
   if(preview.classList.contains('wide5'))one('[aria-expanded]').click();
   if(!podium&&innerWidth<=960)desk.scrollIntoView({block:'center',behavior:'instant'});
@@ -5585,7 +5611,7 @@ function clearPreview(){
    sim.backBtn.setAttribute('aria-label','返回上一個網頁');
    sim.frame.title='測試三頁網站的選單';
   }
-  extract.replaceChildren('按檔名預覽網頁，找出「活動資訊」。');
+  extract.innerHTML='<svg width="52" height="44" viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="48" height="40" rx="4"/><path d="M2 12H50M7 7H10M13 7H16M9 21H30M9 27H42M9 33H34"/></svg>';
   samples.forEach(b=>b.setAttribute('aria-pressed','false'));
   one('.peekLabel8').textContent='預覽';
  }
@@ -5618,18 +5644,18 @@ function clearPreview(){
   sim.backBtn.setAttribute('aria-label','返回連結測試');
   sim.frame.title='檔案預覽：'+name;
   sim.frame.srcdoc=html;
-  say('核對網頁標題，再把「活動資訊」的檔名填入黃色框。');
+  input.dataset.dirty='';
+  mark(file===events?2:1);
+  say(file===events?'把這一頁的檔名填入黃框。':'這是「'+name+'」。再試另一個檔案。');
  }
  function labelSource(){
-  one('.source7').textContent=D.titles[source];
   one('.tab8 strong').textContent=source;
   one('.tab8 span').textContent=D.titles[source]+'的導覽選單';
   input.setAttribute('aria-label',D.titles[source]+'內活動資訊的 href 檔名');
  }
  function mark(n){
-  sheet.querySelectorAll('.trail8 span').forEach((node,i)=>{
-   node.classList.toggle('past8',i<n);node.setAttribute('aria-current',i===n?'step':'false');
-  });
+  sheet.dataset.step=String(n+1);
+  one('.step7').textContent=n===4?'✓':(n+1)+' / 4';
  }
  function render(){
   const n=({start:0,repair:1,verify:3,done:4})[phase];
@@ -5641,17 +5667,16 @@ function clearPreview(){
   input.style.width=input.readOnly?input.value.length+'ch':'';
   mark(n);
   sheet.querySelectorAll('[data-part8]').forEach(el=>el.hidden=el.dataset.part8!==phase);
-  hint.textContent=phase==='start'?'試按連結，再核對檔名。':'';
  }
  function edit(reason){
-  phase='repair';render();say(reason,'error');toDesk();
+  phase='repair';input.dataset.dirty='';render();say(reason,reason.startsWith('開啟了')?'error':'');toDesk();
  }
  function orient(file){
-  if(phase==='done'){say('已修正連結。現在是「'+D.titles[file]+'」。','ok');return}
+  if(phase==='done'){say('已修好！現在是「'+D.titles[file]+'」。','ok');return}
   if(phase==='start'&&[home,school].includes(file)){
-   source=file;labelSource();say('請在「'+D.titles[file]+'」的選單按「活動資訊」。');return;
+   source=file;labelSource();say('試按選單中的「活動資訊」。');return;
   }
-  say('請修正「'+D.titles[source]+'」的連結，再按「套用修改」。');
+  mark(1);say('按檔名，找出「活動資訊」那一頁。');
  }
  function applyChange(){input.dataset.dirty='error';
   if(phase!=='repair')return;
@@ -5666,29 +5691,33 @@ function clearPreview(){
   input.blur();clearPreview();menus[source][2]=name;
   phase='verify';render();
   sim.o.start=source;sim.reset();
-  say('已套用修改。請再按一次「活動資訊」。');
+  say('再按「活動資訊」，核對網頁標題。');
   toSite();
  }
  samples.forEach(b=>b.onclick=()=>{
   samples.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
   const idx=Number(b.dataset.read8);
   previewFile(F3[idx]);
-  mark(1);
  });
- input.addEventListener('click',()=>{if(phase==='repair')mark(2)});
+ input.addEventListener('focus',()=>{
+  if(phase==='repair'){
+   mark(2);
+   if(input.dataset.dirty!=='error')say('在黃框填入「活動資訊」的檔名。');
+  }
+ });
  input.addEventListener('input',()=>{
-  if(phase==='repair'){input.dataset.dirty='yes';mark(2);say('按「套用修改」，再試按「活動資訊」。')}
+  if(phase==='repair'){input.dataset.dirty='yes';mark(2);say(input.value.trim().toLowerCase().endsWith('.html')?'按「套用修改」。':'在黃框填入完整檔名。')}
  });
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();applyChange()}});
  apply.onclick=applyChange;
  one('.redo7').onclick=()=>{
   phase='repair';input.dataset.dirty='yes';render();mark(2);
-  say('修改黃色框內的檔名，再按「套用修改」。');
+  say('在黃框修改檔名。');
   toDesk();input.focus();input.select();
  };
  one('.next7').onclick=()=>{if(phase==='done')go(7)};
  one('.resetFix8').onclick=()=>{
-  init();sim.o.start=home;render();sim.reset();say('請在預覽中按「活動資訊」。');toDesk();
+  init();sim.o.start=home;render();sim.reset();say('試按選單中的「活動資訊」。');toDesk();
  };
  sheet.addEventListener('keydown',e=>{if(e.target.closest('button')&&e.key===' ')e.stopPropagation()});
  render();
@@ -6256,12 +6285,13 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
       if(sc.dataset.phase==='done')return pick(q('.recap7 strong'));
       if(sc.dataset.phase==='start'||sc.dataset.phase==='verify'){
         const frame=q('.preview8 iframe');
-        return pick(frame.contentDocument?.querySelector('nav a:last-child'),'action')||pick(q('#cueFix8'));
+        return pick(frame.contentDocument?.querySelector('nav a:last-child'),'action')||pick(q('.status8'));
       }
       const field=q('#fileFix8');
+      if(sc.dataset.step==='2')return task(q('.winList8 .winCol8'),q('.winList8'));
       if(field.dataset.dirty==='yes'&&field.value.trim()&&(/\.html$/i.test(field.value.trim())||doc.activeElement!==field))return pick(q('#apply8'),'action');
       if(field.dataset.dirty==='error')return pick(field,'error');
-      return field.dataset.dirty==='yes'||q('[data-read8][aria-pressed=true]')||doc.activeElement===field?pick(field,'action'):pick(q('.winList8'),'action');
+      return pick(field,'action');
     }
     case 8:case 15:return question(q,n);
     case 9:case 10:case 11:case 12:return studio(q,n);
