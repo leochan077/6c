@@ -3132,7 +3132,11 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 [data-leaf].fixPage .edit8{background:var(--az-ink);color:var(--az-white);border:0;box-shadow:none;border-radius:8px;overflow:clip}
 [data-leaf].fixPage .tab8{background:var(--az-deep);color:var(--az-white);padding:8px 16px}
 [data-leaf].fixPage .tab8 strong{font:700 19px var(--az-code)}
-[data-leaf].fixPage .line8{padding:16px 8px;font:650 clamp(14px,3.75cqw,24px)/1.45 var(--az-code);color:var(--az-white);letter-spacing:0}
+[data-leaf].fixPage .edit8 .line8{padding:0 1cqw 0 10cqw;text-align:left;white-space:nowrap;font:650 min(3.75cqw,24px)/1.52 var(--az-code);color:var(--az-white);letter-spacing:0}
+[data-leaf].fixPage .edit8 .sampleLink7 span{color:#9edbff}
+[data-leaf].fixPage .edit8 .tab8+.line8{padding-top:6px}
+[data-leaf].fixPage .edit8 :is(.codeEdit8,.testCode8){padding-block:4px 9px}
+[data-leaf].fixPage .edit8 .tab8{padding-block:6px}
 [data-leaf].fixPage #fileFix8{background:var(--az-gold);color:var(--az-ink);border:0;border-radius:4px;width:13ch;max-width:35%;padding:4px}
 [data-leaf].fixPage #fileFix8:read-only{background:var(--az-clear);color:var(--ax-glaze);padding:0}
 [data-leaf].fixPage .testCode8 b{color:var(--az-gold)}
@@ -3156,7 +3160,6 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 [data-leaf].fixPage .status8[data-tone=error]{color:var(--az-red);background:var(--az-rose)}
 [data-leaf].fixPage .status8[data-tone=ok]{color:var(--az-green);background:var(--az-mint)}
 @media(max-width:500px){
- [data-leaf].fixPage .line8{white-space:normal;overflow-wrap:anywhere}
  [data-leaf].fixPage .siteArea3 .sim:not([hidden]){min-height:360px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -4042,7 +4045,9 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  <div class="desk8">
   <div class="trail8" aria-label="修復步驟"><span>① 試按</span><span>② 查檔案</span><span>③ 改連結</span><span>④ 核對標題</span></div>
   <div class="edit8">
-   <div class="tab8"><strong>index.html</strong><span>首頁的選單節錄</span></div>
+   <div class="tab8"><strong>index.html</strong><span>首頁的導覽選單</span></div>
+   <div class="line8 sampleLink7">&lt;a href="<span>index.html</span>"&gt;首頁&lt;/a&gt;</div>
+   <div class="line8 sampleLink7">&lt;a href="<span>about.html</span>"&gt;學校介紹&lt;/a&gt;</div>
    <div class="line8 testCode8">&lt;a href="<b>workshop.html</b>"&gt;活動資訊&lt;/a&gt;</div>
    <div class="line8 codeEdit8" hidden>&lt;a href="<input type="text" id="fileFix8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="首頁內活動資訊的 href 檔名" maxlength="48" value="workshop.html" readonly>"&gt;活動資訊&lt;/a&gt;</div>
   </div>
@@ -5585,7 +5590,7 @@ function clearPreview(){
  }
  function labelSource(){
   one('.tab8 strong').textContent=source;
-  one('.tab8 span').textContent=D.titles[source]+'的選單節錄';
+  one('.tab8 span').textContent=D.titles[source]+'的導覽選單';
   input.setAttribute('aria-label',D.titles[source]+'內活動資訊的 href 檔名');
  }
  function mark(n){
@@ -6254,6 +6259,11 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
     const choices=[[r.left-gap,r.top+r.height/2,0],[r.right+gap,r.top+r.height/2,180],
      [mid,r.top-gap,90],[mid,r.bottom+gap,-90],[r.left+r.width*.5,r.top-gap,90],[r.left+r.width*.5,r.bottom+gap,-90]];
 
+    if(el.id==='fileFix8'){
+     const line=el.closest('.line8');
+     const start=line.getBoundingClientRect().left+parseFloat(getComputedStyle(line).paddingLeft);
+     choices.unshift([start-gap,r.top+r.height/2,0]);
+    }
     for(const [x,y,a] of choices){
      const pad=size*.57;
      if(x-pad<1||y-pad<1||x+pad>innerWidth-1||y+pad>innerHeight-1)continue;
