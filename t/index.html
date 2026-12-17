@@ -3555,11 +3555,11 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 @media(pointer:coarse){:is(.screen,.pg)[data-leaf] .studioNew.azStudio :is(.endNew,.labStep,.barNew,.msgNew,.toolsNew) button{min-height:44px}}
 /* Hallmark · shape: app screen · theme: Macau classroom print · signature: a test link and its file list turn into a working comparison · genre: playful · nav: lesson phases · footer: class controls */
 /* Critique: give the problems a readable page, reserve the accent for the next move, keep the projected reveal private until it is requested. */
-:is(.pg,.screen):is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"],[data-leaf="15"]) {color:var(--az-ink)}
+:is(.pg,.screen):is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"]) {color:var(--az-ink)}
 .pg :is(#partA,#partB,#partC),#stage :is(#q6,#q11 .qcard){
  border:0;box-shadow:none;background:none;color:var(--az-ink);border-radius:0
 }
-.pg :is(#partA,#partB,#partC) .ph, #stage .screen:is([data-leaf="8"],[data-leaf="15"]) .formline{
+.pg :is(#partA,#partB,#partC) .ph, #stage .screen:is([data-leaf="8"],[data-leaf="14"]) .formline{
  padding:0 0 8px;font-size:19px;font-weight:800;color:var(--az-blue);border:0;background:none;box-shadow:none;line-height:1.4;letter-spacing:normal;transform:none
 }
 .pg :is(#partA,#partB,#partC) .badge{
@@ -3571,11 +3571,11 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 .pg :is(#partA,#partB,#partC) .act{display:flex;align-items:center;gap:12px;padding:0;margin:12px 0 0;min-height:44px}
 .pg :is(#partA,#partB,#partC) .act .msg{flex:1 1 220px;margin:0;line-height:1.35;font-size:17px;color:var(--az-red)}
 .pg :is(#partA,#partB,#partC) .act .msg.ok{color:var(--az-green)}
-.pg :is(#partA,#partB,#partC) .act .btn,#stage .screen :is([data-act="reveal6"],[data-act="reveal11"]),.pg[data-leaf="15"] #exportLocal{
+.pg :is(#partA,#partB,#partC) .act .btn,#stage .screen :is([data-act="reveal6"],[data-act="reveal11"]),.pg[data-leaf="14"] #exportLocal{
  color:var(--az-white);background:var(--az-blue);border:2px solid var(--az-blue);border-radius:4px;padding:6px 24px;
  font:800 19px/1.35 var(--az-font);margin:0;min-width:116px;min-height:44px;box-shadow:none;transform:none
 }
-.pg :is(#partA,#partB,#partC) .act .btn:enabled:hover,#stage .screen :is([data-act="reveal6"],[data-act="reveal11"]):enabled:hover,.pg[data-leaf="15"] #exportLocal:enabled:hover{
+.pg :is(#partA,#partB,#partC) .act .btn:enabled:hover,#stage .screen :is([data-act="reveal6"],[data-act="reveal11"]):enabled:hover,.pg[data-leaf="14"] #exportLocal:enabled:hover{
  background:var(--az-deep);border-color:var(--az-deep);color:var(--az-white)
 }
 .pg :is(#partA,#partB,#partC) .act .btn:disabled,#stage .screen :is([data-act="reveal6"],[data-act="reveal11"]):disabled{
@@ -3671,83 +3671,83 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 :is(.pg,#stage .screen).watch12 .gallery12 .feedback12[data-bad=true]{color:var(--az-red);background:var(--az-rose)}
 .pg.watch12 #partB .work12:not(.large12) :is(iframe,.near12){height:clamp(188px,calc(100vh - 536px),322px)}
 /* Keep the evidence and the correction on one line of sight. */
-#stage .screen[data-leaf="14"] .rules{gap:0;border-block:2px solid var(--az-blue)}
-#stage .screen[data-leaf="14"] .rules li.frag{
+#stage .screen[data-leaf="13"] .rules{gap:0;border-block:2px solid var(--az-blue)}
+#stage .screen[data-leaf="13"] .rules li.frag{
  padding:12px 20px;grid-template-columns:64px minmax(0,1fr) 496px;gap:16px;min-height:142px;
  border:0;border-bottom:1px solid var(--az-line);box-shadow:none;background:var(--az-white);color:var(--az-ink);
  font-size:22px;border-radius:0;line-height:1.62
 }
-#stage .screen[data-leaf="14"] .rules .num,.pg[data-leaf="14"] .azOrdinal{
+#stage .screen[data-leaf="13"] .rules .num,.pg[data-leaf="13"] .azOrdinal{
  color:var(--az-white);background:var(--az-blue);border:0;display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:4px;transform:rotate(-3deg)
 }
-#stage .screen[data-leaf="14"] .rules li.frag .azSource{display:inline-block;width:88px;color:var(--az-muted);font-size:19px}
-#stage .screen[data-leaf="14"] .rules li.frag:not(.shown)::after{
+#stage .screen[data-leaf="13"] .rules li.frag .azSource{display:inline-block;width:88px;color:var(--az-muted);font-size:19px}
+#stage .screen[data-leaf="13"] .rules li.frag:not(.shown)::after{
  content:"查看修改方法";border:1px solid var(--az-blue);border-radius:4px;background:var(--az-pale);color:var(--az-blue);padding:8px 20px;right:36px;font-size:21px;line-height:1.38
 }
-#stage .screen[data-leaf="14"] .rules li.frag:not(.shown):hover::after{background:var(--az-blue);color:var(--az-white)}
-#stage .screen[data-leaf="14"] .rules .shown .rt{font-size:24px;line-height:1.42;padding:16px;color:var(--az-green);background:var(--az-mint)}
-#stage .screen[data-leaf="14"] .rules .badstrip b{border:0;padding:4px 8px;background:var(--az-pale);color:var(--az-deep)}
-#stage .screen[data-leaf="14"] .rules .badstrip b:last-child,#stage .screen[data-leaf="14"] .rules mark{background:var(--az-rose);color:var(--az-red)}
-.pg[data-leaf="14"] .task{background:none;border:0;box-shadow:none;font-size:19px;line-height:1.45;margin:0 0 16px;padding:0}
-.pg[data-leaf="14"] .task>b{color:var(--az-blue);background:none;transform:none;padding:0}
-.pg[data-leaf="14"] .mini-pg{border:0;border-bottom:1px solid var(--az-line);box-shadow:none;color:var(--az-ink);background:var(--az-white);font-size:16px;line-height:1.4}
-.pg[data-leaf="14"] .mini-pg :is(.tt,.nv){display:flex;align-items:center;padding:4px 8px;border:0;background:none}
-.pg[data-leaf="14"] .mini-pg .tt{background:var(--az-pale);color:var(--az-deep)}
-.pg[data-leaf="14"] .mini-pg .nv.none{color:var(--az-muted)}
-.pg[data-leaf="14"] .cases :is(.fixedRule,.why11){margin-top:8px;padding:8px 12px;border:0;font-size:16px;line-height:1.4}
+#stage .screen[data-leaf="13"] .rules li.frag:not(.shown):hover::after{background:var(--az-blue);color:var(--az-white)}
+#stage .screen[data-leaf="13"] .rules .shown .rt{font-size:24px;line-height:1.42;padding:16px;color:var(--az-green);background:var(--az-mint)}
+#stage .screen[data-leaf="13"] .rules .badstrip b{border:0;padding:4px 8px;background:var(--az-pale);color:var(--az-deep)}
+#stage .screen[data-leaf="13"] .rules .badstrip b:last-child,#stage .screen[data-leaf="13"] .rules mark{background:var(--az-rose);color:var(--az-red)}
+.pg[data-leaf="13"] .task{background:none;border:0;box-shadow:none;font-size:19px;line-height:1.45;margin:0 0 16px;padding:0}
+.pg[data-leaf="13"] .task>b{color:var(--az-blue);background:none;transform:none;padding:0}
+.pg[data-leaf="13"] .mini-pg{border:0;border-bottom:1px solid var(--az-line);box-shadow:none;color:var(--az-ink);background:var(--az-white);font-size:16px;line-height:1.4}
+.pg[data-leaf="13"] .mini-pg :is(.tt,.nv){display:flex;align-items:center;padding:4px 8px;border:0;background:none}
+.pg[data-leaf="13"] .mini-pg .tt{background:var(--az-pale);color:var(--az-deep)}
+.pg[data-leaf="13"] .mini-pg .nv.none{color:var(--az-muted)}
+.pg[data-leaf="13"] .cases :is(.fixedRule,.why11){margin-top:8px;padding:8px 12px;border:0;font-size:16px;line-height:1.4}
 /* Two independent questions with a distinct receipt after answering. */
-:is(.pg,#stage .screen)[data-leaf="15"] .exitRecap{
+:is(.pg,#stage .screen)[data-leaf="14"] .exitRecap{
  color:var(--az-deep);background:var(--az-pale);border:0;margin:0 0 12px;padding:8px 16px;line-height:1.4;font-size:17px
 }
-:is(.pg,#stage .screen)[data-leaf="15"] .azItem{display:inline-block;background:var(--az-blue);color:var(--az-white);padding:2px 8px;margin-right:8px;border-radius:3px;font-size:17px;line-height:1.34}
-:is(.pg,#stage .screen)[data-leaf="15"] .qtext code{font:700 1em/1.35 var(--az-code);color:var(--az-blue);background:none}
-#stage .screen[data-leaf="15"]>div:has(.formline){margin-bottom:8px!important}
-#stage .screen[data-leaf="15"] #q11,.pg[data-leaf="15"] #partC .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-#stage .screen[data-leaf="15"] #q11 .qcard,.pg[data-leaf="15"] #partC .col{padding:0;min-width:0}
-#stage .screen[data-leaf="15"] #q11 .qtext,.pg[data-leaf="15"] #partC .qtext{
+:is(.pg,#stage .screen)[data-leaf="14"] .azItem{display:inline-block;background:var(--az-blue);color:var(--az-white);padding:2px 8px;margin-right:8px;border-radius:3px;font-size:17px;line-height:1.34}
+:is(.pg,#stage .screen)[data-leaf="14"] .qtext code{font:700 1em/1.35 var(--az-code);color:var(--az-blue);background:none}
+#stage .screen[data-leaf="14"]>div:has(.formline){margin-bottom:8px!important}
+#stage .screen[data-leaf="14"] #q11,.pg[data-leaf="14"] #partC .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#stage .screen[data-leaf="14"] #q11 .qcard,.pg[data-leaf="14"] #partC .col{padding:0;min-width:0}
+#stage .screen[data-leaf="14"] #q11 .qtext,.pg[data-leaf="14"] #partC .qtext{
  margin:0 0 12px;line-height:1.45;font-size:20px;color:var(--az-ink);font-weight:800;min-height:3em
 }
-#stage .screen[data-leaf="15"] #q11 .opt,.pg[data-leaf="15"] #partC .opt{font-size:18px;gap:4px 8px;padding:4px 8px;min-height:44px}
-#stage .screen[data-leaf="15"] #q11 .opt .v{font-size:18px}
-#stage .screen[data-leaf="15"] .calc{border:0;padding:8px 16px;box-shadow:none;background:var(--az-white);color:var(--az-ink)}
-#stage .screen[data-leaf="15"] .calc .bar{border:0;background:var(--az-pale);height:10px}
-#stage .screen[data-leaf="15"] .calc .bar i{background:var(--az-blue);transition:none}
-#stage .screen[data-leaf="15"] .calc .in b{background:var(--az-deep);color:var(--az-white)}
-#stage .screen[data-leaf="15"] .calc .vd.ok{color:var(--az-green)}
-#stage .screen[data-leaf="15"] .calc .vd.no{color:var(--az-red)}
-#stage .screen[data-leaf="15"] .finishNew{padding:4px 0;margin:4px 0 0;border:0;background:none;color:var(--az-muted);font-size:18px}
-.pg:is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"],[data-leaf="15"]){min-height:calc(100dvh - 108px)}
-.pg[data-leaf="15"] .wrap:first-child{padding-bottom:12px}
-.pg[data-leaf="15"] #partC .note{font-size:16px;line-height:1.4;color:var(--az-muted);margin:0 0 12px}
-.pg[data-leaf="15"] #partC .ph{padding-bottom:0}
-.pg[data-leaf="15"] #partC .act{margin-top:16px}
-.pg[data-leaf="15"] .wrap.finishNew{background:var(--az-white);border:0;border-top:3px solid var(--az-blue);box-shadow:none;margin:8px auto 52px;padding:20px;scroll-margin:68px 0 88px}
-.pg[data-leaf="15"] .wrapUp{margin:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
-.pg[data-leaf="15"] .wrapUp h3{margin:0 0 8px;color:var(--az-deep);font-size:22px}
-.pg[data-leaf="15"] .checks16{gap:0}
-.pg[data-leaf="15"] .checks16 button{
+#stage .screen[data-leaf="14"] #q11 .opt,.pg[data-leaf="14"] #partC .opt{font-size:18px;gap:4px 8px;padding:4px 8px;min-height:44px}
+#stage .screen[data-leaf="14"] #q11 .opt .v{font-size:18px}
+#stage .screen[data-leaf="14"] .calc{border:0;padding:8px 16px;box-shadow:none;background:var(--az-white);color:var(--az-ink)}
+#stage .screen[data-leaf="14"] .calc .bar{border:0;background:var(--az-pale);height:10px}
+#stage .screen[data-leaf="14"] .calc .bar i{background:var(--az-blue);transition:none}
+#stage .screen[data-leaf="14"] .calc .in b{background:var(--az-deep);color:var(--az-white)}
+#stage .screen[data-leaf="14"] .calc .vd.ok{color:var(--az-green)}
+#stage .screen[data-leaf="14"] .calc .vd.no{color:var(--az-red)}
+#stage .screen[data-leaf="14"] .finishNew{padding:4px 0;margin:4px 0 0;border:0;background:none;color:var(--az-muted);font-size:18px}
+.pg:is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"]){min-height:calc(100dvh - 108px)}
+.pg[data-leaf="14"] .wrap:first-child{padding-bottom:12px}
+.pg[data-leaf="14"] #partC .note{font-size:16px;line-height:1.4;color:var(--az-muted);margin:0 0 12px}
+.pg[data-leaf="14"] #partC .ph{padding-bottom:0}
+.pg[data-leaf="14"] #partC .act{margin-top:16px}
+.pg[data-leaf="14"] .wrap.finishNew{background:var(--az-white);border:0;border-top:3px solid var(--az-blue);box-shadow:none;margin:8px auto 52px;padding:20px;scroll-margin:68px 0 88px}
+.pg[data-leaf="14"] .wrapUp{margin:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+.pg[data-leaf="14"] .wrapUp h3{margin:0 0 8px;color:var(--az-deep);font-size:22px}
+.pg[data-leaf="14"] .checks16{gap:0}
+.pg[data-leaf="14"] .checks16 button{
  box-shadow:none;border:0;border-top:1px solid var(--az-line);background:none;color:var(--az-ink);padding:6px 8px;font-size:18px;line-height:1.45;min-height:44px
 }
-.pg[data-leaf="15"] .checks16 button:hover{background:var(--az-pale)}
-.pg[data-leaf="15"] .checks16 button b{color:var(--az-red)}
-.pg[data-leaf="15"] .checks16 button[data-good=true] b{color:var(--az-green)}
-.pg[data-leaf="15"] .saveBlock{padding:12px 16px;background:var(--az-pale);border:none;box-shadow:none}
-.pg[data-leaf="15"] .saveBlock :is(#exportNote,#expectZip){font-size:17px;line-height:1.42;color:var(--az-ink);margin:0 0 12px;overflow-wrap:anywhere}
-.pg[data-leaf="15"] .saveBlock #exportNote{margin:8px 0 0}
-.pg[data-leaf="15"] #final:not([hidden]){margin:12px auto 0;box-shadow:none;border:0;background:var(--az-deep);color:var(--az-white)}
-.pg[data-leaf="15"] #final :is(h3,.sum b){color:var(--az-gold)}
-.pg[data-leaf="15"] #final .stars i.on{background:var(--az-gold)}
-.pg[data-leaf="15"] .finishNew footer{margin-top:8px;color:var(--az-muted);font-size:16px}
+.pg[data-leaf="14"] .checks16 button:hover{background:var(--az-pale)}
+.pg[data-leaf="14"] .checks16 button b{color:var(--az-red)}
+.pg[data-leaf="14"] .checks16 button[data-good=true] b{color:var(--az-green)}
+.pg[data-leaf="14"] .saveBlock{padding:12px 16px;background:var(--az-pale);border:none;box-shadow:none}
+.pg[data-leaf="14"] .saveBlock :is(#exportNote,#expectZip){font-size:17px;line-height:1.42;color:var(--az-ink);margin:0 0 12px;overflow-wrap:anywhere}
+.pg[data-leaf="14"] .saveBlock #exportNote{margin:8px 0 0}
+.pg[data-leaf="14"] #final:not([hidden]){margin:12px auto 0;box-shadow:none;border:0;background:var(--az-deep);color:var(--az-white)}
+.pg[data-leaf="14"] #final :is(h3,.sum b){color:var(--az-gold)}
+.pg[data-leaf="14"] #final .stars i.on{background:var(--az-gold)}
+.pg[data-leaf="14"] .finishNew footer{margin-top:8px;color:var(--az-muted);font-size:16px}
 @media(max-width:1110px){
- .pg[data-leaf="14"] .cases :is(.minis,.code){min-height:160px}
- .pg[data-leaf="14"] .mini-pg{font-size:15px}
- .pg[data-leaf="15"] #partC .qtext{font-size:18px;min-height:4.45em}
- .pg[data-leaf="15"] #partC .opt{font-size:17px}
+ .pg[data-leaf="13"] .cases :is(.minis,.code){min-height:160px}
+ .pg[data-leaf="13"] .mini-pg{font-size:15px}
+ .pg[data-leaf="14"] #partC .qtext{font-size:18px;min-height:4.45em}
+ .pg[data-leaf="14"] #partC .opt{font-size:17px}
 }
 @media(max-width:930px){
- .pg[data-leaf="14"] .cases,.pg[data-leaf="14"] #rules11,.pg[data-leaf="15"] #partC .row,.pg[data-leaf="15"] .wrapUp{grid-template-columns:minmax(0,1fr)}
- .pg[data-leaf="14"] .cases :is(.minis,.code){min-height:116px}
- .pg[data-leaf="15"] #partC .qtext{min-height:auto}
+ .pg[data-leaf="13"] .cases,.pg[data-leaf="13"] #rules11,.pg[data-leaf="14"] #partC .row,.pg[data-leaf="14"] .wrapUp{grid-template-columns:minmax(0,1fr)}
+ .pg[data-leaf="13"] .cases :is(.minis,.code){min-height:116px}
+ .pg[data-leaf="14"] #partC .qtext{min-height:auto}
  .pg[data-leaf="8"] .wrap>.row{grid-template-columns:minmax(0,1fr)}
  .pg[data-leaf="8"] .wrap>.row:has(#try7[hidden])>.col.n{order:-1}
  .pg[data-leaf="8"] .azFiles{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-block:1px solid var(--az-line);padding:8px}
@@ -3761,15 +3761,15 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
  .pg[data-leaf="8"] .wrap>.row{margin-top:0;gap:12px}
  .pg[data-leaf="8"] #partA .qtext,.pg[data-leaf="8"] #partA label.opt code{font-size:19px}
  .pg[data-leaf="8"] #partA .code9{font-size:15px;padding-inline:4px}
- .pg[data-leaf="15"] .wrap.finishNew{padding:12px}
- .pg[data-leaf="15"] #partC .opt{font-size:16px}
+ .pg[data-leaf="14"] .wrap.finishNew{padding:12px}
+ .pg[data-leaf="14"] #partC .opt{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference) {
  .pg[data-leaf="8"] #partA:has(input:checked) .code9 b{display:inline-block;animation:azPicked .2s ease-out}
  @keyframes azPicked{from{transform:translateY(3px);opacity:.65}to{transform:none;opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){
- :is(.pg,.screen):is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"],[data-leaf="15"]) *{animation:none!important;transition:none!important}
+ :is(.pg,.screen):is([data-leaf="8"],[data-leaf="13"],[data-leaf="14"]) *{animation:none!important;transition:none!important}
 }
 #stage #ribbon #goal{color:var(--az-ink);font-size:17px}
 #pages .pg.on[data-leaf]:not(.cover),#pages .pg.on[data-leaf]>.unitNew{min-height:calc(100dvh - 54px)}
@@ -3791,7 +3791,6 @@ body #pages .pg[data-leaf] .pt .lvtag{background:var(--az-pale);font-size:16px;c
 [data-leaf="12"]{--leaf-number:"12"}
 [data-leaf="13"]{--leaf-number:"13"}
 [data-leaf="14"]{--leaf-number:"14"}
-[data-leaf="15"]{--leaf-number:"15"}
 body:has(.pg.cover.on) header#hud.hud .brand{display:inline-flex!important}
 body:has(.pg.cover.on) nav#pager.pager{background:var(--az-white);border-top:1px solid var(--az-line)}
 body:has(.pg.cover.on) nav#pager.pager .nb:disabled{cursor:not-allowed;opacity:1;background:var(--az-air);color:var(--az-muted);border:1px solid var(--az-line)}
@@ -3811,7 +3810,7 @@ body #pager .dot.t:not(.on){border:2px solid var(--az-red)}
 
 @media(min-width:881px) and (max-aspect-ratio:6/5){#pages .pg.cover.on[data-leaf] .wrap{min-height:0}#pages .pg.cover[data-leaf] .azIntro{min-height:600px}#pages .pg.cover[data-leaf] .mcHero img{object-position:24% 50%}}
 
-body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
+body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 #firstRouteCard em,#after4 .azRouteCount em,.azRouteCount em{font-style:normal;font-weight:900;color:var(--az-deep);background:var(--az-ring);padding-inline:4px}
 #stage .screen .st:before{flex-shrink:0}
 </style>
@@ -3831,7 +3830,6 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 .repairDone{background:#def5eb;color:#065943;padding:16px;font-weight:bold}
 #pages #final:not([hidden]){display:block!important;text-align:center;padding:16px}
 #pages #final h3{margin:0}
-:is(#stage,#pages) .work17 .wrap{width:100%;max-width:1440px;margin:auto}
 .testPanel{display:grid;grid-template-columns:34% 1fr;gap:28px;margin-top:24px;line-height:1.55;font-size:21px;color:#122f4f}
 .testPanel h3{font-size:26px;margin:0}
 .testPanel p{margin:8px 0 16px}
@@ -4049,17 +4047,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 @media(prefers-reduced-motion:no-preference){.palette17 .head17 b{display:inline-block;animation:nav17 .6s ease-out both}@keyframes nav17{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}}
 @media(max-height:780px) and (min-width:901px){#pages .pg[data-leaf="11"] .studioNew.azStudio.palette17 .codeNew{padding-block:10px;font-size:19px;line-height:1.6}#pages .pg[data-leaf="11"] .palette17 .labStep{min-height:44px;margin-bottom:6px;padding-block:2px}#pages .pg[data-leaf="11"] .palette17 .endNew{margin-top:8px}}
 @media(max-width:1050px){#pages .pg[data-leaf="11"] .studioNew.azStudio.palette17 .codeNew{font-size:clamp(14px,1.7vw,17px);padding-inline:10px}.palette17 .line17{margin-left:0}}
-/* 作品展示及歸納 */
-:is(#stage,#pages) .work17 .testPanel{grid-template-columns: minmax(245px,27%) minmax(0,1fr);align-items:start;gap:26px}
-:is(#stage,#pages) .work17 .testSite iframe{height:clamp(330px,55vh,545px)}
-#stage .work17 .testSite iframe{height:420px}
-.work17 .testBar{justify-content:flex-start;gap:14px}
-.work17 .testBar:before{content:'';width:10px;height:10px;border-radius:50%;background:#ffcc54;box-shadow:16px 0 #fff,32px 0 #77d1b6;margin-right:36px}
-.work17 .side17{border-top:6px solid #c03925;padding-top:18px}
-.work17 .side17 h3{color:#103665;font-size:27px}
-.work17 .side17 p{margin:14px 0 24px}
-.work17 .testSite p:empty{display:none}
-.work17 .side17 button[hidden]{display:none}
+/* 課堂歸納 */
 .sum17{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}
 .sum17>div{border:3px solid #143454;box-shadow:6px 6px #c5d6e6;background:#fffefa}
 .sum17 h3{background:#12355d;color:white;font-size:28px;line-height:1.25;padding:13px 24px;margin:0}
@@ -4071,7 +4059,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 .sum17 dd{font-size:21px;color:#1e3946;margin:0;padding:0 0 15px;line-height:1.5}
 .sum17 code{font:700 1em var(--az-code);color:#a63320;background:none;padding:0}
 @media(max-width:1150px){.pg .sum17 dt,.pg .sum17 dd{font-size:18px}}
-@media(max-width:860px){:is(#stage,#pages) .work17 .testPanel,.pg .sum17{grid-template-columns:1fr}.pg .sum17 h3{font-size:21px}}
+@media(max-width:860px){.pg .sum17{grid-template-columns:1fr}.pg .sum17 h3{font-size:21px}}
 
 
 :is(#stage,#pages) [data-leaf="11"] .studioNew.azStudio.palette17 .codeNew{margin:0;box-sizing:border-box;padding-block:12px;line-height:1.48}
@@ -4332,18 +4320,13 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 
 <section class="screen " data-title="跟老師做：完成首頁和學校介紹的導覽選單" data-stage="3" data-min="3" data-leaf="9"><div class="unitNew"><h2 class="st">跟老師做：完成首頁和學校介紹的導覽選單</h2><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
-<section class="screen " data-title="基礎：自行編寫「活動資訊」的導覽選單" data-stage="3" data-min="7" data-leaf="10"><div class="unitNew"><h2 class="st">基礎：自行編寫「活動資訊」的導覽選單</h2><div class="tr"><div class="timer" data-sec="420" data-label="練習" data-warn="180" data-warn-text="先完成三頁互通"></div></div><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
+<section class="screen " data-title="基礎：自行編寫「活動資訊」的導覽選單" data-stage="3" data-min="9" data-leaf="10"><div class="unitNew"><h2 class="st">基礎：自行編寫「活動資訊」的導覽選單</h2><div class="tr"><div class="timer" data-sec="420" data-label="練習" data-warn="180" data-warn-text="先完成三頁互通"></div></div><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
 <section class="screen " data-title="提高：用 CSS 為導覽選單配色" data-stage="3" data-min="3" data-leaf="11"><div class="unitNew"><h2 class="st">提高：用 CSS 為導覽選單配色</h2><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
 <section class="screen " data-title="拓展：加入交通指南並更新各頁選單" data-stage="3" data-min="3" data-leaf="12"><div class="unitNew"><h2 class="st">拓展：加入交通指南並更新各頁選單</h2><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
-<section class="screen work17" data-title="作品展示" data-stage="3" data-min="2" data-leaf="13">
-<div class="wrap"><h2 class="st">作品展示</h2>
-<div class="testPanel"><div class="side17"><h3></h3><p></p><button class="editCheck" type="button" hidden>回第 10 頁</button><button type="button" onclick="document.querySelector('#bAnalysis').click()">查看全班進度</button></div>
-<div class="testSite"><div class="testBar"><strong></strong></div><iframe sandbox="allow-same-origin" title="網站作品預覽"></iframe><p role="status"></p></div></div>
-</div></section>
-<section class="screen" data-title="課堂歸納" data-stage="4" data-min="2" data-leaf="14">
+<section class="screen" data-title="課堂歸納" data-stage="4" data-min="2" data-leaf="13">
 <div class="wrap"><h2 class="st">課堂歸納</h2>
 <div class="sum17"><div><h3><i>01</i>今天學了甚麼？</h3>
 <dl><dt>導覽選單</dt><dd>每頁都有相同的選單，選項名稱和次序一致。</dd>
@@ -4354,7 +4337,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 <dt>修復連結，製作選單</dt><dd>核對檔名，在三頁加上相同選單，再試按連結。</dd>
 <dt>進階實作（選做）</dt><dd>為選單配色，或加入「交通指南」並測試來回。</dd></dl></div></div>
 </div></section>
-<section class="screen" data-title="離堂練習" data-stage="4" data-min="3" data-leaf="15">
+<section class="screen" data-title="離堂練習" data-stage="4" data-min="3" data-leaf="14">
   <h2 class="st">離堂練習</h2>
   <div class="tr"><div class="timer" data-sec="120" data-label="總結兩題" data-warn="30" data-warn-text="最後 30 秒"></div></div>
   <div style="margin-bottom:16px"><div class="formline">先核對學號，再獨立完成兩題。</div><span class="livechip" data-live="C"></span></div>
@@ -4508,14 +4491,14 @@ function go(i, back) {
   $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === st && !sc.classList.contains('cover')); c.classList.toggle('done', k < st); });
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===screens.length-1;
   $('#counter').textContent = (cur + 1) + ' / ' + screens.length;
-  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "完成兩頁後，比較兩頁的頂部", "獨立完成，再試走一圈", "比較 a 和 nav a 的作用範圍", "選做・未完成可留在第 10 頁", "展示作品，介紹選單設計", "先講知識點，再回顧實作", "兩分鐘獨立作答，一分鐘核對交件"][cur];
+  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "完成兩頁後，比較兩頁的頂部", "獨立完成，再試走一圈", "比較 a 和 nav a 的作用範圍", "選做・未完成可留在第 10 頁", "先講知識點，再回顧實作", "兩分鐘獨立作答，一分鐘核對交件"][cur];
   $('#goal').textContent = g;
   $('#goal').style.fontSize = g.length > 44 ? '14.5px' : '';
   $('#ribbon').style.visibility = sc.hasAttribute('data-noribbon') ? 'hidden' : 'visible';
   try { history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) {}
   fillNotes();
   renderMini();
-  pushNow();if(typeof LV!=="undefined"&&LV?.canWrite){const p=cur>=8&&cur<=12?"P":null;if(p&&!LV.get("open/"+p))openPart(p)}
+  pushNow();if(typeof LV!=="undefined"&&LV?.canWrite){const p=cur>=8&&cur<=11?"P":null;if(p&&!LV.get("open/"+p))openPart(p)}
 }
 document.addEventListener('storyRoute',e=>go(e.detail));
 function fromHash() {
@@ -4550,7 +4533,6 @@ function tipForLesson(i){
  ['留時間讓學生自行寫三條連結，再從「活動資訊」試走。','你怎樣證明三頁可以互通？','核對每頁的選項和次序，再沿指定路線試按。','先協助未完成基礎的學生。時間不足優先完成基礎。'],
  ['填寫兩個顏色，按「套用顏色」，停在正文連結變色的畫面。','現在只想改選單的顏色，怎樣縮小範圍？','按「改用 nav a」。系統加上 <nav> 標示選單，nav a 只選取當中的連結。','請學生指出正文的變化。需要時按「對照原來的 a」。'],
  ['看四頁狀態，提醒更新所有舊頁。','新頁可以返回首頁，是否足夠？','還要從舊頁直接到新頁。四頁的選單都要更新。','抽查一條非首頁的路線。未完成基礎可繼續第 10 頁。'],
- ['邀請一位學生展示作品。其餘學生欣賞，未完成者可回第 10 頁。','哪一處設計方便了訪客？','例如每頁都能在相同位置找到活動資訊。','沿用已有的試走紀錄，毋須重新測試。'],
  ['先講左欄的知識點，再回顧右欄的實作。','哪些做法方便訪客換頁？','統一選項名稱和次序，讓連結指向正確的目的頁。','進階部分按實際進度簡述，保留三分鐘作獨立評量。'],
  ['兩分鐘獨立作答，一分鐘核對紀錄。','新加報名頁，要更新哪些頁面的選單？','原有四頁與新增一頁，並雙向測試。','先核對未交，再看兩題全對人數。分別跟進檔名及同步更新。']
  ][i]
@@ -4567,7 +4549,7 @@ function makeNotes(){
   }else line.append(document.createTextNode(t));
   body.append(line)
  });
- if((cur===0||cur===14)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
+ if((cur===0||cur===13)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
   const form=document.createElement('form');form.className='rollEdit';
   form.innerHTML='<label>實到人數　<input type="number" min="1" max="50" required id="presentCount"></label> <button>確認實到</button> <span role="status"></span>';
   const field=form.querySelector('input'),out=form.querySelector('span');
@@ -4581,7 +4563,7 @@ function makeNotes(){
   };
   body.append(form)
  }
- if(cur>=7&&cur<=12){const out=document.createElement('div');out.id='practiceReport';body.append(out);reportLesson()}
+ if(cur>=7&&cur<=11){const out=document.createElement('div');out.id='practiceReport';body.append(out);reportLesson()}
 }
 function reportLesson(){
  const out=$('#practiceReport');if(!out)return;
@@ -4717,7 +4699,7 @@ function draw(t) {
   put($('span',t.toggle),zero?'時間到':t.run?'計時中':paused?'已暫停':'計時');
   t.toggle.title=t.run?'顯示倒數及控制按鈕':paused?'展開後可繼續計時':zero?'重新計時或重設':'展開計時器（'+durationText(t.left)+'）';
   put(t.go,t.run?'暫停':zero?'重新開始':paused?'繼續':'開始 '+durationText(t.left));
-  put(t.msg,zero&&[8,14].includes(t.screen)?'收齊後再揭答':warn?t.warnText:'');
+  put(t.msg,zero&&[7,13].includes(t.screen)?'收齊後再揭答':warn?t.warnText:'');
 }
 function renderMini() {
   const m = $('#mini');
@@ -5851,7 +5833,7 @@ function studio(step,root,teacher){
   }else if(missing){
    if(at!==from)guide('回到「'+name(from)+'」，再用選單前往「'+name(to)+'」。','預覽'+name(from),()=>{preview(from);notify('')});
    else guide('請在預覽的選單按「'+name(to)+'」，核對目的頁的標題。');
-  }else guide(teacher?'測試成功。已完成的同學可以展示作品。':z[level]&&rec[level]?'已記錄。可以重看作品，或按老師指示繼續。':'測試通過。按「記錄完成」保存結果。');
+  }else guide(teacher?'測試成功。提醒學生按「記錄完成」。':z[level]&&rec[level]?'已記錄。按老師指示繼續。':'測試通過。按「記錄完成」保存結果。');
   message.replaceChildren(el('span','',note||s||(n===12&&!full(edit)?'這頁的選項或次序尚未與首頁一致。':'✓ 這頁的連結正確。')));
   const gap=s&&(!src[edit].html.trim()||/還欠|還是空的/.test(s)||(n===9&&pendingInput&&!pendingInput.value.trim()));
   message.classList.toggle('trouble',!!s&&!gap&&!note);
@@ -5914,40 +5896,9 @@ function studio(step,root,teacher){
  if(scopeView)scopeView.render();else draw(edit)
 }
 
-function showWork(root){
- Lab.load();
- const q=s=>root.querySelector(s),frame=q('iframe'),st=q('[role=status]'),edit=q('.editCheck');
- const files=Lab.files,p=Lab.progress(),teacher=root.classList.contains('screen'),sample=teacher&&!p.ready;
- const label=sample?'示例網站':teacher?'課堂示範':'我的網站';
- const menu=files.slice(0,3).map(h=>'<a href="'+h+'">'+D.titles[h]+'</a>').join('\n');
- const complete=p.ready&&inspectLab(p,lessonProof()).b;
- q('.side17 h3').textContent=teacher?'展示一份作品':!complete?'繼續完成選單':'我的導覽選單';
- q('.side17 p').textContent=teacher?'請一位同學展示選單，說說哪一處設計方便了訪客。':!complete?'這是你目前的作品。回到第 10 頁完成基礎練習，記得按「記錄完成」。':'向同學介紹你的選單。哪一處設計讓訪客更容易找到活動資訊？';
- edit.hidden=teacher||complete;edit.onclick=()=>go(9);
- function display(i){
-  const part=sample?Lab.compile(i,{html:menu,css:''},false):Lab.compile(i,undefined,false);
-  q('.testBar strong').textContent=label+' / '+files[i];
-  st.textContent='';
-  frame.onload=()=>{
-   const doc=frame.contentDocument;if(!doc?.body)return;
-   const style=doc.createElement('style');
-   style.textContent='body{margin:18px 24px;font-size:18px}body a{display:inline-block;padding:4px 8px;margin:0 5px 5px 0}';
-   doc.head.append(style);
-   doc.addEventListener('click',e=>{
-    const a=e.target.closest('a');if(!a)return;e.preventDefault();
-    const dest=files.indexOf(a.getAttribute('href'));
-    if(dest<0||(!p.extended&&dest===3&&!Lab.source()[3].html.trim())){st.textContent='這個連結的目的頁尚未完成。';return}
-    display(dest)
-   })
-  };
-  frame.srcdoc=part.doc
- }
- display(0)
-}
 function startWalk(section,back){lessonPopup(section);
  if(section.classList.contains('comparePage'))useFirstRoute();
  const holder=section.querySelector(".studioNew"); if(holder){studio(cur+2,holder,true);return} if(section.querySelector(".unitNew"))return;
- if(section.dataset.leaf==='13')showWork(section);
  road6.leave();
  if(section.querySelector('.road6'))road6.enter(back);
 }
@@ -6349,7 +6300,7 @@ function liveDraw() {
     }
     lastReset=stamp;
   }
-  pushNow();if(typeof LV!=="undefined"&&LV?.canWrite){const p=cur>=8&&cur<=12?"P":null;if(p&&!LV.get("open/"+p))openPart(p)}
+  pushNow();if(typeof LV!=="undefined"&&LV?.canWrite){const p=cur>=8&&cur<=11?"P":null;if(p&&!LV.get("open/"+p))openPart(p)}
   const t = LV.get('') || {}, open = t.open || {}, st = LV.status;
   const a = roll8(t), c = LiveStat.C(t), pr = LiveStat.P(t), lg = LiveStat.expected(t)||LiveStat.logged(t);
   if(!LV.canWrite||st==='offline'){
@@ -6486,7 +6437,7 @@ const Lab=(()=>{
 // Projection shows anonymous counts. Reading other groups must never change Live.now.
 function createResponseBoard(){
  const button=$('#bAnalysis'),panel=document.createElement('dialog');
- const groups=[['I','探究','3至7'],['A','找出錯處','8'],['P','實作','9至13'],['C','總結','15']];
+ const groups=[['I','探究','3至7'],['A','找出錯處','8'],['P','實作','9至12'],['C','總結','14']];
  panel.id='classAnalysis';panel.setAttribute('aria-labelledby','analysisTitle');
  panel.innerHTML='<header><h2 id="analysisTitle">全班作答分析</h2><span id="analysisNetwork"></span><button type="button" id="analysisClose" autofocus>返回投影</button></header>'+
  '<nav aria-label="切換分析內容">'+groups.map(([k,n,page])=>'<button type="button" data-report="'+k+'" aria-controls="analysisContent">'+n+' <small>'+page+'</small></button>').join('')+'</nav>'+
@@ -6494,7 +6445,7 @@ function createResponseBoard(){
  '<div class="caSpeak" role="status" aria-atomic="true"></div>';
  document.body.append(panel);
  const get=s=>panel.querySelector(s),content=get('#analysisContent'),next=get('#analysisNext'),act=get('#analysisAct'),tabs=Array.from(panel.querySelectorAll('[data-report]'));
- const current=()=>cur<7?'I':cur===7?'A':cur<=12?'P':'C';
+ const current=()=>cur<7?'I':cur===7?'A':cur<=11?'P':'C';
  const stamp=(node,value)=>{if(node.textContent!==value)node.textContent=value};
  const online=()=>!!LV&&LV.loaded&&['online','local'].includes(LV.status);
  const rate=(v,n)=>n?Math.round(100*v/n)+'%':'—';
@@ -6521,8 +6472,8 @@ function createResponseBoard(){
  function manual(){
   const feed=mode==='A'||mode==='C';
   const table=feed?$('.calc[data-feed="'+mode+'"]'):null;
-  const currentFeed=cur===(mode==='A'?7:14);
-  const report=mode==='A'?'第 8 頁':'第 15 頁';
+  const currentFeed=cur===(mode==='A'?7:13);
+  const report=mode==='A'?'第 8 頁':'第 14 頁';
   const waiting=LV&&(LV.status==='connecting'||(!LV.loaded&&LV.status==='online'));
   const lost=LV&&LV.status==='offline';
   const name=waiting?'正在連線':lost?'連線中斷':LV?'未能同步':'離線授課';
@@ -6542,16 +6493,16 @@ function createResponseBoard(){
  }
  function quiz(t){
   const first=mode==='A',s=first?roll8(t):LiveStat.C(t);
-  const {size,joined,conflict,full}=first?{size:s.size,joined:s.size,conflict:false,full:s.size>0&&s.size===s.n}:attendance(t,s.n),page=first?8:15,visible=cur===page-1;
+  const {size,joined,conflict,full}=first?{size:s.size,joined:s.size,conflict:false,full:s.size>0&&s.size===s.n}:attendance(t,s.n),page=first?8:14,visible=cur===page-1;
   const nn=s.n,open=!!t.open?.[mode],shown=!!t.reveal?.[mode],who=scoreNames[mode];
-  const caption=first?'第 8 頁　找出錯處':'第 15 頁　總結兩題';
+  const caption=first?'第 8 頁　找出錯處':'第 14 頁　總結兩題';
   const receipt='已交 '+nn+(size?' / '+size:'')+' 人';
   const wait=!size?(first?'暫無學生在線':'尚未確認實到人數'):conflict?'登記或提交人數超過實到，請核對學號。':full?'已收齊':(shown?'尚欠 ':'待交 ')+(size-nn)+' 人';
-  const config=()=>{if(cur===0||cur===14)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};
+  const config=()=>{if(cur===0||cur===13)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};
   if(!first&&(!size||conflict))config();
   if(!shown){
    const reminder=!open?'尚未開放作答':wait;
-   let hint=!open?'請在第 '+page+' 頁開放作答。':!size||conflict?(first?'請確認學生已登入並保持連線。':'在第 1 或 15 頁的「講稿」核對實到人數。'):full?'全班已提交。揭答後可查看各選項和跟進建議。':'等同學完成後再揭答。揭答前只顯示收卷進度。';
+   let hint=!open?'請在第 '+page+' 頁開放作答。':!size||conflict?(first?'請確認學生已登入並保持連線。':'在第 1 或 14 頁的「講稿」核對實到人數。'):full?'全班已提交。揭答後可查看各選項和跟進建議。':'等同學完成後再揭答。揭答前只顯示收卷進度。';
    if(visible&&!open)focusAction('開放作答',()=>openPart(mode));
    if(visible&&open&&full)focusAction('揭答並查看分布',()=>{const key=first?'reveal6':'reveal11';$('[data-act="'+key+'"]').click();update()});
    const progress=size?'<progress value="'+Math.min(nn,size)+'" max="'+size+'" aria-label="已交份數"></progress>':'';
@@ -6598,10 +6549,10 @@ function createResponseBoard(){
   const lead='基礎通過 '+pr.b+' 人';
   const tip={'缺項':'先逐頁找出少了哪一個選項。','檔名':'請對照分頁檔名及 .html。','去向':'從學校介紹按活動資訊，對照目的頁標題。','標籤':'指出連結的起始和結束標籤。','次序':'以首頁作對照，逐頁核對選項次序。'};
   const advice=!checked?'請學生完成選單後核對，再實際試走。':'基礎完成後可選做提高或拓展。';
-  const data=main('第 9 至 13 頁　實作與測試',lead,conflict?'人數超過實到，請核對學號。':(size?'實到 '+size+' 人':'已登記 '+joined+' 人，實到待確認')+'　已核對 '+checked+' 人　首次正確 '+first+' 人　修正後完成 '+fixed+' 人')+
+  const data=main('第 9 至 12 頁　實作與測試',lead,conflict?'人數超過實到，請核對學號。':(size?'實到 '+size+' 人':'已登記 '+joined+' 人，實到待確認')+'　已核對 '+checked+' 人　首次正確 '+first+' 人　修正後完成 '+fixed+' 人')+
    '<div class="caColumns">'+bars('已記錄完成',[['基礎',pr.b,'right'],['提高',pr.h],['拓展',pr.x]],Math.max(1,den,pr.b),false)+bars('核對時曾出錯，可重複計人',err,Math.max(1,checked),false)+'</div>';
   const styled=rows.filter(p=>p.css).length;
-  setView(data,'已套用 nav a '+styled+' 人。'+(cur===12?'請一位同學介紹選單設計。':advice)+(mx?' 常見錯誤為'+most.join('、')+'。'+tip[most[0]]:''),lead)
+  setView(data,'已套用 nav a '+styled+' 人。'+advice+(mx?' 常見錯誤為'+most.join('、')+'。'+tip[most[0]]:''),lead)
  }
  function initial(t){
   const rows=LiveStat.list(t,'students').map(([,r])=>r).filter(r=>!r.left),total=rows.length;
@@ -6615,10 +6566,10 @@ function createResponseBoard(){
   const t=online()?LV.get('')||{}:null;
   let short='';
   if(t){
-   if(cur===7||cur===14){
+   if(cur===7||cur===13){
     const p=cur===7?'A':'C',stats=p==='A'?roll8(t):LiveStat.C(t),n=stats.n,size=p==='A'?stats.size:LiveStat.expected(t);
     short=t.reveal?.[p]?'看分布':t.open?.[p]?'已交 '+n+(size?'/'+size:''):'待開放'
-   }else if(cur>=8&&cur<=12){const pr=LiveStat.P(t);short='基礎 '+pr.b}
+   }else if(cur>=8&&cur<=11){const pr=LiveStat.P(t);short='基礎 '+pr.b}
    else if(cur===0)short='登記 '+LiveStat.logged(t)
   }
   stamp($('#analysisCount'),short);
@@ -6817,9 +6768,9 @@ addEventListener('hashchange', fromHash);
       if(field.dataset.dirty==='error')return pick(field,'error');
       return pick(field,'action');
     }
-    case 8:case 15:return question(q,n);
+    case 8:case 14:return question(q,n);
     case 9:case 10:case 11:case 12:return studio(q,n);
-    case 13:case 14:return null;
+    case 13:return null;
    }
  }
  // Use viewport coordinates, including the projection scale and any inner preview zoom.
