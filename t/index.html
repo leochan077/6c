@@ -3889,6 +3889,11 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 }
 @media(max-width:500px){#principalZoom .photoHead{flex-wrap:wrap}#principalZoom .photoHead strong{font-size:16px}#principalZoom .photoPane{max-height:calc(96dvh - 102px)}}
 @media(max-height:520px){#pages [data-leaf="2"] .principalShot{max-width:none}#principalZoom{width:96vw}#principalZoom .photoPane img{min-width:800px}}
+
+#taskThree .fromSchool{font-size:.86em;font-weight:600;line-height:1.52;color:var(--az-muted);margin:0 0 21px;text-wrap:pretty}
+#taskThree .tryRoute{border-left:5px solid var(--az-gold);padding-left:17px;margin:0 0 25px;line-height:1.56;text-wrap:pretty}
+#taskThree .tryRoute strong{color:var(--az-red);font-weight:850;white-space:nowrap}
+#taskThree h2{font-size:clamp(23px,3.1vw,38px)}
 </style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
@@ -3936,7 +3941,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 <path pathLength="1" d="M376 242C300 203 207 244 212 299S308 395 379 340Q435 286 372 253"/>
 <path pathLength="1" d="M627 404C565 364 458 410 470 473S597 552 639 493Q681 438 617 406"/>
 <path pathLength="1" d="M631 552C569 504 465 548 469 612S571 705 633 656Q681 609 622 557"/></g>
-<g class="woodStar" fill="#ffedaa" stroke="#8f6622" stroke-width="3"><path d="M1335 475l8 36 30 9-30 8-8 36-8-36-29-8 29-9Z"/></g></svg><figcaption class="covermeta"><span>澳門文化及聖誕嘉年華</span><span>35 分鐘</span></figcaption></figure>
+<g class="woodStar" fill="#ffedaa" stroke="#8f6622" stroke-width="3"><path d="M1335 475l8 36 30 9-30 8-8 36-8-36-29-8 29-9Z"/></g></svg><figcaption class="covermeta"><span>多頁網站導覽 設計與實作</span><span>35 分鐘</span></figcaption></figure>
 
 </section>
 
@@ -3951,11 +3956,11 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <div class="row">
     <div class="routeLeft">
       <div class="scene">
-        <div class="bubble"><p>試試蓮灣中學的模擬校網。</p><span>從<strong>「學校介紹」</strong>出發，找到<strong>「活動資訊」</strong>。</span></div>
+        <div class="bubble"><p>想看看嘉年華有甚麼活動？</p><span>從<strong>「學校介紹」</strong>出發，找到<strong>「活動資訊」</strong>。</span></div>
       </div>
       <div class="journey3"><div class="azTravel" aria-live="polite"><p>走過的頁面</p><ol></ol></div>
   <div class="ask3" id="routePrompt"></div>
-  <div class="found3" hidden><b>✓ 找到「活動資訊」了！</b><span data-count3></span><p class="sortedPathThree" hidden><small>最短路線</small>學校介紹 → 首頁 → 活動資訊</p><div class="discussThree" hidden><p>剛才哪一步最不方便？</p><p>換你來設計，你會怎樣改善？</p><button class="btn45" type="button" data-try-b3>試走版本 B</button></div></div>
+  <div class="found3" hidden><b>✓ 找到「活動資訊」了！</b><span data-count3></span><p class="sortedPathThree" hidden><small>最短路線</small>學校介紹 → 首頁 → 活動資訊</p><div class="discussThree" hidden><p>哪一頁是大家都要經過的？</p><p>怎樣改，才可以少走這一步？</p><button class="btn45" type="button" data-try-b3>試走版本 B</button></div></div>
   <div class="count3" hidden></div><ol class="log" id="log1"></ol>
  </div></div>
  <div class="col siteArea3">
@@ -3973,8 +3978,8 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <div class="wideMsg3" role="status"></div>
  </div>
  </div>
- <div class="core frag" data-order="2"><small>核心問題</small>剛才哪一步最不方便？你會怎樣改善？</div>
-<dialog class="ask45" id="taskThree"><h2>試走版本 A</h2><p></p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog>
+ <div class="core frag" data-order="2"><small>核心問題</small>哪一頁是大家都要經過的？你會怎樣改善？</div>
+<dialog class="ask45" id="taskThree"><h2>換個起點，找資料還方便嗎？</h2><p class="fromSchool">剛才大家從校網首頁找「校長介紹」。這次，我們換到蓮灣中學的模擬校網。</p><p class="tryRoute">你正在看<strong>「學校介紹」</strong>，想知道嘉年華有甚麼活動。試從這一頁找出<strong>「活動資訊」</strong>。</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog>
  </section>
 
 <section class="screen comparePage" data-title="比較兩個版本" data-stage="1" data-min="2" data-leaf="4">
@@ -4306,7 +4311,7 @@ function go(i, back) {
   $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === st && !sc.classList.contains('cover')); c.classList.toggle('done', k < st); });
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===screens.length-1;
   $('#counter').textContent = (cur + 1) + ' / ' + screens.length;
-  const g = ["核對學號", "找出校長資料在哪一欄", "從學校介紹出發，找活動資訊", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "選目的頁的完整檔名", "首頁兩格，學校介紹三格", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
+  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "選目的頁的完整檔名", "首頁兩格，學校介紹三格", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
   $('#goal').textContent = g;
   $('#goal').style.fontSize = g.length > 44 ? '14.5px' : '';
   $('#ribbon').style.visibility = sc.hasAttribute('data-noribbon') ? 'hidden' : 'visible';
@@ -4337,8 +4342,8 @@ function practiceDigest(t){
 function tipForLesson(i){
  return [
  ['確認學號，先讓大家停在封面。','做完後，訪客應能從哪裏出發？','從任一頁直達另一頁。','核對登入及連線，未連線先用離線版。'],
- ['請大家先看投影。示範後切回課堂頁。','要找校長介紹，你會先看哪一欄？','先聽猜想，再從「學校組織」選「領導人士」，向下捲至校長介紹。','若校網載入太慢，按截圖放大，再按「查看整頁」。'],
- ['讓學生自己找，暫不指路。','哪一步最不方便？你會怎樣改？','要先回首頁。可在介紹頁加連結。','分開看實走和最短路線。繞路也能提出改善。'],
+ ['讓學生從校網首頁找校長介紹，再切回課堂頁。','要找校長介紹，你會先看哪一欄？','先聽猜想，再從「學校組織」選「領導人士」，向下捲至校長介紹。','若校網載入太慢，按截圖放大，再按「查看整頁」。'],
+ ['剛才從首頁開始。現在已經在「學校介紹」，還方便嗎？','哪一頁是大家都要經過的？怎樣改，才可以少走這一步？','要先回首頁。可在介紹頁加連結。','若有人繞路，比較兩條路線，找出共同經過的頁面，再試版本 B。'],
  ['用同一起點試 B。','A 最少兩步，B 一步。換頁後甚麼保持不變？','各頁都保留相同的選項和次序。','有人多按了幾次，追問最短路線。'],
  ['示範三頁成品，讓學生試不同起點。','若只在首頁放選單，從活動頁怎樣去介紹頁？','還要先回首頁。每頁都要能直達。','請學生指向成品的同一個欄目。'],
  ['逐步揭示路牌，不急着說出檔名。','地名讓人認出甚麼？箭頭相當於哪個部分？','連結文字讓人辨認，href 指定目的頁。','混淆時遮住檔名，再讓學生讀連結。'],
@@ -4717,7 +4722,7 @@ function campusPage(f,sim){return demoPage('A')(f,sim)}
 function taskThree(){
  const d=$('#taskThree'),b=$('.routePage .bubble')
  if(d.dataset.seen)return
- d.dataset.seen='1';d.querySelector('p').textContent=b.textContent
+ d.dataset.seen='1';
  d.onclose=()=>{
  if(!b.offsetWidth)return;const r=b.getBoundingClientRect()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{transform:'translate('+(innerWidth/2-r.x-r.width/2)+'px,'+(innerHeight/2-r.y-r.height/2)+'px) scale(1.5)'},{transform:'none'}],{duration:480,easing:'ease-out'})
