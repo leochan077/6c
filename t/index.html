@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="高三 C 網站導覽課堂，試走網站、修正超連結，為三頁網站製作互通選單。">
 <title>網站導覽設計與實作｜澳門文化及聖誕嘉年華</title>
-<meta name="claude:search" content="高中電腦課的互動教學網頁，主題是為澳門文化及聖誕嘉年華網站加入共同選單（導覽列）。老師逐頁投影：模擬瀏覽器讓學生試按兩個版本並數按了幾下，即時修改選單程式碼看效果，經典錯因和總結題附錯項示範及手動統計，另有練習計時器。美漫風格的簡報式網頁，可用方向鍵或簡報器翻頁。">
+<meta name="claude:search" content="高中電腦課的互動教學網頁，主題是為澳門文化及聖誕嘉年華網站加入共同選單（導覽列）。老師逐頁投影：模擬瀏覽器讓學生試按兩個版本並數按了幾下，即時修改選單程式碼看效果，找出錯處和總結題附錯項示範及手動統計，另有練習計時器。美漫風格的簡報式網頁，可用方向鍵或簡報器翻頁。">
 <style>
 /* Hallmark · shape: app screen · genre: playful · theme: custom, Macau tile-print school atlas
  * paper: cream · accent: cobalt · display: Microsoft JhengHei · body: Microsoft JhengHei
@@ -1022,7 +1022,7 @@ textarea.ed:focus{box-shadow:6px 6px 0 var(--red)}
 .seg button.on{background:var(--ink);color:var(--yellow)}
 .status{margin-top:12px;font-size:18px;font-weight:700;min-height:28px}
 
-/* 經典錯因及總結題 */
+/* 找出錯處及總結題 */
 .qcard{background:var(--az-white);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:12px 16px}
 .qtext{margin:0 0 10px;font-size:23px;font-weight:900;line-height:1.4}
 .opts{display:grid;gap:8px}
@@ -4218,7 +4218,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
     <p>「活動資訊」是連結文字，<code>href</code> 指向 <code>events.html</code>。</p>
     <p>改好連結後，試按並核對網頁標題。</p>
    </div>
-   <button type="button" class="next7">前往第 8 頁　經典錯因 →</button>
+   <button type="button" class="next7">前往第 8 頁　找出錯處 →</button>
    <p class="wait7" hidden>請等老師翻到第 8 頁，再獨立作答。</p>
   </div>
 
@@ -4239,8 +4239,8 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  </div>
 </div></section>
 
-<section class="screen check9" data-title="經典錯因" data-stage="2" data-min="2" data-leaf="8">
-  <h2 class="st">經典錯因</h2>
+<section class="screen check9" data-title="找出錯處" data-stage="2" data-min="2" data-leaf="8">
+  <h2 class="st">找出錯處</h2>
   <div class="tr"><div class="timer" data-sec="60" data-label="作答" data-warn="20" data-warn-text="最後 20 秒"></div></div>
   <div class="row">
     <div style="width:610px">
@@ -5970,7 +5970,7 @@ setupRepair8();
 
 
 
-/* ---------- 6 經典錯因 ---------- */
+/* ---------- 6 找出錯處 ---------- */
 let sim6pick = '';
 const sim6 = new Sim('sim6', {folder: '我的網站/', files: F4, start: 'index.html', zoom: 0.9,
   page: myPage(() => navLines(sim6pick, 'events.html'))});
@@ -6288,7 +6288,7 @@ const Lab=(()=>{
 // Projection shows anonymous counts. Reading other groups must never change Live.now.
 function createResponseBoard(){
  const button=$('#bAnalysis'),panel=document.createElement('dialog');
- const groups=[['I','探究','3至7'],['A','經典錯因','8'],['P','實作','9至13'],['C','總結','15']];
+ const groups=[['I','探究','3至7'],['A','找出錯處','8'],['P','實作','9至13'],['C','總結','15']];
  panel.id='classAnalysis';panel.setAttribute('aria-labelledby','analysisTitle');
  panel.innerHTML='<header><h2 id="analysisTitle">全班作答分析</h2><span id="analysisNetwork"></span><button type="button" id="analysisClose" autofocus>返回投影</button></header>'+
  '<nav aria-label="切換分析內容">'+groups.map(([k,n,page])=>'<button type="button" data-report="'+k+'" aria-controls="analysisContent">'+n+' <small>'+page+'</small></button>').join('')+'</nav>'+
@@ -6346,7 +6346,7 @@ function createResponseBoard(){
   const first=mode==='A',s=first?roll8(t):LiveStat.C(t);
   const {size,joined,conflict,full}=first?{size:s.size,joined:s.size,conflict:false,full:s.size>0&&s.size===s.n}:attendance(t,s.n),page=first?8:15,visible=cur===page-1;
   const nn=s.n,open=!!t.open?.[mode],shown=!!t.reveal?.[mode],who=scoreNames[mode];
-  const caption=first?'第 8 頁　經典錯因':'第 15 頁　總結兩題';
+  const caption=first?'第 8 頁　找出錯處':'第 15 頁　總結兩題';
   const receipt='已交 '+nn+(size?' / '+size:'')+' 人';
   const wait=!size?(first?'暫無學生在線':'尚未確認實到人數'):conflict?'登記或提交人數超過實到，請核對學號。':full?'已收齊':(shown?'尚欠 ':'待交 ')+(size-nn)+' 人';
   const config=()=>{if(cur===0||cur===14)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};

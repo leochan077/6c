@@ -3954,7 +3954,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <span class="who" id="who" hidden></span>
   <span class="qcount" id="qcountBox" hidden>必做 <b id="qCount">0</b>／3</span>
   <ol class="quest" id="quest" aria-label="必做進度" hidden>
-    <li data-stop="A"><a href="#p8" title="第 8 頁 · 經典錯因"><span class="ql">經典錯因</span><span class="qi"></span><span class="vh"></span></a></li>
+    <li data-stop="A"><a href="#p8" title="第 8 頁 · 找出錯處"><span class="ql">找出錯處</span><span class="qi"></span><span class="vh"></span></a></li>
     <li data-stop="b"><a href="#p10" title="第 10 頁 · 基礎"><span class="ql">實作</span><span class="qi"></span><span class="vh"></span></a></li>
 
 
@@ -4157,7 +4157,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
     <p>「活動資訊」是連結文字，<code>href</code> 指向 <code>events.html</code>。</p>
     <p>改好連結後，試按並核對網頁標題。</p>
    </div>
-   <button type="button" class="next7">前往第 8 頁　經典錯因 →</button>
+   <button type="button" class="next7">前往第 8 頁　找出錯處 →</button>
    <p class="wait7" hidden>請等老師翻到第 8 頁，再獨立作答。</p>
   </div>
 
@@ -4178,9 +4178,9 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  </div>
 </div></div></section>
 
-<section class="pg" data-title="經典錯因" data-stage="2" data-min="2" data-leaf="8">
+<section class="pg" data-title="找出錯處" data-stage="2" data-min="2" data-leaf="8">
   <div class="wrap">
-    <h2 class="pt" tabindex="-1"><span class="no">8</span>經典錯因<span class="lvtag">獨立作答</span></h2>
+    <h2 class="pt" tabindex="-1"><span class="no">8</span>找出錯處<span class="lvtag">獨立作答</span></h2>
     <div class="row">
       <div class="col">
         <div class="part" id="partA" data-part="A">
@@ -4271,7 +4271,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
       </div>
     </div>
   </div>
-<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　經典錯因</span><b></b></button><button type="button" data-back="10"><span>第 10 頁　作品檢查</span><b></b></button><button type="button" data-back="15"><span>第 15 頁　總結兩題</span><b></b></button></div></div>
+<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　找出錯處</span><b></b></button><button type="button" data-back="10"><span>第 10 頁　作品檢查</span><b></b></button><button type="button" data-back="15"><span>第 15 頁　總結兩題</span><b></b></button></div></div>
  <div class="saveBlock"><h3>送交作品</h3><strong id="expectZip"></strong><button class="btn" id="exportLocal" type="button">另存一份 ZIP（可選）</button> <p id="exportNote" role="status">老師已收到你的作答和作品，不用另外交功課。</p></div></div><div class="final" id="final" hidden>
       <h3 id="coreCount"></h3></div>
     <footer>示例網站的學校、地址和活動均為虛構，只供課堂練習。</footer>
@@ -5795,7 +5795,7 @@ setupRepair8();
 
 
 
-/* ---------- 7 經典錯因：顯示答案後試按 ---------- */
+/* ---------- 7 找出錯處：顯示答案後試按 ---------- */
 $('#partA').addEventListener('change',e=>{if(e.target.name==='A')$('#blank9').textContent=e.target.value});
 let try7 = 'mine';
 const val7 = () => try7 === 'right' ? KEY.A : (((mine('A') || {}).v) || KEY.A);
@@ -5949,7 +5949,7 @@ function prefill(p) {
 function workRecord(){ Lab.load(); const src=Lab.source(); return JSON.stringify(Lab.files.map((f,i)=>{ const c=Lab.compile(i); return {...(i===0?{evidence:proofSummary()}:{}),n:(c.names||[]).slice(0,8),h:c.targets.slice(0,8).map(h=>String(h||'').slice(0,60)),ok:!c.issue,ink:/<nav>/i.test(src[i].html)?'nav':'一般連結'} })) }
 function saveWork(){ if(!me||!canWrite()||!ready())return Promise.resolve(false); const w=workRecord(); if((mine('P')||{}).w===w)return Promise.resolve(true); return Live.update('P/'+sk(me),{w,t:Date.now()}).then(()=>true,()=>false) }
 const liveOK=()=>HAS_LIVE&&['online','local'].includes(lessonNetwork());
-function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('經典錯因');if(!mine('P')?.b||!Lab.progress().ready)out.push('基礎'); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('第 10 頁作品');  if(!mine('C')||changed('C'))out.push('第 15 頁'); return out }
+function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('找出錯處');if(!mine('P')?.b||!Lab.progress().ready)out.push('基礎'); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('第 10 頁作品');  if(!mine('C')||changed('C'))out.push('第 15 頁'); return out }
 function showResult(el, key, v) {
   const e = EXPLAIN[key], ok = v === e.right;
   const lab = key === 'A' ? e.label[v] + '（' + v + '）' : v;
@@ -6167,7 +6167,7 @@ $('#exportLocal').addEventListener('click',()=>{
  if(['online','local'].includes(lessonNetwork())&&(C.q1!==picked('q1')||C.q2!==picked('q2'))){finishHint('你改了答案，請先再按「'+$('[data-submit=C]').textContent+'」。');return}
  Lab.load();
  const warnings=[];
- if(!mine('A')||changed('A'))warnings.push('第 8 頁經典錯因');
+ if(!mine('A')||changed('A'))warnings.push('第 8 頁找出錯處');
  if(!Lab.progress().ready||!P.b)warnings.push('第 10 頁選單及試走');
  if(warnings.length&&!confirm(warnings.join('、')+'尚未完成或有改動未儲存。按「取消」返回檢查，或按「確定」下載目前作品及已儲存的答案。'))return;
  const rows=['高三 C　網站導覽　'+me+' 號','畫面選項 '+[picked('A'),picked('q1'),picked('q2')].join(' '),'A　'+(mine('A')?.v||'未記錄'),'記錄完成　'+(['b','h','x'].map((k,i)=>P[k]?['基礎','提高','拓展'][i]:'').filter(Boolean).join('、')||'未記錄'),'C　第一題 '+C.q1+'　第二題 '+C.q2];
