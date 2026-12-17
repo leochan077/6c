@@ -5787,7 +5787,7 @@ function clearPreview(){
   input.style.width=input.readOnly?input.value.length+'ch':'';
   mark(n);
   sheet.querySelectorAll('[data-part8]').forEach(el=>el.hidden=el.dataset.part8!==phase);
-  hint.textContent=phase==='done'?'連結文字沒有變。你改了哪一部分？':phase==='start'?'試按連結，再核對檔名。':'';
+  hint.textContent=phase==='start'?'試按連結，再核對檔名。':'';
  }
  function edit(reason){
   phase='repair';render();say(reason,'error');toDesk();
@@ -6427,7 +6427,7 @@ addEventListener('hashchange', fromHash);
       if(teacher)return pick(q('.play6'),'action',q('.road6').dataset.shot);
       return q('#keys5 li.cur')?task(q('.task'),q('#code5'),q('#ask5').textContent):null;
     case 7:{
-      if(sc.dataset.phase==='done')return pick(q('#cueFix8'));
+      if(sc.dataset.phase==='done')return pick(q('.repairDone'));
       if(sc.dataset.phase==='start'){
         const frame=q('.preview8 iframe');
         return pick(frame.contentDocument?.querySelector('nav a:last-child'),'action')||pick(q('#cueFix8'));
