@@ -4213,7 +4213,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   </div>
 </section>
 
-<section class="pg " data-title="跟老師做：完成首頁和學校介紹的選單" data-stage="3" data-min="3" data-leaf="9"><div class="unitNew"><div class="wrap"><h2 class="pt"><span class="no">9</span>跟老師做：完成首頁和學校介紹的選單</h2><div class="studioNew"></div></div></div></section>
+<section class="pg " data-title="跟老師做：完成首頁和學校介紹的導覽選單" data-stage="3" data-min="3" data-leaf="9"><div class="unitNew"><div class="wrap"><h2 class="pt"><span class="no">9</span>跟老師做：完成首頁和學校介紹的導覽選單</h2><div class="studioNew"></div></div></div></section>
 
 <section class="pg " data-title="基礎：完成活動資訊頁的選單" data-stage="3" data-min="7" data-leaf="10"><div class="unitNew"><div class="wrap"><h2 class="pt"><span class="no">10</span>基礎：完成活動資訊頁的選單</h2><div class="studioNew"></div></div></div></section>
 
@@ -5250,7 +5250,7 @@ function studio(step,root,teacher){
  }
  function preview(i){
   at=i;labelFile(i);
-  let doc=row(i).doc;
+  let doc=Lab.compile(i,undefined,n!==9).doc;
   if(n===11&&(!d.css||paused))doc=doc.replace(/nav a \{/g,'nav.disabledDemo a {');
   frame.srcdoc=doc
  }
@@ -5333,6 +5333,7 @@ function studio(step,root,teacher){
    const desired=c.items[k][0],who=desired>=0?name(desired):'';
    if(!h||!files.includes(h)||h!==files[desired]||c.targets.indexOf(h)!==k){
     line=k;
+    if(n===9&&!h&&who)s='「'+name(edit)+'」第 '+(k+1)+' 行，填入連往「'+who+'」的檔名。';
     if(h&&files.includes(h)&&desired>=0&&h!==files[desired])s='「'+who+'」會開啟「'+name(files.indexOf(h))+'」。核對 href。';
     break
    }
@@ -5342,8 +5343,8 @@ function studio(step,root,teacher){
   let index=-1;
   for(const a of inputs){
    const k=+a.dataset.idx;
-   a.classList.toggle('valid',a.value.trim()===files[k]);
-   a.classList.toggle('fieldError',a.value.trim()!==''&&a.value.trim()!==files[k]);
+   a.classList.toggle('valid',c.targets[k]===files[k]);
+   a.classList.toggle('fieldError',a.value.trim()!==''&&c.targets[k]!==files[k]);
    a.classList.toggle('fieldNext',line===k);if(k===line)index=inputs.indexOf(a)
   }
   pendingInput=inputs[index]||null;
@@ -5402,7 +5403,7 @@ function studio(step,root,teacher){
    if(ok)guide(at===2?'看看「活動資訊」的選單。和前兩頁相比，哪裏一樣？哪裏不同？':'兩頁選單都填好了。在預覽按「活動資訊」，看看少了甚麼。');
    else if(!p.parts[0].issue&&edit===0)guide('首頁完成。下一頁也要有相同的選單。','編輯學校介紹',()=>draw(1));
    else if(!p.parts[1].issue&&edit===1)guide('「學校介紹」已完成。回到首頁補齊選單。','編輯首頁',()=>draw(0));
-   else guide('編輯「'+name(edit)+'」。看分頁上的檔名，填好每個 href。')
+   else guide('編輯「'+name(edit)+'」的代碼。可以參考分頁上的「檔案名稱」，填好每個超連結代碼。')
   }else if(n===11){
    if(!p.ready&&/nav|標記/.test(s))guide('檢查 <nav> 和 </nav> 的位置，讓選單連結都在這一對標籤內。');
    else if(!p.ready)guide('先完成三頁連結，再標示導覽區。','回到基礎',()=>go(9));
@@ -5430,7 +5431,7 @@ function studio(step,root,teacher){
    else guide('請在預覽的選單按「'+name(to)+'」，核對目的頁的標題。');
   }else guide(teacher?'測試成功。請學生用自己的網頁再走一次。':z[level]&&rec[level]?'已記錄。可以重看作品，或按老師指示繼續。':'測試通過。按「記錄完成」保存結果。');
   message.replaceChildren(el('span','',note||s||(n===11&&!z.wrapped(edit)?'將開頭和結尾加在選單外。':n===12&&!full(edit)?'這頁的選項或次序尚未與首頁一致。':'✓ 這頁的連結正確。')));
-  const gap=s&&/還欠|還是空的/.test(s);
+  const gap=s&&(/還欠|還是空的/.test(s)||(n===9&&pendingInput&&!pendingInput.value.trim()));
   message.classList.toggle('trouble',!!s&&!gap&&!note);
   message.classList.toggle('waiting',!!gap||!!note&&!note.startsWith('✓')||!s&&(n===11&&!z.wrapped(edit)||n===12&&!full(edit)));
   if(loc&&s)btn(message,'定位',()=>locate(ta,loc)).prepend(icon('locate'));
@@ -5492,7 +5493,7 @@ function studio(step,root,teacher){
    const vals=[...src[i].html.matchAll(/href="([^"]*)"/g)].map(m=>m[1]);
    vals.forEach((v,j)=>{
     const line=el('div');code.append(line);
-    if(i===0&&j===0){line.textContent=link(j);return}
+    if(i===0&&j===0&&v===files[0]){line.textContent=link(j,v);return}
     const a=el('input');a.spellcheck=false;a.value=v;a.dataset.idx=j;a.maxLength=50;a.placeholder='？';a.setAttribute('aria-label',name(i)+'的'+name(j)+'檔名');
     line.append('<a href="',a,'">'+name(j)+'</a>');
     a.oninput=()=>{vals[j]=a.value.trim().replace(/["<>]/g,'?');changed(vals.map((s,k)=>link(k,s)).join('\n'))}
@@ -5822,7 +5823,7 @@ const Lab=(()=>{
   try{const x=JSON.parse(sessionStorage.getItem(k));if(Array.isArray(x)&&x.length===4&&x.every(a=>typeof a.html==='string'&&typeof a.css==='string'))pages=x}catch{volatile=true}
  }
  function save(){try{sessionStorage.setItem(key,JSON.stringify(pages));volatile=false}catch{volatile=true}}
- function compile(i,source){
+ function compile(i,source,showBodyExample=true){
   const x=source||pages[i],tmp=document.createElement('template'),res=document.createElement('div');tmp.innerHTML=x.html;
   let bad=false;
   function project(src,target){
@@ -5865,7 +5866,7 @@ const Lab=(()=>{
   }
   const issue=problem(),tip=issue||'本頁連結齊全。試按選單，核對頁面標題。';
   const start='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'"><title>'+D.titles[files[i]]+'｜澳門文化及聖誕嘉年華</title><style>:root{--site-aim:#c67b18;--site-focus:#ffe69b;--site-ink:#173d32;--site-font:Microsoft JhengHei,sans-serif;--site-192639:#192639;--site-1d3557:#1D3557;--site-97a4b4:#97a4b4;--site-163336:#163336;--site-fffdf6:#fffdf6;--site-094f48:#094f48;--site-d2a040:#d2a040;--site-8f2935:#8f2935;--site-sheet:#fffefa;--site-b38b41:#b38b41;--site-d5b77388:#d5b77388;--site-922035:#922035;--site-b77e26:#b77e26;--site-0b5446:#0b5446;--site-e4f1e8:#e4f1e8;}body{font:17px/1.65 var(--site-font);color:var(--site-192639);margin:18px auto;max-width:820px;padding:0 16px}h1,h2{color:var(--site-1d3557)}h1{font-size:29px}h2{font-size:21px}table{border-collapse:collapse}td,th{padding:5px;border:1px solid var(--site-97a4b4)}nav a{display:inline-block}\n';
-  return {tip,issue,targets,names:links.map(a=>a.textContent.trim().slice(0,40)),items:links.map((a,j)=>[files.findIndex(f=>D.titles[f]===a.textContent.trim()),files.indexOf(targets[j])]),doc:start+"\n    body { color:var(--site-163336); background:var(--site-fffdf6); }\n    body h1 { color:var(--site-094f48); border-bottom:2px solid var(--site-d2a040); font-size:29px; line-height:1.3; margin:14px 0 8px; padding:0 0 6px; }\n    body h2 { color:var(--site-8f2935); font-size:20px; margin:12px 0 0; }\n    body p { margin:6px 0 10px; }\n    body ul { margin:10px 0; padding-left:1.4em; }\n    .mcPic { float:right; width:clamp(115px,28%,210px); height:auto; padding:4px; margin:0 0 9px 14px; background:var(--site-sheet); box-shadow:0 0 0 1px var(--site-b38b41),2px 3px 0 var(--site-d5b77388); transform:rotate(1.4deg); }\n    .mcLead { font-size:1.18em; font-weight:800; line-height:1.45; color:var(--site-922035); }\n    .mcEvent { border-left:5px solid var(--site-b77e26); padding-left:12px; margin:10px 0 16px; }\n    .mcEvent strong { color:var(--site-0b5446); }\n    .mcNote { font-size:.9em; }\n    table { clear:both; width:100%; margin-top:14px; font-size:.94em; }\n    table th { background:var(--site-e4f1e8); }\n    a { text-underline-offset:3px; }\n    @media(max-width:440px){.mcPic{width:98px;margin-left:8px}body h1{font-size:24px}table{font-size:.85em}}\n"+css+'\n</style><body>\n'+res.innerHTML+'<p>正文示例　<a href="index.html">返回首頁</a></p>\n'+D.body[files[i]]+'\n</body></html>'}
+  return {tip,issue,targets,names:links.map(a=>a.textContent.trim().slice(0,40)),items:links.map((a,j)=>[files.findIndex(f=>D.titles[f]===a.textContent.trim()),files.indexOf(targets[j])]),doc:start+"\n    body { color:var(--site-163336); background:var(--site-fffdf6); }\n    body h1 { color:var(--site-094f48); border-bottom:2px solid var(--site-d2a040); font-size:29px; line-height:1.3; margin:14px 0 8px; padding:0 0 6px; }\n    body h2 { color:var(--site-8f2935); font-size:20px; margin:12px 0 0; }\n    body p { margin:6px 0 10px; }\n    body ul { margin:10px 0; padding-left:1.4em; }\n    .mcPic { float:right; width:clamp(115px,28%,210px); height:auto; padding:4px; margin:0 0 9px 14px; background:var(--site-sheet); box-shadow:0 0 0 1px var(--site-b38b41),2px 3px 0 var(--site-d5b77388); transform:rotate(1.4deg); }\n    .mcLead { font-size:1.18em; font-weight:800; line-height:1.45; color:var(--site-922035); }\n    .mcEvent { border-left:5px solid var(--site-b77e26); padding-left:12px; margin:10px 0 16px; }\n    .mcEvent strong { color:var(--site-0b5446); }\n    .mcNote { font-size:.9em; }\n    table { clear:both; width:100%; margin-top:14px; font-size:.94em; }\n    table th { background:var(--site-e4f1e8); }\n    a { text-underline-offset:3px; }\n    @media(max-width:440px){.mcPic{width:98px;margin-left:8px}body h1{font-size:24px}table{font-size:.85em}}\n"+css+'\n</style><body>\n'+res.innerHTML+(showBodyExample?'<p>正文示例　<a href="index.html">返回首頁</a></p>':'')+'\n'+D.body[files[i]]+'\n</body></html>'}
  }
  function progress(){
   const parts=files.map((_,i)=>compile(i)),base=parts.slice(0,3);
