@@ -3718,7 +3718,13 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 #firstRouteCard em,#after4 .azRouteCount em,.azRouteCount em{font-style:normal;font-weight:900;color:var(--az-deep);background:var(--az-ring);padding-inline:4px}
 #stage .screen .st:before{flex-shrink:0}
 </style>
-<style>:is(#pages,#stage) .routePage.azAtGoal .azTravel{display:block!important}
+<style>.routePage strong[data-preview]{cursor:zoom-in;text-decoration:underline dotted;text-underline-offset:.19em;text-decoration-thickness:2px}
+.routePage strong[data-preview]:is(:hover,:focus-visible,[aria-expanded=true]){background:#ffebac;border-radius:4px}
+#routePeek{position:fixed;inset:auto;margin:0;padding:0;border:0;outline:2px solid #113963;box-shadow:0 9px 32px #09234350;border-radius:9px;background:#fff;overflow:hidden;z-index:2147483400;max-width:none;max-height:none;box-sizing:border-box}
+#routePeek[hidden]{display:none}
+#routePeek .peekCaption{height:34px;box-sizing:border-box;padding:0 14px;border-bottom:3px solid #ffc84c;background:#113963;color:white;text-align:left;font:700 16px/31px "Microsoft JhengHei",sans-serif}
+#routePeek iframe{pointer-events:none;display:block;border:0;margin:0;padding:0;width:720px;height:340px;max-width:none;max-height:none;transform-origin:0 0}
+</style><style>:is(#pages,#stage) .routePage.azAtGoal .azTravel{display:block!important}
 :is(#pages,#stage) .routePage.azAtGoal .azTravel ol{max-height:142px;overflow:auto}
 :is(#pages,#stage) .routePage.azAtGoal .azTravel li{min-height:25px;line-height:25px;padding-block:0;font-size:16px}
 :is(#pages,#stage) .routePage.azAtGoal .azTravel p{margin:0;font-size:16px}
@@ -4336,10 +4342,67 @@ function showProduct(f,seen=new Set()){
  view.srcdoc='<!doctype html><html lang="zh-Hant"><title>'+pageTitle(f)+'</title>'+miniSite('B',f,'')
 }
 function campusPage(f,sim){return demoPage('A')(f,sim)}
+function installRoutePeek(){
+ const section=document.querySelector('.routePage'),dialog=section.querySelector('#taskThree');
+ const triggers=section.querySelectorAll('.bubble strong,.tryRoute strong');
+ const panel=document.createElement('div');
+ panel.id='routePeek';panel.hidden=true;panel.setAttribute('popover','manual');
+ panel.setAttribute('aria-hidden','true');
+ panel.innerHTML='<div class="peekCaption">網頁預覽</div><iframe title="網頁預覽" tabindex="-1" sandbox="allow-same-origin" inert></iframe>';
+ let view=panel.querySelector('iframe');
+ let current=null,timer;
+ function close(){
+  clearTimeout(timer);
+  if(!current)return;
+  current.setAttribute('aria-expanded','false');current=null;
+  if(panel.hidePopover&&panel.matches(':popover-open'))panel.hidePopover();
+  panel.hidden=true;
+ }
+ function open(el){
+  clearTimeout(timer);
+  if(current===el)return;
+  close();
+  const host=dialog.open?dialog:document.body;
+  if(panel.parentNode!==host)host.append(panel);
+  const next=F3[Number(el.dataset.preview)];
+  const fresh=view.cloneNode(false);
+  fresh.srcdoc='<!doctype html><html lang="zh-Hant"><meta charset="utf-8">'+miniSite('A',next,'.links{display:none!important}body{overflow:hidden}header{padding:1.6vh 4%}article{padding:1vh 5%}footer{display:none}')+'</html>';
+  view.replaceWith(fresh);view=fresh;
+  const r=el.getBoundingClientRect(),pad=10,gap=9;
+  const space=Math.max(r.top,innerHeight-r.bottom)-gap-pad;
+  const width=Math.min(452,innerWidth-2*pad,(space-35)*2.12);
+  const height=Math.round(width/2.12);
+  panel.style.width=width+'px';
+  view.style.transform='scale('+width/720+')';
+  panel.style.height=(height+34)+'px';
+  panel.style.left=Math.max(pad,Math.min(innerWidth-width-pad,r.left+(r.width-width)/2))+'px';
+  panel.style.top=(r.top>=height+34+gap+pad?r.top-height-34-gap:r.bottom+gap)+'px';
+  panel.hidden=false;panel.showPopover?.();current=el;el.setAttribute('aria-expanded','true');
+ }
+ const leave=()=>{clearTimeout(timer);timer=setTimeout(close,125)};
+ for(const el of triggers){
+  el.dataset.preview=el.textContent.includes('學校介紹')?'1':'2';
+  el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
+  el.setAttribute('aria-label','預覽'+el.textContent);
+  el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')open(el)});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()});
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))open(el)});
+  el.addEventListener('blur',close);
+  el.addEventListener('click',e=>{e.stopPropagation();open(el)});
+  el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.stopPropagation();e.preventDefault();open(el)}});
+ }
+ panel.addEventListener('pointerenter',()=>clearTimeout(timer));
+ panel.addEventListener('pointerleave',leave);
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-preview],#routePeek'))close()},true);
+ document.addEventListener('keydown',e=>{if(current&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+ dialog.addEventListener('close',close);window.addEventListener('resize',close);
+ document.addEventListener('scroll',close,true);
+ new MutationObserver(()=>{if(!section.classList.contains('on')||!current?.getClientRects().length)close()}).observe(section,{attributes:true,attributeFilter:['class']});
+}
 function taskThree(){
  const d=$('#taskThree'),b=$('.routePage .bubble')
  if(d.dataset.seen)return
- d.dataset.seen='1';
+ d.dataset.seen='1';installRoutePeek();
  d.onclose=()=>{
  if(!b.offsetWidth)return;const r=b.getBoundingClientRect()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{transform:'translate('+(innerWidth/2-r.x-r.width/2)+'px,'+(innerHeight/2-r.y-r.height/2)+'px) scale(1.5)'},{transform:'none'}],{duration:480,easing:'ease-out'})
