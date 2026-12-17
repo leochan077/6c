@@ -3977,6 +3977,9 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  body #pager button.nb{min-width:max-content;width:auto;white-space:nowrap}
  body #pager .dots{min-width:0;flex:1}
 }
+
+[data-leaf].fixPage[data-phase=repair] .task7 .status8{white-space:pre-line;font-size:clamp(16px,3.55cqw,22px);line-height:1.35;word-break:normal}
+[data-leaf].fixPage[data-phase=repair] .task7{min-height:clamp(46px,9.6cqw,60px)}
 </style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
@@ -5747,7 +5750,7 @@ function setupRepair8(){
     source=from.file;
     input.value=menus[source][2];
     if(to.file!==events){
-     const wrong=to.found?'開啟了「'+D.titles[to.file]+'」。再找找「活動資訊」。':'按檔名，找出「活動資訊」那一頁。';
+     const wrong=to.found?'開啟了「'+D.titles[to.file]+'」。再找找「活動資訊」。':missingFileHint();
      edit(wrong);
      return;
     }
@@ -5780,7 +5783,16 @@ function setupRepair8(){
  function toSite(){
   if(!podium&&innerWidth<=960)preview.scrollIntoView({block:'center',behavior:'instant'});
  }
-function clearPreview(){
+function missingFileHint(){
+  const where=preview.getBoundingClientRect().left>desk.getBoundingClientRect().left?'右方網站':'網站';
+  return where+'顯示「找不到檔案」。\n請對照檔案總管內的檔名，找出問題並修復連結。';
+ }
+ function fileEditHint(){
+  if(input.value===events)return '黃框內的檔名正確。請按「套用修改」。';
+  if(input.value!==broken)return '請把黃框內的檔名改成 '+events+'。';
+  return '你找到「活動資訊」了！\n請把黃框中的 '+broken+' 改成 '+events+'。';
+ }
+ function clearPreview(){
   if(showingFile){
    showingFile=false;
    one('.preview8 .siteTools3 strong').textContent='網站預覽';
@@ -5795,7 +5807,7 @@ function clearPreview(){
   // Do not navigate the live simulator or write to its history, source or href.
   const html=sim.o.page(file).html.replace(INJECT,'').replace('<nav>','<nav inert>');
   const name=D.titles[file];
-  showingFile=true;
+  showingFile=file;
   one('.peekLabel8').textContent='預覽　'+file;
   const zoom=document.createElement('button');
   zoom.type='button';
@@ -5822,7 +5834,7 @@ function clearPreview(){
   sim.frame.srcdoc=html;
   input.dataset.dirty='';
   mark(file===events?2:1);
-  say(file===events?'把這一頁的檔名填入黃框。':'這是「'+name+'」。再試另一個檔案。');
+  say(file===events?fileEditHint():'這是「'+name+'」。再試另一個檔案。');
  }
  function labelSource(){
   one('.tab8 strong').textContent=source;
@@ -5852,7 +5864,7 @@ function clearPreview(){
   if(phase==='start'&&[home,school].includes(file)){
    source=file;labelSource();say('試按選單中的「活動資訊」。');return;
   }
-  mark(1);say('按檔名，找出「活動資訊」那一頁。');
+  mark(1);say(sim.loc.found?'按檔名，找出「活動資訊」那一頁。':missingFileHint());
  }
  function applyChange(){input.dataset.dirty='error';
   if(phase!=='repair')return;
@@ -5878,7 +5890,7 @@ function clearPreview(){
  input.addEventListener('focus',()=>{
   if(phase==='repair'){
    mark(2);
-   if(input.dataset.dirty!=='error')say('在黃框填入「活動資訊」的檔名。');
+   if(input.dataset.dirty!=='error')say(showingFile===events?fileEditHint():'在黃框填入「活動資訊」的檔名。');
   }
  });
  input.addEventListener('input',()=>{
