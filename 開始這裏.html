@@ -3922,7 +3922,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <div class="wrap">
     <h2 class="pt" tabindex="-1"><span class="no">4</span>比較兩個版本</h2>
     <div class="azCompareBrief"><p class="task"><b>任務</b><span><span id="guide4" role="status">兩版都從「學校介紹」找「活動資訊」。</span></span></p>
-    <dialog class="ask45" id="mission4"><h2>試走版本 B</h2><p>從同一頁「學校介紹」出發，找到「活動資訊」。</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>觀察版本 B 的選單</h2><div id="after4" hidden>
+    <dialog class="ask45" id="mission4"><h2>嘗試此網的第二版本</h2><p>從同一頁「學校介紹」出發，找到「活動資訊」。</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>觀察版本 B 的選單</h2><div id="after4" hidden>
       <div class="race"><p class="recap5">兩版實際換頁次數</p>
         <div class="lane"><span class="tag tagA">版本A</span><div class="bar a"><i id="raceA"></i></div><span id="raceAn"></span></div>
         <div class="lane"><span class="tag tagB">版本B</span><div class="bar b"><i id="raceB"></i></div><span id="raceBn"></span></div>
@@ -4427,7 +4427,7 @@ function lessonPopup(section){document.querySelectorAll('.ask45[open]').forEach(
  const task=document.getElementById('mission4')
  if(!task.dataset.seen){
    const hasA=!!s2.firstRoute;
-   task.querySelector('h2').textContent=hasA?'試走版本 B':'試走兩個版本';
+   task.querySelector('h2').textContent=hasA?'嘗試此網的第二版本':'試走兩個版本';
    task.querySelector('p').textContent=hasA?'從「學校介紹」出發，再找一次「活動資訊」。':'由「學校介紹」到「活動資訊」。若未試過版本 A，請兩版都試一次。';
 
    task.dataset.seen='1';
