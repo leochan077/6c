@@ -1410,7 +1410,6 @@ body:has(.pg.on:not(.cover)):before,body:has(.pg.on:not(.cover)):after{display:n
 #flips .back{background:linear-gradient(146deg,var(--az-white) 75%,var(--print-ffdfaa) 75%)}
 #flips .front .hint{color:var(--print-182850)}
 #flips .front .q:after{position:absolute;bottom:0;right:0;background:var(--ink);color:var(--az-white);font:bold 18px/1.6 "Microsoft JhengHei",sans-serif;padding:0 12px;transform:skew(-7deg);content:"必做"}
-#flips .t2 .front .q:after,#flips .t3 .front .q:after{content:"選做"}
 .pg .part .ph{box-shadow:none}
 #stage .screen.on .gcard{min-height:320px}
 #stage .screen.on .gcard:first-child{border-top-color:var(--print-1353a0)}
@@ -2705,7 +2704,7 @@ html,body{overflow-x:clip}
 #classAnalysis .caPlot h3{display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;font-size:20px;margin:8px 0;color:var(--ca-muted)}
 #classAnalysis .caPlot ul{list-style:none;padding:0;display:grid}
 #classAnalysis .caPlot li{display:flex;gap:12px;min-height:47px;align-items:center;border-top:1px solid var(--ca-rule);padding:8px 12px}
-#classAnalysis .caPlot li>span:first-child{flex:0 1 35%;overflow-wrap:anywhere}
+#classAnalysis .caPlot li>span:first-child{flex:0 1 max(35%,8.7em);overflow-wrap:anywhere}
 #classAnalysis .caPlot li strong{min-width:3.2em;text-align:right}
 #classAnalysis .caPlot li.right{font-weight:800;color:var(--ca-good);background:var(--ca-track)}
 #classAnalysis .caPct{width:3.3em;text-align:right;font-size:18px;color:var(--ca-muted)}
@@ -4090,6 +4089,10 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 @keyframes cueGlow{0%,100%{opacity:.16}50%{opacity:.82}}
 @media(prefers-reduced-motion:reduce){#lessonCue .cueStem svg,#lessonCue .cueZone::before{animation:none!important}#lessonCue .cueZone::before{opacity:.26}}
 @media print{#lessonCue{display:none!important}}
+</style><style>
+:is(#pages,#stage) [data-leaf="14"] .opt .link19{font:600 clamp(15px,1.38vw,19px)/1.4 var(--az-code);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:inherit;background:none;padding:0}
+#stage .screen[data-leaf="14"] #q11 .opt .link19{font-size:19px}
+:is(#pages,#stage) [data-leaf="14"] .qtext code{font-family:var(--az-code);font-weight:700;white-space:nowrap}
 </style></head>
 <body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
 <div id="stage">
@@ -4335,7 +4338,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 <div><h3><i>02</i>今天做了甚麼？</h3>
 <dl><dt>比較兩個版本</dt><dd>從「學校介紹」找「活動資訊」，比較換頁次數。</dd>
 <dt>修復連結，製作選單</dt><dd>核對檔名，在三頁加上相同選單，再試按連結。</dd>
-<dt>進階實作（選做）</dt><dd>為選單配色，或加入「交通指南」並測試來回。</dd></dl></div></div>
+<dt>進階實作</dt><dd>為選單配色，再加入「交通指南」並測試往返。</dd></dl></div></div>
 </div></section>
 <section class="screen" data-title="離堂練習" data-stage="4" data-min="3" data-leaf="14">
   <h2 class="st">離堂練習</h2>
@@ -4343,19 +4346,19 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
   <div style="margin-bottom:16px"><div class="formline">先核對學號，再獨立完成兩題。</div><span class="livechip" data-live="C"></span></div>
   <div class="row" id="q11">
     <div class="qcard sm col">
-      <p class="qtext"><span class="azItem">第一題</span>按「圖書館」卻開了 <code>news.html</code>。圖書館的檔案是同一資料夾的 <code>library.html</code>，怎樣修改？</p>
+      <p class="qtext"><span class="azItem">第一題</span>嘉年華網站新增了「活動相簿」，檔名是 <code>photo.html</code>。選單中的連結應怎樣寫？</p>
       <div class="opts">
-        <div class="opt"><span class="lt">A</span><span class="v">只改連結文字，保留原有的 href。</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">連結文字是訪客看見的名稱。原有 href 仍會開啟 news.html。</span></div>
-        <div class="opt"><span class="lt">B</span><span class="v">保留連結文字，把 href 改成 library。</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">檔案的完整名稱是 library.html。此網站沒有名為 library 的檔案。</span></div>
-        <div class="opt ok"><span class="lt">C</span><span class="v">保留連結文字，把 href 改成 library.html。</span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">href 決定目的頁。修改後，連結名稱和實際去向一致。</span></div>
+        <div class="opt"><span class="lt">A</span><span class="v"><code class="link19">&lt;a href="events.html"&gt;活動相簿&lt;/a&gt;</code></span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">events.html 會打開「活動資訊」。</span></div>
+        <div class="opt"><span class="lt">B</span><span class="v"><code class="link19">&lt;a href="photo"&gt;活動相簿&lt;/a&gt;</code></span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">少了 .html，找不到相簿檔案。</span></div>
+        <div class="opt ok"><span class="lt">C</span><span class="v"><code class="link19">&lt;a href="photo.html"&gt;活動相簿&lt;/a&gt;</code></span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">href 填上完整檔名 photo.html，就能打開相簿。</span></div>
       </div>
     </div>
     <div class="qcard sm col">
-      <p class="qtext"><span class="azItem">第二題</span>閱讀週網站原有四頁，各自設有選單。新增「報名」頁後，要讓各頁互通，哪些選單要更新？</p>
+      <p class="qtext"><span class="azItem">第二題</span>小晴從「活動資訊」打開了「活動相簿」。她想一按就回到「活動資訊」，應怎樣改選單？</p>
       <div class="opts">
-        <div class="opt ok"><span class="lt">A</span><span class="v">更新原有四頁，報名頁也加上相同選單。</span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">原有各頁可直達報名頁，報名頁也可直達其他頁。</span></div>
-        <div class="opt"><span class="lt">B</span><span class="v">只更新首頁，報名頁也加上相同選單。</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">從首頁可到報名頁，但其餘舊頁仍欠缺「報名」選項。</span></div>
-        <div class="opt"><span class="lt">C</span><span class="v">更新原有四頁，報名頁只放報名資料。</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">訪客可由舊頁進入報名頁，卻無法用選單由報名頁直達其他頁。</span></div>
+        <div class="opt ok"><span class="lt">A</span><span class="v">在「活動相簿」加入「活動資訊」連結</span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">小晴正在相簿頁，按「活動資訊」就能直接回去。</span></div>
+        <div class="opt"><span class="lt">B</span><span class="v">在「活動資訊」加入「活動相簿」連結</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">這是去相簿的連結。小晴已經在相簿裏了。</span></div>
+        <div class="opt"><span class="lt">C</span><span class="v">在「首頁」加入「活動資訊」連結</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">這樣要先回首頁，才能再按「活動資訊」。</span></div>
       </div>
     </div>
   </div>
@@ -4405,7 +4408,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 </div></div>
 </div>
 
-<script src="../課堂連線.js?v=20261216-15"></script>
+<script src="../課堂連線.js?v=20261217-q3"></script>
 
 <script>
 {
@@ -4491,7 +4494,7 @@ function go(i, back) {
   $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === st && !sc.classList.contains('cover')); c.classList.toggle('done', k < st); });
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===screens.length-1;
   $('#counter').textContent = (cur + 1) + ' / ' + screens.length;
-  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "完成兩頁後，比較兩頁的頂部", "獨立完成，再試走一圈", "比較 a 和 nav a 的作用範圍", "選做・未完成可留在第 10 頁", "先講知識點，再回顧實作", "兩分鐘獨立作答，一分鐘核對交件"][cur];
+  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "完成兩頁後，比較兩頁的頂部", "獨立完成，再試走一圈", "比較 a 和 nav a 的作用範圍", "更新四頁的選單，測試來回", "先講知識點，再回顧實作", "兩分鐘獨立作答，一分鐘核對交件"][cur];
   $('#goal').textContent = g;
   $('#goal').style.fontSize = g.length > 44 ? '14.5px' : '';
   $('#ribbon').style.visibility = sc.hasAttribute('data-noribbon') ? 'hidden' : 'visible';
@@ -4533,8 +4536,8 @@ function tipForLesson(i){
  ['留時間讓學生自行寫三條連結，再從「活動資訊」試走。','你怎樣證明三頁可以互通？','核對每頁的選項和次序，再沿指定路線試按。','先協助未完成基礎的學生。時間不足優先完成基礎。'],
  ['填寫兩個顏色，按「套用顏色」，停在正文連結變色的畫面。','現在只想改選單的顏色，怎樣縮小範圍？','按「改用 nav a」。系統加上 <nav> 標示選單，nav a 只選取當中的連結。','請學生指出正文的變化。需要時按「對照原來的 a」。'],
  ['看四頁狀態，提醒更新所有舊頁。','新頁可以返回首頁，是否足夠？','還要從舊頁直接到新頁。四頁的選單都要更新。','抽查一條非首頁的路線。未完成基礎可繼續第 10 頁。'],
- ['先講左欄的知識點，再回顧右欄的實作。','哪些做法方便訪客換頁？','統一選項名稱和次序，讓連結指向正確的目的頁。','進階部分按實際進度簡述，保留三分鐘作獨立評量。'],
- ['兩分鐘獨立作答，一分鐘核對紀錄。','新加報名頁，要更新哪些頁面的選單？','原有四頁與新增一頁，並雙向測試。','先核對未交，再看兩題全對人數。分別跟進檔名及同步更新。']
+ ['先講左欄的知識點，再回顧右欄的實作。','哪些做法方便訪客換頁？','統一選項名稱和次序，讓連結指向正確的目的頁。','回顧配色和新增網頁的操作，保留三分鐘作獨立評量。'],
+ ['兩分鐘獨立作答，一分鐘核對紀錄。','小晴現在在哪一頁？她想去哪一頁？','她在「活動相簿」，要回「活動資訊」。相簿頁也要有相同的導覽選單。','先核對未交，再看兩題全對人數。跟進檔名和連結方向。']
  ][i]
 }
 function makeNotes(){
@@ -6516,10 +6519,10 @@ function createResponseBoard(){
    ['「學校介紹」的 href',s.dist,['學校介紹','about','about.html','index.html'],['學校介紹','about','about.html','index.html'],2,
     ['把連結文字當成了檔名。請學生指出引號內應填甚麼。','漏了副檔名。追問校園地圖應填 map 還是 map.html？','','連到了首頁。請學生找出「學校介紹」的實際檔名。']]
   ]:[
-   ['第一題　修正圖書館連結',s.q1,['A','B','C'],['只改文字','library','library.html'],2,
-    ['只改文字，目的頁會改變嗎？請指出 href。','請對照檔名，檢查是否漏掉 .html。','']],
-   ['第二題　新增報名頁',s.q2,['A','B','C'],['五頁都更新','只改首頁','漏了新頁'],0,
-    ['','試從另一個舊頁出發，找得到報名頁嗎？','已到報名頁，怎樣直接回到圖書館？']]
+   ['第一題　開啟活動相簿',s.q1,['A','B','C'],['events.html','photo','photo.html'],2,
+    ['連結文字相同，請對照 href。events.html 會打開哪一頁？','比較 photo 和 photo.html。哪一個才是完整檔名？','']],
+   ['第二題　從相簿回到活動資訊',s.q2,['A','B','C'],['相簿→活動資訊','活動資訊→相簿','首頁→活動資訊'],0,
+    ['','小晴已經在相簿。去程和回程的起點有甚麼不同？','連結只放在首頁，小晴要按幾次才回到活動資訊？']]
   ];
   let errors=[];
   const plots=sets.map(([label,dist,keys,titles,ans,ideas],i)=>{
@@ -6531,7 +6534,7 @@ function createResponseBoard(){
    return bars(label+' <span class="caKey">正解 '+'ABCD'[ans]+(first?'':'　'+dist[keys[ans]]+' 人答對')+'</span>',rows,nn)
   });
   errors.sort((a,b)=>b.v-a.v);
-  let advice=first?'已交的同學全答對。請一位同學說明檔名與連結文字的分別。':'已交的同學兩題都答對。請說出新舊頁如何互相測試。';
+  let advice=first?'已交的同學全答對。請一位同學說明檔名與連結文字的分別。':'已交的同學兩題都答對。請示範從活動資訊到相簿，再從相簿回到活動資訊的路線。';
   if(errors.length){
    const max=errors[0],ties=errors.filter(e=>e.v===max.v);
    advice=(ties.length>1?'最多人選錯的選項為 '+ties.map(e=>e.id).join('、')+'，各 '+max.v+' 人。':'有 '+max.v+' 人誤選 '+max.id+'。')+max.tip;
@@ -6548,7 +6551,7 @@ function createResponseBoard(){
   const {size,joined,conflict}=attendance(t,pr.b),den=size||joined;
   const lead='基礎通過 '+pr.b+' 人';
   const tip={'缺項':'先逐頁找出少了哪一個選項。','檔名':'請對照分頁檔名及 .html。','去向':'從學校介紹按活動資訊，對照目的頁標題。','標籤':'指出連結的起始和結束標籤。','次序':'以首頁作對照，逐頁核對選項次序。'};
-  const advice=!checked?'請學生完成選單後核對，再實際試走。':'基礎完成後可選做提高或拓展。';
+  const advice=!checked?'請學生完成選單後核對，再實際試走。':'完成三頁選單後，為選單配色，再加上交通指南。';
   const data=main('第 9 至 12 頁　實作與測試',lead,conflict?'人數超過實到，請核對學號。':(size?'實到 '+size+' 人':'已登記 '+joined+' 人，實到待確認')+'　已核對 '+checked+' 人　首次正確 '+first+' 人　修正後完成 '+fixed+' 人')+
    '<div class="caColumns">'+bars('已記錄完成',[['基礎',pr.b,'right'],['提高',pr.h],['拓展',pr.x]],Math.max(1,den,pr.b),false)+bars('核對時曾出錯，可重複計人',err,Math.max(1,checked),false)+'</div>';
   const styled=rows.filter(p=>p.css).length;

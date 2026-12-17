@@ -136,7 +136,7 @@ const LiveStat = {
     return {n: r.length, ok: dist[KEY_ANS.A], dist};
   },
   C(t) {
-    const r = this.list(t, 'C').filter(([, answer]) => answer.quizVersion === 2), q1 = {A: 0, B: 0, C: 0}, q2 = {A: 0, B: 0, C: 0};
+    const r = this.list(t, 'C').filter(([, answer]) => answer.quizVersion === 3), q1 = {A: 0, B: 0, C: 0}, q2 = {A: 0, B: 0, C: 0};
     let both = 0;
     r.forEach(([, x]) => {
       if (x.q1 in q1) q1[x.q1]++;

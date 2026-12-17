@@ -1461,7 +1461,6 @@ body:has(.pg.on:not(.cover)):before,body:has(.pg.on:not(.cover)):after{display:n
 #flips .back{background:linear-gradient(146deg,var(--az-white) 75%,var(--print-ffdfaa) 75%)}
 #flips .front .hint{color:var(--print-182850)}
 #flips .front .q:after{position:absolute;bottom:0;right:0;background:var(--ink);color:var(--az-white);font:bold 18px/1.6 "Microsoft JhengHei",sans-serif;padding:0 12px;transform:skew(-7deg);content:"必做"}
-#flips .t2 .front .q:after,#flips .t3 .front .q:after{content:"選做"}
 .pg .part .ph{box-shadow:none}
 #stage .screen.on .gcard{min-height:320px}
 #stage .screen.on .gcard:first-child{border-top-color:var(--print-1353a0)}
@@ -3996,6 +3995,10 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 @keyframes cueGlow{0%,100%{opacity:.16}50%{opacity:.82}}
 @media(prefers-reduced-motion:reduce){#lessonCue .cueStem svg,#lessonCue .cueZone::before{animation:none!important}#lessonCue .cueZone::before{opacity:.26}}
 @media print{#lessonCue{display:none!important}}
+</style><style>
+:is(#pages,#stage) [data-leaf="14"] .opt .link19{font:600 clamp(15px,1.38vw,19px)/1.4 var(--az-code);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:inherit;background:none;padding:0}
+#stage .screen[data-leaf="14"] #q11 .opt .link19{font-size:19px}
+:is(#pages,#stage) [data-leaf="14"] .qtext code{font-family:var(--az-code);font-weight:700;white-space:nowrap}
 </style></head>
 <body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
 
@@ -4005,7 +4008,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
   <span class="qcount" id="qcountBox" hidden>必做 <b id="qCount">0</b>／3</span>
   <ol class="quest" id="quest" aria-label="必做進度" hidden>
     <li data-stop="A"><a href="#p8" title="第 8 頁 · 找出錯處"><span class="ql">找出錯處</span><span class="qi"></span><span class="vh"></span></a></li>
-    <li data-stop="b"><a href="#p10" title="第 10 頁 · 基礎"><span class="ql">實作</span><span class="qi"></span><span class="vh"></span></a></li>
+    <li data-stop="b"><a href="#p10" title="第 10 至 12 頁 · 實作"><span class="ql">實作</span><span class="qi"></span><span class="vh"></span></a></li>
 
 
     <li data-stop="C"><a href="#p14" title="第 14 頁 · 總結兩題"><span class="ql">總結</span><span class="qi"></span><span class="vh"></span></a></li>
@@ -4280,7 +4283,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 <div><h3><i>02</i>今天做了甚麼？</h3>
 <dl><dt>比較兩個版本</dt><dd>從「學校介紹」找「活動資訊」，比較換頁次數。</dd>
 <dt>修復連結，製作選單</dt><dd>核對檔名，在三頁加上相同選單，再試按連結。</dd>
-<dt>進階實作（選做）</dt><dd>為選單配色，或加入「交通指南」並測試來回。</dd></dl></div></div>
+<dt>進階實作</dt><dd>為選單配色，再加入「交通指南」並測試往返。</dd></dl></div></div>
 </div></section>
 <section class="pg" data-title="離堂練習" data-stage="4" data-min="3" data-leaf="14">
   <div class="wrap">
@@ -4292,20 +4295,20 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
         <p class="note">完成兩題後按「提交」，再核對下方記錄。</p>
         <div class="row">
           <div class="col">
-            <p class="qtext"><span class="azItem">第一題</span>按「圖書館」卻開了 <code>news.html</code>。圖書館的檔案是同一資料夾的 <code>library.html</code>，怎樣修改？</p>
-            <div class="opts" role="radiogroup" aria-label="第一題，修正連結" data-q="q1">
-              <label class="opt"><input type="radio" name="q1" value="A"><b>A</b>只改連結文字，保留原有的 href。</label>
-              <label class="opt"><input type="radio" name="q1" value="B"><b>B</b>保留連結文字，把 href 改成 library。</label>
-              <label class="opt"><input type="radio" name="q1" value="C"><b>C</b>保留連結文字，把 href 改成 library.html。</label>
+            <p class="qtext"><span class="azItem">第一題</span>嘉年華網站新增了「活動相簿」，檔名是 <code>photo.html</code>。選單中的連結應怎樣寫？</p>
+            <div class="opts" role="radiogroup" aria-label="第一題，開啟活動相簿" data-q="q1">
+              <label class="opt"><input type="radio" name="q1" value="A"><b>A</b><code class="link19">&lt;a href="events.html"&gt;活動相簿&lt;/a&gt;</code></label>
+              <label class="opt"><input type="radio" name="q1" value="B"><b>B</b><code class="link19">&lt;a href="photo"&gt;活動相簿&lt;/a&gt;</code></label>
+              <label class="opt"><input type="radio" name="q1" value="C"><b>C</b><code class="link19">&lt;a href="photo.html"&gt;活動相簿&lt;/a&gt;</code></label>
             </div>
             <div class="result" role="status" data-r="q1"></div>
           </div>
           <div class="col">
-            <p class="qtext"><span class="azItem">第二題</span>閱讀週網站原有四頁，各自設有選單。新增「報名」頁後，要讓各頁互通，哪些選單要更新？</p>
-            <div class="opts" role="radiogroup" aria-label="第二題，更新選單" data-q="q2">
-              <label class="opt"><input type="radio" name="q2" value="A"><b>A</b>更新原有四頁，報名頁也加上相同選單。</label>
-              <label class="opt"><input type="radio" name="q2" value="B"><b>B</b>只更新首頁，報名頁也加上相同選單。</label>
-              <label class="opt"><input type="radio" name="q2" value="C"><b>C</b>更新原有四頁，報名頁只放報名資料。</label>
+            <p class="qtext"><span class="azItem">第二題</span>小晴從「活動資訊」打開了「活動相簿」。她想一按就回到「活動資訊」，應怎樣改選單？</p>
+            <div class="opts" role="radiogroup" aria-label="第二題，從相簿返回活動資訊" data-q="q2">
+              <label class="opt"><input type="radio" name="q2" value="A"><b>A</b>在「活動相簿」加入「活動資訊」連結</label>
+              <label class="opt"><input type="radio" name="q2" value="B"><b>B</b>在「活動資訊」加入「活動相簿」連結</label>
+              <label class="opt"><input type="radio" name="q2" value="C"><b>C</b>在「首頁」加入「活動資訊」連結</label>
             </div>
             <div class="result" role="status" data-r="q2"></div>
           </div>
@@ -4314,7 +4317,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
       </div>
     </div>
   </div>
-<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　找出錯處</span><b></b></button><button type="button" data-back="10"><span>第 10 頁　作品檢查</span><b></b></button><button type="button" data-back="14"><span>第 14 頁　總結兩題</span><b></b></button></div></div>
+<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　找出錯處</span><b></b></button><button type="button" data-back="10"><span>第 10–12 頁　實作</span><b></b></button><button type="button" data-back="14"><span>第 14 頁　總結兩題</span><b></b></button></div></div>
  <div class="saveBlock"><h3>送交作品</h3><strong id="expectZip"></strong><button class="btn" id="exportLocal" type="button">另存一份 ZIP（可選）</button> <p id="exportNote" role="status">老師已收到你的作答和作品，不用另外交功課。</p></div></div><div class="final" id="final" hidden>
       <h3 id="coreCount"></h3></div>
     <footer>示例網站的學校、地址和活動均為虛構，只供課堂練習。</footer>
@@ -4333,7 +4336,7 @@ body:has(.pg.on[data-leaf="14"]) #pager #nextBtn:disabled{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="課堂連線.js?v=20261216-15"></script>
+<script src="課堂連線.js?v=20261217-q3"></script>
 <script>
 (() => {
 'use strict';
@@ -4677,7 +4680,7 @@ function toast(text) {
 let me = 0, tree = {}, initDone = false, gamesLocal = {};
 const mine = p => {
   const record = me ? (tree[p] || {})[sk(me)] : undefined;
-  return p === 'C' && record?.quizVersion !== 2 ? undefined : record;
+  return p === 'C' && record?.quizVersion !== 3 ? undefined : record;
 };
 
 /* ================= 換頁：跟老師 ================= */
@@ -4768,9 +4771,9 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') go(page - 1);
 });
 const LV_PAGE = {A: 7, b: 9, h: 10, x: 11, C: 13};
-$$('#quest a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k=a.parentNode.dataset.stop;go(LV_PAGE[k]);
+$$('#quest a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k=a.parentNode.dataset.stop,target=k==='b'?(missingWork()[0]?.[2]||10)-1:LV_PAGE[k];go(target);
   if(false){const node=$('[data-tier="'+k+'"]');node.scrollIntoView({block:'center',behavior:RM.matches?'instant':'smooth'});node.classList.add('focusTier');setTimeout(()=>node.classList.remove('focusTier'),1100)}
-  else if(page!==LV_PAGE[k])toast('請等老師開放這一頁'); }));
+  else if(page!==target)toast('請等老師開放這一頁'); }));
 
 function award(id){
  if(!me||gamesLocal[id])return;
@@ -4778,7 +4781,11 @@ function award(id){
  const g=Object.assign({},tree.students?.[sk(me)]?.g||{},gamesLocal);
  if(canWrite())Live.update('students/'+sk(me),{n:me,t:Date.now(),g}).catch(()=>{})
 }
-function levels(){return {A:!sending.A&&!!mine('A'),b:!!mine('P')?.b,C:!sending.C&&!!mine('C')}}
+function missingWork(){
+ const r=mine('P')||{};
+ return [['b','基礎',10],['h','提高',11],['x','拓展',12]].filter(([key])=>!r[key])
+}
+function levels(){return {A:!sending.A&&!!mine('A'),b:!missingWork().length,C:!sending.C&&!!mine('C')}}
 /* 選擇題式小遊戲：答錯會搖一搖，可再試 */
 function choices(box, list, right, onRight, onWrong) {
   box.innerHTML = list.map((t, i) => '<button type="button" class="ch" data-i="' + i + '">' + t + '</button>').join('');
@@ -5595,7 +5602,7 @@ function studio(step,root,teacher){
     const prop={b:'base',h:'high',x:'extra'}[level];d[prop]=true;
     const saved=await store(true);busy=false;
     if(!saved){d[prop]=false;persistProof(d);notify('未能記錄，請保留分頁並告訴老師。');return}
-    if(active())notify('✓ 已儲存。')
+    if(active())notify(n===10?'已記錄。按「提高」為選單配色。':n===11?'已記錄。按「拓展」加入交通指南。':'已記錄。')
    },'confirmWork');
    submit.disabled=busy||done||!tree.open?.P||!ok||!!missing||needsStyle||(n>10&&(!z.b||!rec.b));
    if(done)submit.prepend(icon('tick'));
@@ -6036,8 +6043,8 @@ const EXPLAIN = {
     'about': '漏了 .html，資料夾裏沒有名為 about 的檔案。',
     'about.html': '這個網站把「學校介紹」存為 about.html。',
     'index.html': 'index.html 開啟的是「首頁」。'}},
-  q1: {right: 'C', why: {"A": "連結文字是訪客看見的名稱。原有 href 仍會開啟 news.html。", "B": "檔案的完整名稱是 library.html。此網站沒有名為 library 的檔案。", "C": "href 決定目的頁。修改後，連結名稱和實際去向一致。"}},
-  q2: {right: 'A', why: {"A": "原有各頁可直達報名頁，報名頁也可直達其他頁。", "B": "從首頁可到報名頁，但其餘舊頁仍欠缺「報名」選項。", "C": "訪客可由舊頁進入報名頁，卻無法用選單由報名頁直達其他頁。"}}
+  q1: {right: 'C', why: {"A": "events.html 會打開「活動資訊」。", "B": "少了 .html，找不到相簿檔案。", "C": "href 填上完整檔名 photo.html，就能打開相簿。"}},
+  q2: {right: 'A', why: {"A": "小晴正在相簿頁，按「活動資訊」就能直接回去。", "B": "這是去相簿的連結。小晴已經在相簿裏了。", "C": "這樣要先回首頁，才能再按「活動資訊」。"}}
 };
 const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#444" stroke-width="2.6"/><rect x="5" y="11" width="14" height="10" rx="2" fill="#444"/></svg>';
 const PART_PAGE = {A: 7, P: 9, C: 13};
@@ -6084,7 +6091,7 @@ $$('[data-submit]').forEach(b => b.addEventListener('click', () => {
     if (!q1 || !q2) return msg('C', '兩題都要作答。');
     if(['failed','denied','offline'].includes(lessonNetwork())){msg('C','未能送出。請在下方下載 ZIP，交回老師。');checkExport();revealChecklist();return}
      const first=!mine('C');
-    save('C/' + k, {q1, q2, t, quizVersion: 2}, 'C', '已提交總結兩題。').then(ok => {
+    save('C/' + k, {q1, q2, t, quizVersion: 3}, 'C', '已提交總結兩題。').then(ok => {
       if (ok === false) return;
       checkExport();revealChecklist();FX.stamp(act, '已交');
       if(first)msg('C','已送出，請核對下方記錄。',true);
@@ -6102,7 +6109,7 @@ function prefill(p) {
 function workRecord(){ Lab.load(); const src=Lab.source(); return JSON.stringify(Lab.files.map((f,i)=>{ const c=Lab.compile(i); return {...(i===0?{evidence:proofSummary()}:{}),n:(c.names||[]).slice(0,8),h:c.targets.slice(0,8).map(h=>String(h||'').slice(0,60)),ok:!c.issue,ink:/<nav>/i.test(src[i].html)?'nav':'一般連結'} })) }
 function saveWork(){ if(!me||!canWrite()||!ready())return Promise.resolve(false); const w=workRecord(); if((mine('P')||{}).w===w)return Promise.resolve(true); return Live.update('P/'+sk(me),{w,t:Date.now()}).then(()=>true,()=>false) }
 const liveOK=()=>HAS_LIVE&&['online','local'].includes(lessonNetwork());
-function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('找出錯處');if(!mine('P')?.b||!Lab.progress().ready)out.push('基礎'); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('第 10 頁作品');  if(!mine('C')||changed('C'))out.push('第 14 頁'); return out }
+function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('找出錯處');out.push(...missingWork().map(x=>x[1])); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('網站作品');  if(!mine('C')||changed('C'))out.push('第 14 頁'); return out }
 function showResult(el, key, v) {
   const e = EXPLAIN[key], ok = v === e.right;
   const lab = key === 'A' ? e.label[v] + '（' + v + '）' : v;
@@ -6177,6 +6184,8 @@ const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0
 const questDone = new Set();
 function drawQuest(fx) {
   const open = tree.open || {}, lv = levels();
+  const practice=$('#quest [data-stop=b] a');
+  const pending=missingWork();practice.href='#p'+(pending[0]?.[2]||10);practice.title=pending.length?'尚欠'+pending.map(x=>x[1]).join('、'):'三項實作已完成';
   const isOpen = {A: open.A, b: open.P, h: open.P, x: open.P, C: open.C};
   const newest = ['A','P','C'].filter(p => open[p]).sort((a, b) => open[b] - open[a])[0];
   const nowK = page===7?'A':page>=8&&page<=11?'b':page===LAST?'C':'';
@@ -6302,12 +6311,22 @@ function checkExport(){
  if(!me)return;
  Lab.load();
  document.querySelector('.finishNew').hidden=!(mine('C')||tree.reveal?.C||['failed','denied','offline'].includes(lessonNetwork()));
- const sentW=mine('P')?.w===workRecord(); const ok=[!!mine('A')&&!changed('A'),!!mine('P')?.b&&Lab.progress().ready&&sentW,!!mine('C')&&!changed('C')];
+ const sentW=mine('P')?.w===workRecord(); const ok=[!!mine('A')&&!changed('A'),!missingWork().length&&Lab.progress().extended&&sentW,!!mine('C')&&!changed('C')];
  $$('.checks16 button').forEach((b,k)=>{
    b.dataset.good=ok[k];
+   if(k===1){
+    const missing=missingWork();
+    b.dataset.back=String(missing[0]?.[2]||10);
+    if(missing.length){
+     b.querySelector('b').textContent='尚欠'+missing.map(x=>x[1]).join('、');
+     b.querySelector('span').textContent='回第 '+missing[0][2]+' 頁';
+     return
+    }
+    b.querySelector('span').textContent='第 10–12 頁　實作'
+   }
    b.querySelector('b').textContent=ok[k]?(liveOK()?'已送到老師 ✓':'已記錄 ✓'):k===1&&mine('P')?.b&&!sentW?'未送出':changed(['A','P','C'][k])?'有改動':'返回檢查'
  });
- const live=liveOK(),left=unsent(); $('#expectZip').textContent=!live?(HAS_LIVE&&lessonNetwork()==='connecting'?'連線中…':'未能連線：請下載 ZIP'):left.length?'未送出：'+left.join('、'):'✓ 已全部送到老師'; $('#expectZip').dataset.good=live&&!left.length; $('#exportLocal').dataset.required=!live&&!hasExported?'yes':'no';$('#exportLocal').textContent=live?'另存一份 ZIP（可選）':'下載作品 ZIP'; if(!live&&!hasExported&&picked('q1')&&picked('q2'))finishHint('保留本頁，再按「下載作品 ZIP」。');else if(!ok[2])finishHint('完成兩題後按「'+$('[data-submit=C]').textContent+'」。'); else if(!hasExported||$('#exportNote').textContent.startsWith('請回第 14 頁'))$('#exportNote').textContent=!live?'暫時連不上老師的電腦。請下載 ZIP，課後交回。':left.length?'按上方「返回檢查」，完成後再回到這頁。':'老師已收到你的作答和作品，不用另外交功課，可以關閉分頁。'
+ const live=liveOK(),left=unsent(); $('#expectZip').textContent=!live?(HAS_LIVE&&lessonNetwork()==='connecting'?'連線中…':'未能連線：請下載 ZIP'):left.length?'尚欠記錄　'+left.join('、'):'✓ 已全部送到老師'; $('#expectZip').dataset.good=live&&!left.length; $('#exportLocal').dataset.required=!live&&!hasExported?'yes':'no';$('#exportLocal').textContent=live?'另存一份 ZIP（可選）':'下載作品 ZIP'; if(!live&&!hasExported&&picked('q1')&&picked('q2'))finishHint('保留本頁，再按「下載作品 ZIP」。');else if(!ok[2])finishHint('完成兩題後按「'+$('[data-submit=C]').textContent+'」。'); else if(!hasExported||$('#exportNote').textContent.startsWith('請回第 14 頁'))$('#exportNote').textContent=!live?'暫時連不上老師的電腦。請下載 ZIP，課後交回。':left.length?'按上方未完成的項目補做，再回到這頁。':'老師已收到你的作答和作品，不用另外交功課，可以關閉分頁。'
 }
 ENTER[LAST]=()=>{checkExport();saveWork()};
 $$('.checks16 button').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.back)-1)));
@@ -6320,7 +6339,7 @@ $('#exportLocal').addEventListener('click',()=>{
  Lab.load();
  const warnings=[];
  if(!mine('A')||changed('A'))warnings.push('第 8 頁找出錯處');
- if(!Lab.progress().ready||!P.b)warnings.push('第 10 頁選單及試走');
+ warnings.push(...missingWork().map(x=>'第 '+x[2]+' 頁'+x[1]));
  if(warnings.length&&!confirm(warnings.join('、')+'尚未完成或有改動未儲存。按「取消」返回檢查，或按「確定」下載目前作品及已儲存的答案。'))return;
  const rows=['高三 C　網站導覽　'+me+' 號','畫面選項 '+[picked('A'),picked('q1'),picked('q2')].join(' '),'A　'+(mine('A')?.v||'未記錄'),'記錄完成　'+(['b','h','x'].map((k,i)=>P[k]?['基礎','提高','拓展'][i]:'').filter(Boolean).join('、')||'未記錄'),'C　第一題 '+C.q1+'　第二題 '+C.q2];
  const items=Lab.files.slice(0,lessonProof().added||Lab.source()[3].html.trim()?4:3).map((f,i)=>['我的網站/'+f,Lab.compile(i).doc]);
