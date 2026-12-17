@@ -3768,18 +3768,25 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 .recapList p{margin:0;color:#8b331e}.recapList strong{color:#12533c}
 @media(max-width:860px){#pages .testPanel,.recapList li{grid-template-columns:1fr;font-size:17px}.testRoute li{padding:5px}.recapList li:before{width:40px}#pages [data-leaf="2"] .azSchool{overflow-x:auto}#pages [data-leaf="2"] .azMenuCrop{min-width:760px}}
 </style><style>
-/* One local cue, rendered outside the scaled projection. */
+/* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
-#lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box}
-#lessonCue[hidden]{display:none!important}
-#lessonCue::before{content:"";position:absolute;inset:-3px;border:2px solid #e6930b;border-radius:5px;box-shadow:0 0 0 1px #fff7d3,0 0 0 2px #102c5350}
-#lessonCue[data-kind="read"]::before{display:none}
-#lessonCue[data-kind="error"]::before{border-color:#bc3927}
-#lessonCue .cueStem{position:absolute;display:block;width:var(--size);height:var(--size);transform:rotate(var(--angle));transform-origin:center}
-#lessonCue .cueStem svg{display:block!important;overflow:visible;width:100%!important;height:100%!important;filter:drop-shadow(-1px 2px 0 #09284966);animation:cuePoint .86s ease-in-out 4}
+#lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box;--cue-line:#ef9c0b;--cue-light:#ffcb37;--cue-ink:#203355}
+#lessonCue[hidden],#lessonCue .cueZone[hidden]{display:none!important}
+#lessonCue[data-kind="error"]{--cue-line:#cf3e24;--cue-light:#ff8654;--cue-ink:#862b1b}
+#lessonCue .cueZone{position:absolute;box-sizing:border-box;border:2px solid var(--cue-line);border-radius:6px;box-shadow:0 0 0 1px #fff9dc,0 0 0 2px #102c535c}
+#lessonCue .cueZone::before,#lessonCue .cueZone::after{content:"";position:absolute;box-sizing:border-box;border-radius:inherit}
+#lessonCue .cueZone::before{inset:-3px;box-shadow:0 0 0 2px var(--cue-light),0 0 11px 2px var(--cue-light);animation:cueGlow 1.84s ease-in-out infinite}
+#lessonCue .cueZone::after{inset:-3px;--bar:linear-gradient(var(--cue-light) 0 0);background:
+ var(--bar) left top,var(--bar) left bottom,var(--bar) right top,var(--bar) right bottom,
+ var(--bar) left top,var(--bar) left bottom,var(--bar) right top,var(--bar) right bottom;
+ background-size:clamp(8px,15%,22px) 4px,clamp(8px,15%,22px) 4px,clamp(8px,15%,22px) 4px,clamp(8px,15%,22px) 4px,
+ 4px min(30%,18px),4px min(30%,18px),4px min(30%,18px),4px min(30%,18px);background-repeat:no-repeat;filter:drop-shadow(0 1px 0 var(--cue-ink))}
+#lessonCue .cueStem{position:absolute;display:block;z-index:1;width:var(--size);height:var(--size);transform:rotate(var(--angle));transform-origin:center}
+#lessonCue .cueStem svg{display:block!important;overflow:visible;width:100%!important;height:100%!important;filter:drop-shadow(-1px 2px 0 #09284966);animation:cuePoint .92s ease-in-out infinite}
 #lessonCue[data-kind="error"] path.cueFace{fill:#ff9168}
-@keyframes cuePoint{0%,100%{transform:translateX(0)}48%{transform:translateX(-12%)}}
-@media(prefers-reduced-motion:reduce){#lessonCue .cueStem svg{animation:none!important}}
+@keyframes cuePoint{0%,100%{transform:translateX(0)}50%{transform:translateX(-14%)}}
+@keyframes cueGlow{0%,100%{opacity:.16}50%{opacity:.82}}
+@media(prefers-reduced-motion:reduce){#lessonCue .cueStem svg,#lessonCue .cueZone::before{animation:none!important}#lessonCue .cueZone::before{opacity:.26}}
 @media print{#lessonCue{display:none!important}}
 </style></head>
 <body><noscript>請在瀏覽器啟用 JavaScript，才能翻頁和使用課堂練習。</noscript>
@@ -5918,8 +5925,12 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
  cue.hidden=true;cue.id='lessonCue';cue.setAttribute('aria-hidden','true');
  cue.innerHTML='<div class="cueStem"><svg viewBox="0 0 40 40" focusable="false"><path d="M3 13H18V4L38 20 18 36V27H3Z" stroke="white" stroke-linejoin="round" stroke-width="5" fill="white"/><path class="cueFace" d="M3 13H18V4L38 20 18 36V27H3Z" stroke="#0b2e55" stroke-linejoin="round" stroke-width="3" fill="#ffcb39"/><path d="M7 17H22V12L28 17" stroke="#fff4ad" stroke-width="2.7" fill="none"/></svg></div>';
  const stem=cue.firstChild,graphic=stem.firstChild;
+ const zone=doc.createElement('div');
+ zone.className='cueZone';cue.append(zone);
  const visible=e=>!!e&&!!e.getClientRects().length&&!e.closest('[hidden],[inert]')&&getComputedStyle(e).visibility==='visible';
- const pick=(el,kind='read',key='')=>el&&{el,kind,key};
+ const pick=(el,kind='read',key='',area=null)=>el&&{el,kind,key,area};
+ // A direction can point at the prompt while the frame surrounds the whole task.
+ const task=(prompt,area,key='')=>pick(prompt,'read',key,area);
  function question(q,n){
    if(teacher){
      const block=q(n===8?'#q6':'#q11');
@@ -5937,7 +5948,7 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
      return pick(q('#exportLocal[data-required=yes]'),'action');
    }
    for(const row of part.querySelectorAll('.opts')){
-     if(!row.querySelector('input:checked'))return pick(row.parentNode.querySelector('.qtext'));
+     if(!row.querySelector('input:checked'))return task(row.parentNode.querySelector('.qtext'),row);
    }
    return pick(q('[data-submit]:enabled'),'action');
  }
@@ -5950,7 +5961,7 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
    const box=q('.studioNew'),step=box.dataset.hintStep;
    const add=q('.addPage button'),act=q('.labStep button.accent');
    if(add||act)return pick(add||act,'action');
-   if(q('.labStep button'))return pick(q('.labStep>span'));
+   if(q('.labStep button'))return task(q('.labStep>span'),q('.labStep'));
    if(step==='finish'){
      const ready=q('.confirmWork:enabled');
      return ready?pick(ready,'action'):pick(q('[data-need-base]'),'action');
@@ -5962,13 +5973,14 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
    }
    if(n===9){
      const field=q('input.fieldNext');
-     if(teacher&&q('.demoCell:enabled'))return pick(q('.demoCell'),'action',field?.dataset.idx);
+     if(teacher&&q('.demoCell:enabled'))return pick(q('.demoCell'),'action',field?.dataset.idx,field);
      if(field)return pick(field,field.matches('.fieldError')?'error':'action');
      return pick(q('.labStep span'));
    }
    if(q('.copySite:enabled'))return pick(q('.copySite'),'action');
-   if(q('.msgNew.trouble'))return pick(q('.msgNew.trouble'),'error');
-   return pick(q('.azNumbers .fault')||q('.codeNew textarea'),'action');
+   if(q('.msgNew.trouble'))return pick(q('.msgNew.trouble'),'error','',q('.codeNew textarea'));
+   const editor=q('.codeNew textarea');
+   return pick(q('.azNumbers .fault')||editor,'action','',editor);
  }
  function choose(sc,n,modal){
    const q=s=>one(s,sc);
@@ -5980,30 +5992,32 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
      if(modal.classList.contains('popNew')&&q('.studioNew[data-hint-step="preview"]'))return previewLink(one('iframe',modal),n===9?'events.html':null);
      if(modal.id==='questions4'){
        if(teacher)return pick(one('.q:not(:has(.shown))>button',modal)||one(':scope>button',modal),'action');
-       return one('.choices.solved',modal)?pick(one(':scope>button',modal),'action'):pick(one('.qbox',modal));
+       return one('.choices.solved',modal)?pick(one(':scope>button',modal),'action'):task(one('.qbox',modal),one('.choices',modal));
      }
      if(modal.matches('#taskThree,#mission4'))return pick(one('button',modal),'action');
      return null;
    }
    if(teacher&&['#menu','#notes','#help'].some(s=>visible(one(s))))return null;
-   if(q('.wide5'))return null;
+   const wide=q('.wide5');
+   if(wide&&n!==7)return task(one('.siteTools3 strong',wide),one('iframe',wide));
    switch(n){
     case 1:
       if(teacher)return pick(visible(q('.coverUrl'))?q('.coverUrl'):q('.lead'));
       if(!visible(q('#num')))return pick(q('#waitMsg'));
       return pick(Number.isInteger(+q('#num').value)&&+q('#num').value>=1&&+q('#num').value<=50?q('#goBtn'):q('#num'),'action');
     case 2:return pick(q('.schoolBtn'),'action');
-    case 3:return pick(sc.matches('.azAtGoal')?q('.discussThree'):q('.siteTools3 strong'), 'read',q('.azTravel ol').childElementCount);
+    case 3:return sc.matches('.azAtGoal')?pick(q('.discussThree')):
+      task(q('.siteTools3 strong'),q('.siteArea3 iframe'),q('.azTravel ol').childElementCount);
     case 4:{
       const ask=q('.controls45 .azReady');
       if(ask)return q('#q4b.solved,.q .shown')?pick(q('#firstRouteCard p')):pick(ask,'action');
       const panel=[...sc.querySelectorAll('.duelSite:not(.found5)')].find(visible);
-      return pick(panel?.querySelector('.siteTools3 strong')||q('.task'));
+      return task(panel?.querySelector('.siteTools3 strong')||q('.task'),panel?.querySelector('iframe'));
     }
     case 5:return q('.azItinerary li:not(.azSeen)')?previewLink(q('#productFrame'),q('.azItinerary li:not(.azSeen) code')?.textContent):pick(q('#azGuideHint'));
     case 6:
       if(teacher)return pick(q('.play6'),'action',q('.road6').dataset.shot);
-      return q('#keys5 li.cur')?pick(q('.task'),'read',q('#ask5').textContent):null;
+      return q('#keys5 li.cur')?task(q('.task'),q('#code5'),q('#ask5').textContent):null;
     case 7:{
       if(sc.dataset.phase==='done')return pick(q('#cueFix8'));
       if(sc.dataset.phase==='start'){
@@ -6072,18 +6086,26 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
    if(!n)return hide();
    const modal=one('dialog[open]'),target=choose(sc,n,modal);
    if(!target||!visible(target.el))return hide();
-   const {el,kind,key}=target;
+   const {el,kind,key,area}=target;
    const r=bounds(el);
    if(!r||r.width<1||r.height<1||r.top<0||r.top>innerHeight-8||r.left<0||r.left>=innerWidth)return hide();
    const id=[n,modal?.id,kind,key,el.id||el.className,el.getAttribute('aria-label'),el.dataset.idx,
      el.parentElement&&[...el.parentElement.children].indexOf(el),kind==='error'?'':el.innerText?.slice(0,28)].join('|');
-   const box=[id,r.left,r.top,r.width,r.height,innerWidth,innerHeight].join(':');
+   const work=visible(area)?bounds(area):null;
+   const box=[id,r.left,r.top,r.width,r.height,innerWidth,innerHeight,work?.left,work?.top,work?.width,work?.height].join(':');
    if(layout===box&&!cue.hidden&&cue.isConnected)return;
    const coord=place(el,r,kind==='read');
    const host=modal||doc.body;
    if(cue.parentElement!==host)host.append(cue);
    cue.dataset.kind=kind==='read'&&!coord?'action':kind;
    Object.assign(cue.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+   const focus=work||(kind!=='read'||!coord?r:null);
+   zone.hidden=!focus;
+   if(focus){
+     const pad=3;
+     Object.assign(zone.style,{left:focus.left-r.left-pad+'px',top:focus.top-r.top-pad+'px',
+       width:focus.width+2*pad+'px',height:focus.height+2*pad+'px'});
+   }
    stem.style.display=coord?'block':'none';
    if(coord){
     const [x,y,a,size]=coord;
