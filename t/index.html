@@ -5725,11 +5725,12 @@ function setupRepair8(){
  init();
  const sim=new Sim(one('.sim').id,{folder:'我的網站/',files:F3,start:home,
   page(file){
-   const menu=menus[file];
+   const menu=phase==='done'?originalMenu:menus[file];
    const html=menu?'<nav>'+menu.map((name,i)=>'<a href="'+esc(name)+'"'+(file===F3[i]?' aria-current="page"':'')+'>'+esc(D.titles[F3[i]])+'</a>').join('')+'</nav>':'';
    return {title:pageTitle(file),html:docStart(pageTitle(file),css+((file===home||file===school)&&(phase==='start'||phase==='verify')?'nav a:last-child{background:var(--gold-school);color:var(--ink-school)}':''))+html+D.body[file]};
   },
   before(from,to,label){
+   if(phase==='done'&&from.file===to.file){orient(from.file);return false}
    if(phase==='verify'&&label!=='活動資訊'){
     say('再按「活動資訊」，核對網頁標題。');return false;
    }
@@ -5741,7 +5742,7 @@ function setupRepair8(){
    }
   },
   onNav(from,to,label){
-   if([home,school].includes(from.file)&&label==='活動資訊'){
+   if(phase!=='done'&&[home,school].includes(from.file)&&label==='活動資訊'){
     if(source!==from.file)clearPreview();
     source=from.file;
     input.value=menus[source][2];
