@@ -3887,6 +3887,45 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 [data-leaf].fixPage[data-phase=repair] .task7 .status8{white-space:pre-line;font-size:clamp(16px,3.55cqw,22px);line-height:1.35;word-break:normal}
 [data-leaf].fixPage[data-phase=repair] .task7{min-height:clamp(46px,9.6cqw,60px)}
 </style><style>
+.lookup8{background:var(--az-white);color:var(--az-deep);border-block:2px solid var(--az-blue);font:600 20px/1.4 var(--az-sans,sans-serif)}
+.lookup8 .bar8{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--az-pale);border-bottom:1px solid var(--az-line)}
+.lookup8 .bar8 span{color:var(--az-muted);font-size:.88em}
+.lookup8 .guide8{padding:12px 16px;font-weight:600;line-height:1.55}
+.lookup8 .guide8 strong{color:var(--az-blue)}
+.lookup8 .panes8{display:grid;grid-template-columns:43% 57%;border-top:1px solid var(--az-line)}
+.lookup8 .choices8{display:grid;align-content:start;padding:8px;gap:4px}
+.lookup8 button[data-file8]{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-width:0;background:transparent;border:2px solid transparent;box-shadow:none;padding:13px 8px;color:inherit;font:700 1em/1.4 var(--az-code);letter-spacing:0;cursor:pointer;border-radius:3px}
+.lookup8 button[data-file8]::before{content:"</>";font:700 .68em/1.8 var(--az-code);color:var(--az-blue);border:1px solid var(--az-line);background:white;padding:0 2px}
+.lookup8 button[data-file8]:hover{background:var(--az-pale)}
+.lookup8 button[data-file8][aria-pressed=true]{background:#dceeff;border-color:#4790cb}
+.lookup8 button[data-file8]:focus-visible{outline:3px solid #bb6500;outline-offset:1px}
+.lookup8 .view8{min-width:0;border-left:1px solid var(--az-line);padding:8px 12px 14px;display:flex;flex-direction:column}
+.lookup8 .view8 span{font-size:.83em;color:var(--az-muted);margin-bottom:6px}
+.lookup8 .view8 b{font-size:1.18em;padding:6px 12px;color:white;background:var(--az-deep)}
+.lookup8 .view8 img{width:100%;height:clamp(108px,10vw,144px);object-fit:cover;object-position:center 45%;display:block}
+.pg[data-leaf="8"] .lookup8{font-size:clamp(17px,1.48vw,21px)}
+#stage .check9 .lookup8{font-size:21px}
+#stage .check9 .lookup8 img{height:142px}
+#stage .check9 #q6 .qtext,.pg[data-leaf="8"] #partA .qtext{font-size:clamp(20px,1.76vw,24px)}
+@media(max-width:1150px){.pg .lookup8 button[data-file8]::before{display:none}}
+@media(max-width:900px){
+ .pg[data-leaf="8"] .row:has(.lookup8+#try7[hidden]){display:flex;flex-direction:column}
+ .pg[data-leaf="8"] .row:has(.lookup8+#try7[hidden]) .col{width:100%}
+ .pg[data-leaf="8"] .azFiles.lookup8{display:block;padding:0}
+ .pg .lookup8 .guide8,.pg .lookup8 .bar8{padding:6px 10px}
+ .pg .lookup8 .view8 img{height:90px}
+ .pg .lookup8 button[data-file8]{font-size:15px;padding:7px 2px}
+ .pg .lookup8 .choices8{padding:4px}
+}
+
+.lookup8 .crop8{overflow:hidden}
+.lookup8 .view8 img.campus8{max-width:none;width:300%;margin-left:-100%;object-position:50% 52%}
+#stage .check9 .roll9 .counts9,#stage .check9 #grade9{gap:16px;white-space:nowrap}
+#stage .check9 #rate9{font:700 19px/1.3 var(--az-sans,sans-serif)}
+#stage .check9 .counts9:has(#grade9:not([hidden])) #mode9{display:none}
+#stage .check9 .counts9:has(#grade9:not([hidden])){justify-content:space-between}
+#stage .check9 #grade9{gap:32px}
+</style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
 #lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box;--cue-line:#ef9c0b;--cue-light:#ffcb37;--cue-ink:#203355}
@@ -3915,7 +3954,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <span class="who" id="who" hidden></span>
   <span class="qcount" id="qcountBox" hidden>必做 <b id="qCount">0</b>／3</span>
   <ol class="quest" id="quest" aria-label="必做進度" hidden>
-    <li data-stop="A"><a href="#p8" title="第 8 頁 · 即時檢核"><span class="ql">檢核</span><span class="qi"></span><span class="vh"></span></a></li>
+    <li data-stop="A"><a href="#p8" title="第 8 頁 · 經典錯因"><span class="ql">經典錯因</span><span class="qi"></span><span class="vh"></span></a></li>
     <li data-stop="b"><a href="#p10" title="第 10 頁 · 基礎"><span class="ql">實作</span><span class="qi"></span><span class="vh"></span></a></li>
 
 
@@ -4118,7 +4157,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
     <p>「活動資訊」是連結文字，<code>href</code> 指向 <code>events.html</code>。</p>
     <p>改好連結後，試按並核對網頁標題。</p>
    </div>
-   <button type="button" class="next7">前往第 8 頁　即時檢核 →</button>
+   <button type="button" class="next7">前往第 8 頁　經典錯因 →</button>
    <p class="wait7" hidden>請等老師翻到第 8 頁，再獨立作答。</p>
   </div>
 
@@ -4139,16 +4178,16 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  </div>
 </div></div></section>
 
-<section class="pg" data-title="即時檢核" data-stage="2" data-min="2" data-leaf="8">
+<section class="pg" data-title="經典錯因" data-stage="2" data-min="2" data-leaf="8">
   <div class="wrap">
-    <h2 class="pt" tabindex="-1"><span class="no">8</span>即時檢核<span class="lvtag">獨立作答</span></h2>
+    <h2 class="pt" tabindex="-1"><span class="no">8</span>經典錯因<span class="lvtag">獨立作答</span></h2>
     <div class="row">
       <div class="col">
         <div class="part" id="partA" data-part="A">
-          <div class="ph">選出目的頁的檔名<span class="badge" role="status"></span></div>
+          <div class="ph">修正「學校介紹」的連結<span class="badge" role="status"></span></div>
           <div class="lockmsg"></div>
           <div class="pb">
-            <p class="qtext">要打開「學校介紹」，<code>href</code> 應填甚麼？</p><div class="code9">&lt;a href="<b id="blank9">?</b>"&gt;學校介紹&lt;/a&gt;</div><p class="note">選一項，再按「提交」。</p>
+            <p class="qtext">按「學校介紹」卻找不到檔案。<code>href</code> 應改成甚麼？</p><div class="code9">&lt;a href="<b id="blank9">school.html</b>"&gt;學校介紹&lt;/a&gt;</div><p class="note">選一項，再按「提交」。</p>
             <div class="opts" role="radiogroup" aria-label="選出學校介紹的檔名">
               <label class="opt"><input type="radio" name="A" value="學校介紹"><b>A</b><code>學校介紹</code></label>
               <label class="opt"><input type="radio" name="A" value="about"><b>B</b><code>about</code></label>
@@ -4161,7 +4200,10 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
         </div>
       </div>
       <div class="col n">
-        <aside class="azFiles" aria-label="網站資料夾"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h9v13H3zM3 10h18"/></svg>我的網站</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M10 11l-3 3 3 3m4-6 3 3-3 3"/></svg><code>about.html</code></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M10 11l-3 3 3 3m4-6 3 3-3 3"/></svg><code>events.html</code></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M10 11l-3 3 3 3m4-6 3 3-3 3"/></svg><code>index.html</code></li></ul><p>三個檔案都放在同一個資料夾。</p></aside><div class="trybox" id="try7" hidden>
+        <aside class="azFiles lookup8" aria-label="網站資料夾"><div class="bar8"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 4h10l3 3h12v15H1z" fill="#ffd65a" stroke="currentColor" stroke-width="2"/><path d="M1 10h25" stroke="currentColor" stroke-width="2"/></svg>我的網站 <span>檔案總管</span></div>
+ <div class="guide8">檔名由製作網頁的人決定。<strong>按檔名，看看是哪一頁。</strong></div>
+ <div class="panes8"><div class="choices8" role="group" aria-label="選擇要預覽的檔案"><button type="button" data-file8="index.html" aria-pressed="false">index.html</button><button type="button" data-file8="about.html" aria-pressed="false">about.html</button><button type="button" data-file8="events.html" aria-pressed="false">events.html</button></div>
+ <div class="view8" aria-live="polite"><span>網頁預覽</span><div class="crop8"><img alt=""></div><b></b></div></div></aside><div class="trybox" id="try7" hidden>
           <div class="simcap">試按「學校介紹」：<span class="seg" id="seg7"><button type="button" class="on" data-try="mine">我的答案</button><button type="button" data-try="right">正確答案</button></span></div>
           <div class="sim" id="sim7" data-h="330"></div>
           <div class="fb" id="fb7"></div>
@@ -4229,7 +4271,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
       </div>
     </div>
   </div>
-<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　即時檢核</span><b></b></button><button type="button" data-back="10"><span>第 10 頁　作品檢查</span><b></b></button><button type="button" data-back="15"><span>第 15 頁　總結兩題</span><b></b></button></div></div>
+<div class="wrap finishNew"><div class="wrapUp"><div><h3>核對三項記錄</h3><div class="checks16"><button type="button" data-back="8"><span>第 8 頁　經典錯因</span><b></b></button><button type="button" data-back="10"><span>第 10 頁　作品檢查</span><b></b></button><button type="button" data-back="15"><span>第 15 頁　總結兩題</span><b></b></button></div></div>
  <div class="saveBlock"><h3>送交作品</h3><strong id="expectZip"></strong><button class="btn" id="exportLocal" type="button">另存一份 ZIP（可選）</button> <p id="exportNote" role="status">老師已收到你的作答和作品，不用另外交功課。</p></div></div><div class="final" id="final" hidden>
       <h3 id="coreCount"></h3></div>
     <footer>示例網站的學校、地址和活動均為虛構，只供課堂練習。</footer>
@@ -4970,6 +5012,20 @@ const artSources=walkFiles.map(f=>{
  const template=document.createElement('template');template.innerHTML=D.body[f];
  return template.content.querySelector('img')?.getAttribute('src')||document.querySelector('.mcHero img').src
 });
+(()=>{
+ const root=document.querySelector('.lookup8'),buttons=[...root.querySelectorAll('[data-file8]')];
+ function preview(btn){
+  const file=btn.dataset.file8,i=walkFiles.indexOf(file);
+  buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+  const picture=root.querySelector('.view8 img');
+  picture.src=file==='about.html'?campusPhoto:artSources[i];
+  picture.classList.toggle('campus8',file==='about.html');
+  root.querySelector('.view8 b').textContent=walkNames[i];
+  root.querySelector('.view8 span').textContent='預覽　'+file
+ }
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{preview(btn);root.dataset.viewed='yes'}));
+ preview(buttons[0])
+})();
 const road6=(()=>{
  const box=document.querySelector('.road6'),play=box.querySelector('.play6'),slow=box.querySelector('.slow6');
  const title=box.querySelector('.title6'),line=box.querySelector('.line6'),trial=box.querySelector('.link6 a');
@@ -5739,7 +5795,7 @@ setupRepair8();
 
 
 
-/* ---------- 7 即時檢核：顯示答案後試按 ---------- */
+/* ---------- 7 經典錯因：顯示答案後試按 ---------- */
 $('#partA').addEventListener('change',e=>{if(e.target.name==='A')$('#blank9').textContent=e.target.value});
 let try7 = 'mine';
 const val7 = () => try7 === 'right' ? KEY.A : (((mine('A') || {}).v) || KEY.A);
@@ -5823,10 +5879,10 @@ const Lab=(()=>{
 /* ================= 課堂作答（A、動手做、B、C） ================= */
 const EXPLAIN = {
   A: {right: 'about.html', label: {'學校介紹': 'A', 'about': 'B', 'about.html': 'C', 'index.html': 'D'}, why: {
-    '學校介紹': '填了頁名：「學校介紹」是訪客看到的名稱，不是檔案。',
-    'about': '漏寫 .html：電腦找不到叫 about 的檔案。',
-    'about.html': 'href 填目的頁的完整檔名。',
-    'index.html': '填了另一頁的檔名：index.html 是首頁。'}},
+    '學校介紹': '「學校介紹」是連結文字。資料夾裏沒有這個檔名。',
+    'about': '漏了 .html，資料夾裏沒有名為 about 的檔案。',
+    'about.html': '這個網站把「學校介紹」存為 about.html。',
+    'index.html': 'index.html 開啟的是「首頁」。'}},
   q1: {right: 'C', why: {"A": "連結文字是訪客看見的名稱。原有 href 仍會開啟 news.html。", "B": "檔案的完整名稱是 library.html。此網站沒有名為 library 的檔案。", "C": "href 決定目的頁。修改後，連結名稱和實際去向一致。"}},
   q2: {right: 'A', why: {"A": "原有各頁可直達報名頁，報名頁也可直達其他頁。", "B": "從首頁可到報名頁，但其餘舊頁仍欠缺「報名」選項。", "C": "訪客可由舊頁進入報名頁，卻無法用選單由報名頁直達其他頁。"}}
 };
@@ -5893,7 +5949,7 @@ function prefill(p) {
 function workRecord(){ Lab.load(); const src=Lab.source(); return JSON.stringify(Lab.files.map((f,i)=>{ const c=Lab.compile(i); return {...(i===0?{evidence:proofSummary()}:{}),n:(c.names||[]).slice(0,8),h:c.targets.slice(0,8).map(h=>String(h||'').slice(0,60)),ok:!c.issue,ink:/<nav>/i.test(src[i].html)?'nav':'一般連結'} })) }
 function saveWork(){ if(!me||!canWrite()||!ready())return Promise.resolve(false); const w=workRecord(); if((mine('P')||{}).w===w)return Promise.resolve(true); return Live.update('P/'+sk(me),{w,t:Date.now()}).then(()=>true,()=>false) }
 const liveOK=()=>HAS_LIVE&&['online','local'].includes(lessonNetwork());
-function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('檢核');if(!mine('P')?.b||!Lab.progress().ready)out.push('基礎'); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('第 10 頁作品');  if(!mine('C')||changed('C'))out.push('第 15 頁'); return out }
+function unsent(){ if(!me)return []; const out=[];if(!mine('A'))out.push('經典錯因');if(!mine('P')?.b||!Lab.progress().ready)out.push('基礎'); if(mine('A')&&changed('A'))out.push('第 8 頁'); if(mine('P')?.w!==workRecord())out.push('第 10 頁作品');  if(!mine('C')||changed('C'))out.push('第 15 頁'); return out }
 function showResult(el, key, v) {
   const e = EXPLAIN[key], ok = v === e.right;
   const lab = key === 'A' ? e.label[v] + '（' + v + '）' : v;
@@ -5946,7 +6002,7 @@ function drawParts(fx) {
     showResult($('#partC [data-r="q2"]'), 'q2', r.q2 || '');
   } else $$('#partC .result').forEach(x => { x.innerHTML = ''; });
   $('#partA').classList.toggle('shown9',!!reveal.A);
-  $('#blank9').textContent=reveal.A?val7():($('#partA input:checked')?.value||'?');
+  $('#blank9').textContent=reveal.A?val7():($('#partA input:checked')?.value||'school.html');
   const showTry=!!reveal.A&&!!me&&!!mine('A');
   if (showTry && $('#try7').hidden) { $('#try7').hidden = false; sim7.reset(); sim7.layout(); if (fx) bring($('#try7'), 1200); }
   if (!showTry) {$('#try7').hidden=true;$('#fb7').textContent='';try7='mine';$$('#seg7 button').forEach(el=>el.classList.toggle('on',el.dataset.try==='mine'))}
@@ -6111,7 +6167,7 @@ $('#exportLocal').addEventListener('click',()=>{
  if(['online','local'].includes(lessonNetwork())&&(C.q1!==picked('q1')||C.q2!==picked('q2'))){finishHint('你改了答案，請先再按「'+$('[data-submit=C]').textContent+'」。');return}
  Lab.load();
  const warnings=[];
- if(!mine('A')||changed('A'))warnings.push('第 8 頁檢核');
+ if(!mine('A')||changed('A'))warnings.push('第 8 頁經典錯因');
  if(!Lab.progress().ready||!P.b)warnings.push('第 10 頁選單及試走');
  if(warnings.length&&!confirm(warnings.join('、')+'尚未完成或有改動未儲存。按「取消」返回檢查，或按「確定」下載目前作品及已儲存的答案。'))return;
  const rows=['高三 C　網站導覽　'+me+' 號','畫面選項 '+[picked('A'),picked('q1'),picked('q2')].join(' '),'A　'+(mine('A')?.v||'未記錄'),'記錄完成　'+(['b','h','x'].map((k,i)=>P[k]?['基礎','提高','拓展'][i]:'').filter(Boolean).join('、')||'未記錄'),'C　第一題 '+C.q1+'　第二題 '+C.q2];
@@ -6138,6 +6194,24 @@ if (HAS_LIVE) {
 
     render(Live.get('')||{});
   });
+  // 第 7、8 頁才需更新在線狀態，其他時間不額外寫入課堂。
+if(HAS_LIVE){
+ let active=false;
+ const beat=()=>{
+  if(!active||!me||!ready()||!['online','local'].includes(Live.status))return;
+  const t=Live.status==='online'?firebase.database.ServerValue.TIMESTAMP:Date.now();
+  Live.update('students/'+sk(me),{n:me,left:false,t}).catch(()=>{})
+ };
+ function syncBeat8(){
+  const p=Live.get('now/p'),was=active;
+  active=!!me&&ready()&&['online','local'].includes(Live.status)&&(p===6||p===7)&&!Live.get('reveal/A');
+  if(active&&!was)beat()
+ }
+ Live.watch(syncBeat8);
+ Live.onStatus(syncBeat8);
+ setInterval(beat,24000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()})
+}
   Live.watch(render);
   Live.start();
 } else {
@@ -6223,6 +6297,7 @@ if (location.hash === '#hints') setTimeout(() => { if (page === 9) $('#hints').s
      if(gap)return pick(gap,'error');
      return pick(q('#exportLocal[data-required=yes]'),'action');
    }
+   if(n===8&&q('.lookup8:not([data-viewed])')&&!q('#partA input:checked')&&visible(q('.lookup8')))return task(q('.guide8'),q('.choices8'));
    for(const row of part.querySelectorAll('.opts')){
      if(!row.querySelector('input:checked'))return task(row.parentNode.querySelector('.qtext'),row);
    }

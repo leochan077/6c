@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="高三 C 網站導覽課堂，試走網站、修正超連結，為三頁網站製作互通選單。">
 <title>網站導覽設計與實作｜澳門文化及聖誕嘉年華</title>
-<meta name="claude:search" content="高中電腦課的互動教學網頁，主題是為澳門文化及聖誕嘉年華網站加入共同選單（導覽列）。老師逐頁投影：模擬瀏覽器讓學生試按兩個版本並數按了幾下，即時修改選單程式碼看效果，即時檢核和總結題附錯項示範及手動統計，另有練習計時器。美漫風格的簡報式網頁，可用方向鍵或簡報器翻頁。">
+<meta name="claude:search" content="高中電腦課的互動教學網頁，主題是為澳門文化及聖誕嘉年華網站加入共同選單（導覽列）。老師逐頁投影：模擬瀏覽器讓學生試按兩個版本並數按了幾下，即時修改選單程式碼看效果，經典錯因和總結題附錯項示範及手動統計，另有練習計時器。美漫風格的簡報式網頁，可用方向鍵或簡報器翻頁。">
 <style>
 /* Hallmark · shape: app screen · genre: playful · theme: custom, Macau tile-print school atlas
  * paper: cream · accent: cobalt · display: Microsoft JhengHei · body: Microsoft JhengHei
@@ -1022,7 +1022,7 @@ textarea.ed:focus{box-shadow:6px 6px 0 var(--red)}
 .seg button.on{background:var(--ink);color:var(--yellow)}
 .status{margin-top:12px;font-size:18px;font-weight:700;min-height:28px}
 
-/* 即時檢核及總結題 */
+/* 經典錯因及總結題 */
 .qcard{background:var(--az-white);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:12px 16px}
 .qtext{margin:0 0 10px;font-size:23px;font-weight:900;line-height:1.4}
 .opts{display:grid;gap:8px}
@@ -3981,6 +3981,45 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 [data-leaf].fixPage[data-phase=repair] .task7 .status8{white-space:pre-line;font-size:clamp(16px,3.55cqw,22px);line-height:1.35;word-break:normal}
 [data-leaf].fixPage[data-phase=repair] .task7{min-height:clamp(46px,9.6cqw,60px)}
 </style><style>
+.lookup8{background:var(--az-white);color:var(--az-deep);border-block:2px solid var(--az-blue);font:600 20px/1.4 var(--az-sans,sans-serif)}
+.lookup8 .bar8{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--az-pale);border-bottom:1px solid var(--az-line)}
+.lookup8 .bar8 span{color:var(--az-muted);font-size:.88em}
+.lookup8 .guide8{padding:12px 16px;font-weight:600;line-height:1.55}
+.lookup8 .guide8 strong{color:var(--az-blue)}
+.lookup8 .panes8{display:grid;grid-template-columns:43% 57%;border-top:1px solid var(--az-line)}
+.lookup8 .choices8{display:grid;align-content:start;padding:8px;gap:4px}
+.lookup8 button[data-file8]{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-width:0;background:transparent;border:2px solid transparent;box-shadow:none;padding:13px 8px;color:inherit;font:700 1em/1.4 var(--az-code);letter-spacing:0;cursor:pointer;border-radius:3px}
+.lookup8 button[data-file8]::before{content:"</>";font:700 .68em/1.8 var(--az-code);color:var(--az-blue);border:1px solid var(--az-line);background:white;padding:0 2px}
+.lookup8 button[data-file8]:hover{background:var(--az-pale)}
+.lookup8 button[data-file8][aria-pressed=true]{background:#dceeff;border-color:#4790cb}
+.lookup8 button[data-file8]:focus-visible{outline:3px solid #bb6500;outline-offset:1px}
+.lookup8 .view8{min-width:0;border-left:1px solid var(--az-line);padding:8px 12px 14px;display:flex;flex-direction:column}
+.lookup8 .view8 span{font-size:.83em;color:var(--az-muted);margin-bottom:6px}
+.lookup8 .view8 b{font-size:1.18em;padding:6px 12px;color:white;background:var(--az-deep)}
+.lookup8 .view8 img{width:100%;height:clamp(108px,10vw,144px);object-fit:cover;object-position:center 45%;display:block}
+.pg[data-leaf="8"] .lookup8{font-size:clamp(17px,1.48vw,21px)}
+#stage .check9 .lookup8{font-size:21px}
+#stage .check9 .lookup8 img{height:142px}
+#stage .check9 #q6 .qtext,.pg[data-leaf="8"] #partA .qtext{font-size:clamp(20px,1.76vw,24px)}
+@media(max-width:1150px){.pg .lookup8 button[data-file8]::before{display:none}}
+@media(max-width:900px){
+ .pg[data-leaf="8"] .row:has(.lookup8+#try7[hidden]){display:flex;flex-direction:column}
+ .pg[data-leaf="8"] .row:has(.lookup8+#try7[hidden]) .col{width:100%}
+ .pg[data-leaf="8"] .azFiles.lookup8{display:block;padding:0}
+ .pg .lookup8 .guide8,.pg .lookup8 .bar8{padding:6px 10px}
+ .pg .lookup8 .view8 img{height:90px}
+ .pg .lookup8 button[data-file8]{font-size:15px;padding:7px 2px}
+ .pg .lookup8 .choices8{padding:4px}
+}
+
+.lookup8 .crop8{overflow:hidden}
+.lookup8 .view8 img.campus8{max-width:none;width:300%;margin-left:-100%;object-position:50% 52%}
+#stage .check9 .roll9 .counts9,#stage .check9 #grade9{gap:16px;white-space:nowrap}
+#stage .check9 #rate9{font:700 19px/1.3 var(--az-sans,sans-serif)}
+#stage .check9 .counts9:has(#grade9:not([hidden])) #mode9{display:none}
+#stage .check9 .counts9:has(#grade9:not([hidden])){justify-content:space-between}
+#stage .check9 #grade9{gap:32px}
+</style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
 #lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box;--cue-line:#ef9c0b;--cue-light:#ffcb37;--cue-ink:#203355}
@@ -4179,7 +4218,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
     <p>「活動資訊」是連結文字，<code>href</code> 指向 <code>events.html</code>。</p>
     <p>改好連結後，試按並核對網頁標題。</p>
    </div>
-   <button type="button" class="next7">前往第 8 頁　即時檢核 →</button>
+   <button type="button" class="next7">前往第 8 頁　經典錯因 →</button>
    <p class="wait7" hidden>請等老師翻到第 8 頁，再獨立作答。</p>
   </div>
 
@@ -4200,27 +4239,30 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  </div>
 </div></section>
 
-<section class="screen check9" data-title="即時檢核" data-stage="2" data-min="2" data-leaf="8">
-  <h2 class="st">即時檢核</h2>
+<section class="screen check9" data-title="經典錯因" data-stage="2" data-min="2" data-leaf="8">
+  <h2 class="st">經典錯因</h2>
   <div class="tr"><div class="timer" data-sec="60" data-label="作答" data-warn="20" data-warn-text="最後 20 秒"></div></div>
   <div class="row">
     <div style="width:610px">
       <div class="formline"><span class="pre9">獨立選出檔名，再按「提交」。</span><span class="post9">按一個選項，示範連結會開到哪裏。</span></div><span class="livechip" data-live="A"></span>
       <div class="qcard" id="q6" style="margin-top:18px">
-        <p class="qtext">要打開「學校介紹」，<code>href</code> 應填甚麼？</p><div class="code9">&lt;a href="<b id="blank9">?</b>"&gt;學校介紹&lt;/a&gt;</div>
+        <p class="qtext">按「學校介紹」卻找不到檔案。<code>href</code> 應改成甚麼？</p><div class="code9">&lt;a href="<b id="blank9">school.html</b>"&gt;學校介紹&lt;/a&gt;</div>
         <div class="opts">
-          <button class="opt" type="button" data-v="學校介紹"><span class="lt">A</span><span class="v">學校介紹</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">填了頁名：「學校介紹」是訪客看到的名稱，不是檔案。</span></button>
-          <button class="opt" type="button" data-v="about"><span class="lt">B</span><span class="v">about</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">漏寫 .html：電腦找不到叫 about 的檔案。</span></button>
-          <button class="opt ok" type="button" data-v="about.html"><span class="lt">C</span><span class="v">about.html</span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">正確：href 填目的頁的完整檔名。</span></button>
-          <button class="opt" type="button" data-v="index.html"><span class="lt">D</span><span class="v">index.html</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">填了另一頁的檔名：index.html 是首頁。</span></button>
+          <button class="opt" type="button" data-v="學校介紹"><span class="lt">A</span><span class="v">學校介紹</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">「學校介紹」是連結文字。資料夾裏沒有這個檔名。</span></button>
+          <button class="opt" type="button" data-v="about"><span class="lt">B</span><span class="v">about</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">漏了 .html，資料夾裏沒有名為 about 的檔案。</span></button>
+          <button class="opt ok" type="button" data-v="about.html"><span class="lt">C</span><span class="v">about.html</span><span class="mk" aria-label="正確"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg></span><span class="why">正確：這個網站把「學校介紹」存為 about.html。</span></button>
+          <button class="opt" type="button" data-v="index.html"><span class="lt">D</span><span class="v">index.html</span><span class="mk" aria-label="錯誤"><svg class="azGlyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="why">index.html 開啟的是「首頁」。</span></button>
         </div>
         <div style="margin-top:12px"><button class="btn red" type="button" data-act="reveal6" disabled>顯示答案</button><span class="hint" id="h6"></span></div>
       </div>
     </div>
     <div class="col">
-      <div class="files9" aria-label="我的網站資料夾"><div class="folderHead9"><svg viewBox="0 0 30 24" width="28" height="24" aria-hidden="true"><path fill="#d99825" d="M1 4Q1 2 3 2H12L15 5H27Q29 5 29 7V20Q29 22 27 22H3Q1 22 1 20Z"/><rect x="3" y="7" height="12" width="24" rx="1" fill="#fff9de"/><path fill="#ffcd4b" d="M1 11Q1 9 3 9H14L17 7H27Q29 7 29 9V20Q29 22 27 22H3Q1 22 1 20Z"/><path d="M2 21H28" stroke="#f7b527"/></svg>檔案總管<span class="crumb9">桌面　›　我的網站</span></div><div class="cols9"><span>名稱 ↑</span><span>類型</span></div><div class="file9"><span><svg viewBox="0 0 22 24" width="23" height="24" aria-hidden="true"><path fill="#fff" stroke="#8595a2" d="M3 1H13L19 7V23H3Z"/><path fill="#d9e5f0" stroke="#8595a2" d="M13 1V7H19"/><path stroke="#1267b1" stroke-width="1.7" fill="none" d="M8 11L4 14.5L8 18M14 11L18 14.5L14 18M12 10L10 19"/></svg>about.html</span><span>HTML 文件</span></div><div class="file9"><span><svg viewBox="0 0 22 24" width="23" height="24" aria-hidden="true"><path fill="#fff" stroke="#8595a2" d="M3 1H13L19 7V23H3Z"/><path fill="#d9e5f0" stroke="#8595a2" d="M13 1V7H19"/><path stroke="#1267b1" stroke-width="1.7" fill="none" d="M8 11L4 14.5L8 18M14 11L18 14.5L14 18M12 10L10 19"/></svg>events.html</span><span>HTML 文件</span></div><div class="file9"><span><svg viewBox="0 0 22 24" width="23" height="24" aria-hidden="true"><path fill="#fff" stroke="#8595a2" d="M3 1H13L19 7V23H3Z"/><path fill="#d9e5f0" stroke="#8595a2" d="M13 1V7H19"/><path stroke="#1267b1" stroke-width="1.7" fill="none" d="M8 11L4 14.5L8 18M14 11L18 14.5L14 18M12 10L10 19"/></svg>index.html</span><span>HTML 文件</span></div></div><div class="after9"><div class="simcap"><span id="try6" style="font-weight:700">按左邊的選項，試試連結會開啟哪一頁。</span></div>
+      <div class="files9 lookup8" aria-label="網站資料夾"><div class="bar8"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 4h10l3 3h12v15H1z" fill="#ffd65a" stroke="currentColor" stroke-width="2"/><path d="M1 10h25" stroke="currentColor" stroke-width="2"/></svg>我的網站 <span>檔案總管</span></div>
+ <div class="guide8">檔名由製作網頁的人決定。<strong>按檔名，看看是哪一頁。</strong></div>
+ <div class="panes8"><div class="choices8" role="group" aria-label="選擇要預覽的檔案"><button type="button" data-file8="index.html" aria-pressed="false">index.html</button><button type="button" data-file8="about.html" aria-pressed="false">about.html</button><button type="button" data-file8="events.html" aria-pressed="false">events.html</button></div>
+ <div class="view8" aria-live="polite"><span>網頁預覽</span><div class="crop8"><img alt=""></div><b></b></div></div></div><div class="after9"><div class="simcap"><span id="try6" style="font-weight:700">按左邊的選項，試試連結會開啟哪一頁。</span></div>
       <div class="sim" id="sim6" data-w="566" data-h="330"></div>
-      </div><div id="score9" class="roll9" role="status"><div class="counts9"><span>實到 <b id="size9">—</b></span><span>已交 <b id="sent9">—</b></span><span id="grade9" hidden><span>答對 <b id="right9">—</b></span><b id="rate9">—</b></span><span id="mode9">連線中</span></div><div id="progress9"><i id="fill9"></i></div><div id="note9">正在讀取課堂數據…</div></div>
+      </div><div id="score9" class="roll9" role="status"><div class="counts9"><span><span id="rollLabel8">在線實到</span> <b id="size9">—</b></span><span>已交 <b id="sent9">—</b></span><span id="grade9" hidden><span>答對 <b id="right9">—</b></span><b id="rate9">—</b></span><span id="mode9">連線中</span></div><div id="progress9"><i id="fill9"></i></div><div id="note9">正在讀取課堂數據…</div></div>
     </div>
   </div>
 
@@ -4409,7 +4451,7 @@ function go(i, back) {
   $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === st && !sc.classList.contains('cover')); c.classList.toggle('done', k < st); });
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===screens.length-1;
   $('#counter').textContent = (cur + 1) + ' / ' + screens.length;
-  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "選目的頁的完整檔名", "首頁兩格，學校介紹三格", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
+  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "首頁兩格，學校介紹三格", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
   $('#goal').textContent = g;
   $('#goal').style.fontSize = g.length > 44 ? '14.5px' : '';
   $('#ribbon').style.visibility = sc.hasAttribute('data-noribbon') ? 'hidden' : 'visible';
@@ -4435,7 +4477,7 @@ function practiceDigest(t){
  const fixed=rows.filter(([,r])=>r.b&&recordedEvidence(r).first==='retry').length;
  const checked=rows.filter(([,r])=>recordedEvidence(r).first).length;
  const errs=['缺項','檔名','去向','標籤','次序'].map(c=>[c,rows.filter(([,r])=>recordedEvidence(r).errors?.includes?.(c)).length]).filter(x=>x[1]).map(x=>x.join(' '));
- return '第 8 頁答對 '+a.ok+'／已交 '+a.n+'　｜　首次核對正確 '+first+'／已核對 '+checked+'　｜　修正後完成 '+fixed+'　｜　基礎通過 '+p.b+'　提高 '+p.h+'　拓展 '+p.x+'　實作求助 '+p.help.length+'　｜　另三條路線已試齊 '+rows.filter(([,x])=>recordedEvidence(x).personal===3).length+' 人　｜　核對時曾出錯（人，可重複） '+(errs.join('、')||'暫無')
+ return '第 8 頁累計答對 '+a.ok+'／已交 '+a.n+'　｜　首次核對正確 '+first+'／已核對 '+checked+'　｜　修正後完成 '+fixed+'　｜　基礎通過 '+p.b+'　提高 '+p.h+'　拓展 '+p.x+'　實作求助 '+p.help.length+'　｜　另三條路線已試齊 '+rows.filter(([,x])=>recordedEvidence(x).personal===3).length+' 人　｜　核對時曾出錯（人，可重複） '+(errs.join('、')||'暫無')
 }
 function tipForLesson(i){
  return [
@@ -4446,7 +4488,7 @@ function tipForLesson(i){
  ['示範三頁成品，讓學生試不同起點。','若只在首頁放選單，從活動頁怎樣去介紹頁？','還要先回首頁。每頁都要能直達。','請學生指向成品的同一個欄目。'],
  ['逐步揭示路牌，不急着說出檔名。','地名讓人認出甚麼？箭頭相當於哪個部分？','連結文字讓人辨認，href 指定目的頁。','混淆時遮住檔名，再讓學生讀連結。'],
  ['套用修改後，請學生再按「活動資訊」，核對標題。看完小結才翻到第 8 頁。','為甚麼文字正確仍開不到？','目的檔案不存在。按資料夾的完整檔名修正。','若只改文字，請他對照實際開啟的檔名。'],
- ['等學生獨立提交才揭答。','若校園地圖的檔案叫 map.html，應填甚麼？','map.html，連副檔名一起填。','A 選項混淆頁名，B 漏副檔名，D 開錯頁。按最多人錯的項目補講。'],
+ ['實到按在線學號計算。請學生先預覽，再獨立作答。','另一個網站把「學校介紹」存為 school.html，連結要怎樣改？','href 改填 school.html，連結文字可保持不變。','A 選項混淆頁名，B 漏副檔名，D 開錯頁。按最多人錯的項目補講。'],
  ['示範一格再停下，讓學生跟做。','學校介紹這頁的「首頁」應該填哪個檔名？','index.html。看目的頁決定檔名。','完成兩頁後，試按「活動資訊」，留最後一條連結給學生。'],
  ['先獨立補齊，再從活動資訊出發。','你怎樣證明三頁可以互通？','核對每頁的選項和次序，再沿指定路線試按。','先看求助，再看未通過項目。時間不足優先完成基礎。'],
  ['先加標籤，再預測、切換和解釋。','為甚麼「返回首頁」沒有變色？','它在 nav 外。樣式由 nav a 套用，href 仍然決定去向。','暫停樣式試按，分辨標籤、樣式與連結。'],
@@ -4468,7 +4510,7 @@ function makeNotes(){
   }else line.append(document.createTextNode(t));
   body.append(line)
  });
- if((cur===0||cur===7||cur===14)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
+ if((cur===0||cur===14)&&typeof Live!=='undefined'&&Live.canWrite&&['local','online'].includes(Live.status)){
   const form=document.createElement('form');form.className='rollEdit';
   form.innerHTML='<label>實到人數　<input type="number" min="1" max="50" required id="presentCount"></label> <button>確認實到</button> <span role="status"></span>';
   const field=form.querySelector('input'),out=form.querySelector('span');
@@ -5152,6 +5194,20 @@ const artSources=walkFiles.map(f=>{
  const template=document.createElement('template');template.innerHTML=D.body[f];
  return template.content.querySelector('img')?.getAttribute('src')||document.querySelector('.mcHero img').src
 });
+(()=>{
+ const root=document.querySelector('.lookup8'),buttons=[...root.querySelectorAll('[data-file8]')];
+ function preview(btn){
+  const file=btn.dataset.file8,i=walkFiles.indexOf(file);
+  buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+  const picture=root.querySelector('.view8 img');
+  picture.src=file==='about.html'?campusPhoto:artSources[i];
+  picture.classList.toggle('campus8',file==='about.html');
+  root.querySelector('.view8 b').textContent=walkNames[i];
+  root.querySelector('.view8 span').textContent='預覽　'+file
+ }
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{preview(btn);root.dataset.viewed='yes'}));
+ preview(buttons[0])
+})();
 const road6=(()=>{
  const box=document.querySelector('.road6'),play=box.querySelector('.play6'),slow=box.querySelector('.slow6');
  const title=box.querySelector('.title6'),line=box.querySelector('.line6'),trial=box.querySelector('.link6 a');
@@ -5914,7 +5970,7 @@ setupRepair8();
 
 
 
-/* ---------- 6 即時檢核 ---------- */
+/* ---------- 6 經典錯因 ---------- */
 let sim6pick = '';
 const sim6 = new Sim('sim6', {folder: '我的網站/', files: F4, start: 'index.html', zoom: 0.9,
   page: myPage(() => navLines(sim6pick, 'events.html'))});
@@ -5937,7 +5993,7 @@ $$('#q6 .opt').forEach(b => b.addEventListener('click', () => try6(b.dataset.v, 
  function demoAccess(){
    const pre=!$('#q6').classList.contains('revealed');
    $('#sim6').inert=pre;
-   if(pre){$('#blank9').textContent='?';$('#try6').textContent='按左邊的選項，試試連結會開啟哪一頁。'}
+   if(pre){$('#blank9').textContent='school.html';$('#try6').textContent='按左邊的選項，試試連結會開啟哪一頁。'}
    else if(!sim6pick){sim6pick='about.html';$('#blank9').textContent=sim6pick;sim6.reset()}
    $$('#q6 .opt').forEach(b=>{b.inert=pre});
  }
@@ -5986,6 +6042,40 @@ $$('#q11 .opt').forEach(o=>{o.setAttribute('role','button');o.tabIndex=0;o.addEv
 $$('#q11 .opt').forEach(o => o.addEventListener('click', () => { if ($('#q11').classList.contains('revealed')) { $$('#q11 .opt').forEach(x => { if (x.closest('.qcard') === o.closest('.qcard')) x.classList.toggle('pick', x === o); }); } }));
 
 /* ---------- 課堂連線：學生網頁的即時數據（找不到 課堂連線.js 或未能連線時，照舊手動輸入） ---------- */
+// 用課室伺服器時間判斷最近一次連線。揭答時保留當刻名單，避免翻頁後結果逐一消失。
+const roll8=(()=>{
+ let offset=0,connected=false,closed=0,frozen;
+ const key=n=>'s'+String(n).padStart(2,'0');
+ return t=>{
+  if(!connected&&typeof firebase!=='undefined'&&firebase.apps?.length&&firebase.database){
+   connected=true;
+   firebase.database().ref('.info/serverTimeOffset').on('value',v=>{offset=Number(v.val())||0})
+  }
+  const now=Date.now()+offset,stamp=t.reveal?.A||0;
+  let ids;
+  if(stamp&&closed===stamp)ids=frozen;
+  else{
+   ids=new Set(LiveStat.list(t,'students').filter(([n,r])=>n>0&&n<=50&&!r.left&&r.t>now-75000&&r.t<=now+5000).map(([n])=>n));
+   closed=stamp;
+   if(stamp){
+    const cache='lesson8-roll-'+location.pathname;
+    let saved;
+    try{saved=JSON.parse(sessionStorage.getItem(cache))}catch{}
+    if(saved?.stamp===stamp)ids=new Set(saved.ids);
+    else{
+     // 課後首次打開報表時，只重建有提交記錄的學號。
+     if(now-stamp>75000)ids=new Set(LiveStat.list(t,'A').map(([n])=>n));
+     try{sessionStorage.setItem(cache,JSON.stringify({stamp,ids:[...ids]}))}catch{}
+    }
+    frozen=ids
+   }
+  }
+  const A={};
+  for(const n of ids){const k=key(n);if(t.A?.[k])A[k]=t.A[k]}
+  const answers=LiveStat.A({A});
+  return {...answers,ids,size:ids.size}
+ }
+})();
 const LV = typeof Live !== 'undefined' ? Live : null;
 var nowSent = -1, lastReset = null, demoPick=0;
 function pushNow() {   // 把老師現在的頁數寫入 now：學生網頁跟着翻（m＝老師去過最遠的頁，學生最多可翻到這頁）
@@ -6018,21 +6108,21 @@ function setCounts(opts, counts) {   // 顯示答案後每個選項旁的人數�
   });
   opts.forEach((o, i) => o.classList.toggle('top', max > 0 && !o.classList.contains('ok') && counts[i] === max));
 }
-/* 第 8 頁。只顯示課堂數據頁已確認的實到人數。 */
+/* 第 8 頁。按近期仍在線的學號統計。 */
 function drawCheck9(t,answers) {
  const box=$('#score9');
  if(!box)return;
  const mode=LV?.status,ok=LV?.loaded&&LV.canWrite&&['online','local'].includes(mode);
- const size=ok?LiveStat.expected(t):0,n=ok?answers.n:0,shown=ok&&!!t.reveal?.A;
+ const size=ok?answers.size:0,n=ok?answers.n:0,shown=ok&&!!t.reveal?.A;
  const reveal=$('[data-act=reveal6]');
  const notice=$('#note9');
  const put9=(id,x)=>{$('#'+id).textContent=String(x)};
- put9('size9',size||'—');put9('sent9',ok?n:'—');
+ put9('size9',ok?size:'—');put9('sent9',ok?n:'—');
  $('#grade9').hidden=!shown;
  put9('right9',shown?answers.ok:'—');
- const conflict=ok&&size&&Math.max(n,LiveStat.logged(t))>size;
- const ready=!!size&&!conflict&&n===size;
- put9('rate9',shown&&ready?Math.round(answers.ok*100/size)+'%':'—');
+ put9('rollLabel8',shown?'揭答時實到':'在線實到');
+ const ready=!!size&&n===size;
+ put9('rate9',shown&&n?'答對率 '+Math.round(answers.ok*100/n)+'%':'');
  box.dataset.state=ok?'normal':'warn';
  $('#fill9').style.width=(size?Math.min(100,100*n/size):0)+'%';
  $('#progress9').hidden=!!shown;
@@ -6041,8 +6131,7 @@ function drawCheck9(t,answers) {
    reveal.disabled=mode==='connecting'||$('#q6').classList.contains('revealed');
    reveal.textContent=reveal.disabled?'顯示答案':'本機揭答';
    msg=mode==='connecting'||mode==='online'?'正在連線…':mode==='denied'?'未能讀取課堂數據，請老師核對權限。':'未能同步，請老師檢查連線。';
- }else if(!size){msg='在「講稿」確認實到人數。';box.dataset.state='warn'}
- else if(conflict){msg='登記或提交人數超出實到，請核對學號。';box.dataset.state='warn'}
+ }else if(!size){msg=shown?'揭答時沒有學生在線。':'暫未收到學生連線，請核對登入狀態。';box.dataset.state='warn'}
  else if(shown&&!ready){msg='已截止，尚有 '+(size-n)+' 人未提交。';box.dataset.state='warn'}
  else if(shown){msg=answers.ok===n?'已交答案全部正確。':({'學校介紹':'最多人填了頁名。對照連結文字與目的頁檔名。','about':'先看副檔名。校園地圖應填 map 還是 map.html？','index.html':'先辨認目的頁。index.html 會開啟哪一頁？'}[Object.keys(answers.dist||{}).filter(v=>v!=='about.html').sort((a,b)=>answers.dist[b]-answers.dist[a])[0]]||'一起試按錯項。')}
  else if(!t.open?.A)msg='等老師開放作答。';
@@ -6066,7 +6155,7 @@ function liveDraw() {
   }
   pushNow();if(typeof LV!=="undefined"&&LV?.canWrite){const p=cur>=8&&cur<=12?"P":null;if(p&&!LV.get("open/"+p))openPart(p)}
   const t = LV.get('') || {}, open = t.open || {}, st = LV.status;
-  const a = LiveStat.A(t), c = LiveStat.C(t), pr = LiveStat.P(t), lg = LiveStat.expected(t)||LiveStat.logged(t);
+  const a = roll8(t), c = LiveStat.C(t), pr = LiveStat.P(t), lg = LiveStat.expected(t)||LiveStat.logged(t);
   if(!LV.canWrite||st==='offline'){
     for(const id of ['reveal6','reveal11']){const b=$('[data-act='+id+']');b.disabled=false;b.textContent='顯示答案'}
   }
@@ -6090,7 +6179,7 @@ function liveDraw() {
     }
     if(p==='A' && !LV.loaded){ch.textContent='';return}
     if (!open[p]) { ch.innerHTML = '<button class="lvb" type="button" data-act="openLive" data-p="' + p + '">開放作答</button>'; return; }
-    ch.innerHTML = p === 'A' ? '<span class="lvs">已交 ' + a.n + '／' + lg + ' 人</span>' :
+    ch.innerHTML = p === 'A' ? '<span class="lvs">已交 ' + a.n + '／' + a.size + ' 人</span>' :
       p === 'C' ? '<span class="lvs">已交 ' + c.n + '／' + lg + ' 人</span>' :
       pr.help.length ? '<span class="lvs off">待支援 ' + pr.help.length + ' 人</span>' : '<span class="lvs">已開放</span>';
   });
@@ -6122,7 +6211,12 @@ function liveDraw() {
   setCounts($$('.opt', cards[0]), LV.loaded && ['local','online'].includes(st) && t.reveal?.C && c.n ? ['A', 'B', 'C'].map(k => c.q1[k]) : []);
   setCounts($$('.opt', cards[1]), LV.loaded && ['local','online'].includes(st) && t.reveal?.C && c.n ? ['A', 'B', 'C'].map(k => c.q2[k]) : []);
 }
-if (LV) { LV.onStatus(liveDraw); LV.watch(liveDraw); LV.start(); } else drawCheck9({},{});
+if (LV) {
+ setInterval(()=>{
+  if(!LV.loaded||!['local','online'].includes(LV.status)||LV.get('reveal/A'))return;
+  if(String(roll8(LV.get('')||{}).size)!==$('#size9').textContent)liveDraw()
+ },5000);
+ LV.onStatus(liveDraw); LV.watch(liveDraw); LV.start(); } else drawCheck9({},{});
 
 const Lab=(()=>{
  const files=Object.keys(D.titles);
@@ -6194,7 +6288,7 @@ const Lab=(()=>{
 // Projection shows anonymous counts. Reading other groups must never change Live.now.
 function createResponseBoard(){
  const button=$('#bAnalysis'),panel=document.createElement('dialog');
- const groups=[['I','探究','3至7'],['A','檢核','8'],['P','實作','9至13'],['C','總結','15']];
+ const groups=[['I','探究','3至7'],['A','經典錯因','8'],['P','實作','9至13'],['C','總結','15']];
  panel.id='classAnalysis';panel.setAttribute('aria-labelledby','analysisTitle');
  panel.innerHTML='<header><h2 id="analysisTitle">全班作答分析</h2><span id="analysisNetwork"></span><button type="button" id="analysisClose" autofocus>返回投影</button></header>'+
  '<nav aria-label="切換分析內容">'+groups.map(([k,n,page])=>'<button type="button" data-report="'+k+'" aria-controls="analysisContent">'+n+' <small>'+page+'</small></button>').join('')+'</nav>'+
@@ -6249,21 +6343,21 @@ function createResponseBoard(){
   return {size,joined,conflict:!!size&&Math.max(joined,n)>size,full:!!size&&size===n&&joined<=size}
  }
  function quiz(t){
-  const first=mode==='A',s=first?LiveStat.A(t):LiveStat.C(t);
-  const {size,joined,conflict,full}=attendance(t,s.n),page=first?8:15,visible=cur===page-1;
+  const first=mode==='A',s=first?roll8(t):LiveStat.C(t);
+  const {size,joined,conflict,full}=first?{size:s.size,joined:s.size,conflict:false,full:s.size>0&&s.size===s.n}:attendance(t,s.n),page=first?8:15,visible=cur===page-1;
   const nn=s.n,open=!!t.open?.[mode],shown=!!t.reveal?.[mode],who=scoreNames[mode];
-  const caption=first?'第 8 頁　目的頁檔名':'第 15 頁　總結兩題';
+  const caption=first?'第 8 頁　經典錯因':'第 15 頁　總結兩題';
   const receipt='已交 '+nn+(size?' / '+size:'')+' 人';
-  const wait=!size?'尚未確認實到人數':conflict?'登記或提交人數超過實到，請核對學號。':full?'已收齊':(shown?'尚欠 ':'待交 ')+(size-nn)+' 人';
-  const config=()=>{if(cur===0||cur===7||cur===14)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};
-  if(!size||conflict)config();
+  const wait=!size?(first?'暫無學生在線':'尚未確認實到人數'):conflict?'登記或提交人數超過實到，請核對學號。':full?'已收齊':(shown?'尚欠 ':'待交 ')+(size-nn)+' 人';
+  const config=()=>{if(cur===0||cur===14)focusAction('確認實到人數',()=>{panel.close();if(notes.hidden)toggleNotes();$('#presentCount')?.focus()})};
+  if(!first&&(!size||conflict))config();
   if(!shown){
    const reminder=!open?'尚未開放作答':wait;
-   let hint=!open?'請在第 '+page+' 頁開放作答。':!size||conflict?'在第 1、8 或 15 頁的「講稿」核對實到人數。':full?'全班已提交。揭答後可查看各選項和跟進建議。':'等同學完成後再揭答。揭答前只顯示收卷進度。';
+   let hint=!open?'請在第 '+page+' 頁開放作答。':!size||conflict?(first?'請確認學生已登入並保持連線。':'在第 1 或 15 頁的「講稿」核對實到人數。'):full?'全班已提交。揭答後可查看各選項和跟進建議。':'等同學完成後再揭答。揭答前只顯示收卷進度。';
    if(visible&&!open)focusAction('開放作答',()=>openPart(mode));
    if(visible&&open&&full)focusAction('揭答並查看分布',()=>{const key=first?'reveal6':'reveal11';$('[data-act="'+key+'"]').click();update()});
    const progress=size?'<progress value="'+Math.min(nn,size)+'" max="'+size+'" aria-label="已交份數"></progress>':'';
-   setView(main(caption,receipt)+'<div class="caWaiting"><strong>'+reminder+'</strong>'+progress+'<p>已登記 '+joined+' 人</p></div>',hint,caption+'，'+receipt+'，'+reminder);return
+   setView(main(caption,receipt)+'<div class="caWaiting"><strong>'+reminder+'</strong>'+progress+'<p>'+(first?'在線實到 ':'已登記 ')+joined+' 人</p></div>',hint,caption+'，'+receipt+'，'+reminder);return
   }
   if(!nn){setView(main(caption,receipt)+'<div class="caWaiting">已揭答，未收到本題作答。</div>','請以口頭提問核對理解。',caption+'未收到作答');return}
   const k=first?s.ok:s.both;
@@ -6324,7 +6418,7 @@ function createResponseBoard(){
   let short='';
   if(t){
    if(cur===7||cur===14){
-    const p=cur===7?'A':'C',n=LiveStat[p](t).n,size=LiveStat.expected(t);
+    const p=cur===7?'A':'C',stats=p==='A'?roll8(t):LiveStat.C(t),n=stats.n,size=p==='A'?stats.size:LiveStat.expected(t);
     short=t.reveal?.[p]?'看分布':t.open?.[p]?'已交 '+n+(size?'/'+size:''):'待開放'
    }else if(cur>=8&&cur<=12){const pr=LiveStat.P(t);short='基礎 '+pr.b+(pr.help.length?'　求助 '+pr.help.length:'')}
    else if(cur===0)short='登記 '+LiveStat.logged(t)
@@ -6434,6 +6528,7 @@ addEventListener('hashchange', fromHash);
      if(gap)return pick(gap,'error');
      return pick(q('#exportLocal[data-required=yes]'),'action');
    }
+   if(n===8&&q('.lookup8:not([data-viewed])')&&!q('#partA input:checked')&&visible(q('.lookup8')))return task(q('.guide8'),q('.choices8'));
    for(const row of part.querySelectorAll('.opts')){
      if(!row.querySelector('input:checked'))return task(row.parentNode.querySelector('.qtext'),row);
    }
