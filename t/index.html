@@ -3920,6 +3920,18 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
  [data-leaf].comparePage .paths4>div{grid-template-columns:1fr auto;gap:3px;padding:8px}
  [data-leaf].comparePage .paths4 span{grid-row:2;grid-column:1/-1;font-size:16px}
 }
+
+/* File Explorer: scaled copy of the selected HTML page. */
+[data-leaf].fixPage .winPeek8{display:grid;grid-template-rows:auto 1fr;min-width:0}
+[data-leaf].fixPage .winPeek8 .peekLabel8{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-leaf].fixPage .winPeek8 #extract8:has(.fileThumb7){position:relative;min-height:0;margin:0;background:var(--az-white)}
+[data-leaf].fixPage .winPeek8 .fileThumb7{position:absolute;inset:0;display:block;overflow:hidden;margin:0;width:100%;height:100%;min-height:0;background:white;cursor:zoom-in;border:0;box-shadow:none;padding:0;border-radius:0}
+[data-leaf].fixPage .fileThumb7 iframe{display:block;position:absolute;inset:0 auto auto 0;width:222.22%;height:222.22%;max-width:none;transform:scale(.45);transform-origin:0 0;border:0;pointer-events:none}
+[data-leaf].fixPage .winPeek8 .fileThumb7:is(:hover,:focus-visible){outline:3px solid var(--az-blue);outline-offset:-3px}
+@media(max-width:560px){
+ [data-leaf].fixPage .winPeek8 .peekLabel8{font-size:13px}
+ [data-leaf].fixPage .fileThumb7 iframe{width:285.71%;height:285.71%;transform:scale(.35)}
+}
 </style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
@@ -4108,7 +4120,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
      <button type="button" data-read8="2" aria-pressed="false" aria-controls="extract8"><svg viewBox="0 0 22 24" width="23" height="24" aria-hidden="true"><path fill="#fff" stroke="#8595a2" d="M3 1H13L19 7V23H3Z"/><path fill="#d9e5f0" stroke="#8595a2" d="M13 1V7H19"/><path stroke="#1267b1" stroke-width="1.7" fill="none" d="M8 11L4 14.5L8 18M14 11L18 14.5L14 18M12 10L10 19"/></svg><span>events.html</span></button>
      <button type="button" data-read8="0" aria-pressed="false" aria-controls="extract8"><svg viewBox="0 0 22 24" width="23" height="24" aria-hidden="true"><path fill="#fff" stroke="#8595a2" d="M3 1H13L19 7V23H3Z"/><path fill="#d9e5f0" stroke="#8595a2" d="M13 1V7H19"/><path stroke="#1267b1" stroke-width="1.7" fill="none" d="M8 11L4 14.5L8 18M14 11L18 14.5L14 18M12 10L10 19"/></svg><span>index.html</span></button>
      </div>
-     <div class="winPeek8"><div class="winCol8 peekLabel8">預覽</div><p id="extract8" role="status"></p></div>
+     <div class="winPeek8"><div class="winCol8 peekLabel8">預覽</div><div id="extract8"></div></div>
     </div>
    </div>
    <div class="actions8"><button type="button" id="apply8">套用並測試</button><span id="tipFix8">在黃色框填入檔名，也可按 Enter 測試。</span></div>
@@ -5647,12 +5659,7 @@ function setupRepair8(){
  const preview=one('.preview8'),desk=one('.desk8'),apply=one('#apply8');
  const [home,school,events]=F3,broken='workshop.html';
  const samples=sheet.querySelectorAll('[data-read8]'),extract=one('#extract8');
- const excerpts=F3.map((file,i)=>{
-  const doc=document.createElement('template');
-  doc.innerHTML=D.body[file];
-  const pick=['.mcLead, li:first-child','h2:nth-of-type(2), li','.mcLead, .mcEvent strong'][i];
-  return Array.from(doc.content.querySelectorAll(pick),e=>e.textContent.trim()).join(i===1?'　':'\n');
- });
+ let showingFile=false;
  const originalMenu=[home,school,events];
  let menus,phase,source;
  const css=D.startCss+' :root{--ink-school:#123b5d;--paper-school:#fff;--gold-school:#ffda89;--blue-school:#e9f1f6;--red-school:#af6124}nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;background:var(--ink-school);padding:6px 8px;margin-top:8px}nav a{color:var(--paper-school);font-weight:bold;font-size:clamp(16px,3.5vw,22px);padding:6px 8px;text-underline-offset:4px}nav a[aria-current=page]{color:var(--gold-school)}nav a:hover,nav a:focus-visible{outline:3px solid var(--gold-school)}h1{margin:8px 0}';
@@ -5697,6 +5704,13 @@ function setupRepair8(){
   onBack(loc){orient(loc.file)}
  });
  sim.frame.title='測試三頁網站的選單';
+ sim.backBtn.addEventListener('click',e=>{
+  if(!showingFile)return;
+  e.stopImmediatePropagation();
+  clearPreview();
+  sim.rerender();
+  orient(sim.loc.file);
+ },true);
  equipSchoolPreview(sim);
  function say(text,tone=''){message.textContent=text;message.dataset.tone=tone;one('.mobileMsg8').textContent=tone?text:'';one('.mobileMsg8').dataset.tone=tone}
  function toDesk(){
@@ -5706,10 +5720,47 @@ function setupRepair8(){
  function toSite(){
   if(!podium&&innerWidth<=960)preview.scrollIntoView({block:'center',behavior:'instant'});
  }
- function clearPreview(){
-  extract.textContent='按檔名查看內容，找出工作坊的時間。';
+function clearPreview(){
+  if(showingFile){
+   showingFile=false;
+   one('.preview8 .siteTools3 strong').textContent='網站預覽';
+   sim.backBtn.setAttribute('aria-label','返回上一個網頁');
+   sim.frame.title='測試三頁網站的選單';
+  }
+  extract.replaceChildren('按檔名預覽網頁，找出「活動資訊」。');
   samples.forEach(b=>b.setAttribute('aria-pressed','false'));
   one('.peekLabel8').textContent='預覽';
+ }
+ function previewFile(file){
+  // Do not navigate the live simulator or write to its history, source or href.
+  const html=sim.o.page(file).html.replace(INJECT,'').replace('<nav>','<nav inert>');
+  const name=D.titles[file];
+  showingFile=true;
+  one('.peekLabel8').textContent='預覽　'+file;
+  const zoom=document.createElement('button');
+  zoom.type='button';
+  zoom.className='fileThumb7';
+  zoom.setAttribute('aria-label','放大預覽「'+name+'」');
+  zoom.title='放大預覽';
+  const mini=document.createElement('iframe');
+  mini.setAttribute('sandbox','');
+  mini.setAttribute('aria-hidden','true');
+  mini.tabIndex=-1;
+  mini.title=name+'縮圖';
+  mini.srcdoc=html;
+  zoom.append(mini);
+  zoom.onclick=()=>one('.preview8 [aria-expanded]').click();
+  extract.replaceChildren(zoom);
+  one('.preview8 .siteTools3 strong').textContent='檔案預覽';
+  sim.addr.classList.remove('bad');
+  const filename=document.createElement('b');
+  filename.textContent=file;
+  sim.addr.replaceChildren('我的網站/',filename);
+  sim.backBtn.disabled=false;
+  sim.backBtn.setAttribute('aria-label','返回連結測試');
+  sim.frame.title='檔案預覽：'+name;
+  sim.frame.srcdoc=html;
+  say('核對網頁標題，再把「活動資訊」的檔名填入黃色框。');
  }
  function labelSource(){
   one('.tab8 strong').textContent=source;
@@ -5753,15 +5804,14 @@ function setupRepair8(){
   if(F3.includes(name.toLowerCase())&&!F3.includes(name)){
    say('請按資料夾內的大小寫輸入檔名。','error');input.focus();return
   }
-  input.blur();menus[source][2]=name;
+  input.blur();clearPreview();menus[source][2]=name;
   sim.o.start=source;sim.reset();
   sim.click(menus[source][2],'活動資訊');
  }
  samples.forEach(b=>b.onclick=()=>{
   samples.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
   const idx=Number(b.dataset.read8);
-  one('.peekLabel8').textContent=F3[idx];
-  extract.textContent=excerpts[idx];
+  previewFile(F3[idx]);
   mark(1);
  });
  input.addEventListener('click',()=>{if(phase==='repair')mark(2)});
