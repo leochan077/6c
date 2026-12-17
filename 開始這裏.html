@@ -3942,7 +3942,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
   <div class="wrap">
     <h2 class="pt" tabindex="-1"><span class="no">4</span>比較兩個版本</h2>
     <div class="azCompareBrief"><p class="task"><b>任務</b><span><span id="guide4" role="status">從「學校介紹」找「活動資訊」，比較兩版的路線。</span></span></p>
-    <dialog class="ask45" id="mission4"><h2>嘗試此網的第二版本</h2><p>從「學校介紹」出發，找出「活動資訊」。</p><p class="aim4">比一比，兩個版本最少各要換頁幾次？</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>版本 B 省去了哪一步？</h2>
+    <dialog class="ask45" id="mission4"><h2>嘗試觀察兩個不同的模擬網站</h2><p>先試網站的版本 A，再試版本 B。兩者都從「學校介紹」出發，再找出「活動資訊」。</p><p class="aim4">比一比，兩個版本最少各要換頁幾次？</p><button class="btn45" onclick="this.closest('dialog').close()">開始探索</button></dialog><dialog class="ask45" id="questions4"><h2>版本 B 省去了哪一步？</h2>
  <div class="paths4" aria-label="兩個版本的最短路線">
   <div><b>版本 A</b><span>學校介紹 → <strong>首頁</strong> → 活動資訊</span><small>最少 2 次</small></div>
   <div><b>版本 B</b><span>學校介紹 → 活動資訊</span><small>最少 1 次</small></div>
@@ -4446,10 +4446,7 @@ function lessonPopup(section){document.querySelectorAll('.ask45[open]').forEach(
  const task=document.getElementById('mission4')
  if(!task.dataset.seen){
    const hasA=!!s2.firstRoute;
-   task.querySelector('h2').textContent=hasA?'嘗試此網的第二版本':'試走兩個版本';
-   task.querySelector('button').textContent=hasA?'試試版本 B':'開始比較';
-   if(hasA)task.querySelector('.aim4').textContent='同樣從「學校介紹」找「活動資訊」。比一比，兩個版本最少各要換頁幾次？';
-   task.querySelector('p').textContent=hasA?'剛才，你要先回首頁，才能找到「活動資訊」。換了設計，還需要這一步嗎？':'先試版本 A，再試版本 B。兩次都從「學校介紹」出發，找出「活動資訊」。';
+   task.querySelector('button').textContent=hasA?'已試版本 A，接着試版本 B':'先試版本 A';
 
    task.dataset.seen='1';
    task.addEventListener('close',()=>{
