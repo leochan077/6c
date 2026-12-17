@@ -4020,6 +4020,18 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 #stage .check9 .counts9:has(#grade9:not([hidden])){justify-content:space-between}
 #stage .check9 #grade9{gap:32px}
 </style><style>
+[data-leaf="9"] .studioNew.azStudio .duoNew[hidden]{display:none!important}
+[data-leaf="9"] .pair9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+[data-leaf="9"] .pane9{position:relative;background:var(--az-white);border:2px solid var(--az-deep);box-shadow:4px 4px 0 var(--az-line)}
+[data-leaf="9"] .head9{background:var(--az-deep);color:white;display:flex;align-items:center;gap:16px;padding:10px 16px;font-size:1.13em}
+[data-leaf="9"] .head9 code{font:600 .9em var(--az-code);color:white;letter-spacing:0;background:none}
+[data-leaf="9"] .head9 small{margin-left:auto;color:var(--az-gold)}
+[data-leaf="9"] .pair9 iframe{display:block;width:100%;height:clamp(274px,44vh,425px);border:0;background:white}
+#stage [data-leaf="9"] .pair9 iframe{height:323px}
+[data-leaf="9"] .labStep small{color:var(--az-blue);font-weight:700}
+[data-leaf="10"] .codeNew textarea::placeholder{color:#c7daf2;opacity:1;font:500 17px/1.6 var(--az-font)}
+@media(max-width:790px){.pg[data-leaf="9"] .pair9{grid-template-columns:1fr;gap:12px}.pg[data-leaf="9"] .pair9 iframe{height:180px}.pg[data-leaf="9"] .head9{gap:8px}}
+</style><style>
 /* Keep the arrow and its working area outside the scaled projection. */
 #lessonCue,#lessonCue *{pointer-events:none!important;user-select:none!important}
 #lessonCue{position:fixed!important;margin:0!important;z-index:2147483000;padding:0!important;border:none!important;background:transparent!important;overflow:visible!important;box-shadow:none!important;box-sizing:border-box;--cue-line:#ef9c0b;--cue-light:#ffcb37;--cue-ink:#203355}
@@ -4270,7 +4282,7 @@ body:has(.pg.on[data-leaf="15"]) #pager #nextBtn:disabled{display:none}
 
 <section class="screen " data-title="跟老師做：完成首頁和學校介紹的導覽選單" data-stage="3" data-min="3" data-leaf="9"><div class="unitNew"><h2 class="st">跟老師做：完成首頁和學校介紹的導覽選單</h2><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
-<section class="screen " data-title="基礎：完成活動資訊頁的選單" data-stage="3" data-min="7" data-leaf="10"><div class="unitNew"><h2 class="st">基礎：完成活動資訊頁的選單</h2><div class="tr"><div class="timer" data-sec="420" data-label="練習" data-warn="180" data-warn-text="先完成三頁互通"></div></div><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
+<section class="screen " data-title="基礎：自行編寫「活動資訊」的導覽選單" data-stage="3" data-min="7" data-leaf="10"><div class="unitNew"><h2 class="st">基礎：自行編寫「活動資訊」的導覽選單</h2><div class="tr"><div class="timer" data-sec="420" data-label="練習" data-warn="180" data-warn-text="先完成三頁互通"></div></div><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
 <section class="screen " data-title="提高：用 &lt;nav&gt; 標示導覽區" data-stage="3" data-min="3" data-leaf="11"><div class="unitNew"><h2 class="st">提高：用 &lt;nav&gt; 標示導覽區</h2><span class="livechip" data-live="P"></span><div class="studioNew"></div></div></section>
 
@@ -4451,7 +4463,7 @@ function go(i, back) {
   $$('.chip', chips).forEach((c, k) => { c.classList.toggle('on', k === st && !sc.classList.contains('cover')); c.classList.toggle('done', k < st); });
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===screens.length-1;
   $('#counter').textContent = (cur + 1) + ' / ' + screens.length;
-  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "首頁兩格，學校介紹三格", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
+  const g = ["核對學號", "找出校長資料在哪一欄", "換個起點，留意經過哪些頁面", "兩版最少各換幾次頁？", "三頁之間怎樣直達？", "把地名和方向對應到連結", "試按、修正、再試", "先核對頁面，再選完整檔名", "完成兩頁後，比較兩頁的頂部", "獨立完成，再試走一圈", "選做・未完成可留在第 10 頁", "選做・未完成可留在第 10 頁", "從首頁開始，反方向再試三步", "用錯例說明三條規則", "兩分鐘獨立作答，一分鐘核對交件"][cur];
   $('#goal').textContent = g;
   $('#goal').style.fontSize = g.length > 44 ? '14.5px' : '';
   $('#ribbon').style.visibility = sc.hasAttribute('data-noribbon') ? 'hidden' : 'visible';
@@ -4489,8 +4501,8 @@ function tipForLesson(i){
  ['逐步揭示路牌，不急着說出檔名。','地名讓人認出甚麼？箭頭相當於哪個部分？','連結文字讓人辨認，href 指定目的頁。','混淆時遮住檔名，再讓學生讀連結。'],
  ['套用修改後，請學生再按「活動資訊」，核對標題。看完小結才翻到第 8 頁。','為甚麼文字正確仍開不到？','目的檔案不存在。按資料夾的完整檔名修正。','若只改文字，請他對照實際開啟的檔名。'],
  ['實到按在線學號計算。請學生先預覽，再獨立作答。','另一個網站把「學校介紹」存為 school.html，連結要怎樣改？','href 改填 school.html，連結文字可保持不變。','A 選項混淆頁名，B 漏副檔名，D 開錯頁。按最多人錯的項目補講。'],
- ['示範一格再停下，讓學生跟做。','學校介紹這頁的「首頁」應該填哪個檔名？','index.html。看目的頁決定檔名。','完成兩頁後，試按「活動資訊」，留最後一條連結給學生。'],
- ['先獨立補齊，再從活動資訊出發。','你怎樣證明三頁可以互通？','核對每頁的選項和次序，再沿指定路線試按。','先看求助，再看未通過項目。時間不足優先完成基礎。'],
+ ['示範一格再停下，讓學生跟做。','學校介紹這頁的「首頁」應該填哪個檔名？','index.html。看目的頁決定檔名。','比較兩頁的頂部，讓學生指出「活動資訊」欠缺導覽選單。'],
+ ['留時間讓學生自行寫三條連結，再從「活動資訊」試走。','你怎樣證明三頁可以互通？','核對每頁的選項和次序，再沿指定路線試按。','先看求助，再看未通過項目。時間不足優先完成基礎。'],
  ['先加標籤，再預測、切換和解釋。','為甚麼「返回首頁」沒有變色？','它在 nav 外。樣式由 nav a 套用，href 仍然決定去向。','暫停樣式試按，分辨標籤、樣式與連結。'],
  ['看四頁狀態，提醒更新所有舊頁。','新頁可以返回首頁，是否足夠？','還要從舊頁直接到新頁。四頁的選單都要更新。','抽查一條非首頁的路線。未完成基礎可繼續第 10 頁。'],
  ['學生試走另外三條路線，老師巡視及回應求助。','怎樣知道到達了正確的一頁？','核對所按的選項與新頁標題。','先幫未完成基礎的學生，已完成者可檢查新頁。'],
@@ -5365,7 +5377,7 @@ function studio(step,root,teacher){
  const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
  const btn=(host,text,fn,cls='')=>{const a=el('button',cls,text);a.type='button';a.onclick=fn;host.append(a);return a};
  const link=(i,h=files[i])=>'<a href="'+h+'">'+name(i)+'</a>';
- const goals={9:'讓首頁和學校介紹的選單相同。',10:'三頁的選單相同，能直接往返。',11:'nav a { background:#185345; color:white; }',12:'更新四頁的選單，再從首頁往返交通指南。'};
+ const goals={9:'先完成兩頁，再比較。',10:'三頁的選單相同，能直接往返。',11:'nav a { background:#185345; color:white; }',12:'更新四頁的選單，再從首頁往返交通指南。'};
  root.dataset.lesson=n;root.classList.add('azStudio');
  if(n===12&&!d.added&&!src[3].html.trim()){
   root.innerHTML='<div class="addPage"><div class="fileStrip"><span>首頁<code>index.html</code></span><span>學校介紹<code>about.html</code></span><span>活動資訊<code>events.html</code></span></div><p>嘉年華網站要加一頁「交通指南」。原來三頁的選單需要怎樣改？</p></div>';
@@ -5418,6 +5430,50 @@ function studio(step,root,teacher){
   const line=ta.value.slice(0,loc[0]).split('\n').length-1;
   ta.scrollTop=Math.max(0,(line-1)*parseFloat(getComputedStyle(ta).lineHeight));
  }
+// 第 9 頁只對照活動頁的原貌，不改寫學生在下一頁的作品。
+ let compare9=null,showPair9=n===9&&!src[2].html.trim();
+ function pair9(on){
+  if(!on&&!compare9)return;
+  q('.duoNew').hidden=on;
+  if(!on){compare9.remove();compare9=null;return}
+  if(compare9)return;
+  compare9=el('div','pair9');
+  end.before(compare9);
+  for(const i of [1,2]){
+   const panel=el('div','pane9'),head=el('div','head9');
+   head.append(el('strong','',name(i)),el('code','',files[i]));
+   if(i===2&&src[2].html.trim())head.append(el('small','','修改前'));
+   const page=el('iframe');page.title=name(i)+'頁面對照';
+   page.setAttribute('sandbox','allow-same-origin');
+   page.onload=()=>{
+    const doc=page.contentDocument;
+    if(!doc?.body)return;
+    const style=doc.createElement('style');
+    style.textContent='body{font-size:17px!important;margin:7px 12px!important;padding:0!important}body a{display:inline-block;margin:0 8px 0 0;font-weight:700}h1{margin:9px 0 5px!important;font-size:26px!important}body .band9{box-sizing:border-box;min-height:42px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 10px;border:3px solid #e4a100;background:#fff8dd}body .band9:empty{border:3px dashed #bc4726;background:#fff5ed}body .band9:empty:before{content:"？";margin:auto;color:#a5391f;font-size:22px;font-weight:800}body table{margin-top:8px}body th,body td{padding-block:3px}';
+    doc.head.append(style);
+    const strip=doc.createElement('div');strip.className='band9';
+    for(const node of [...doc.body.childNodes]){
+     if(node.nodeName==='H1')break;
+     if(node.nodeType===1||node.textContent.trim())strip.append(node)
+    }
+    doc.body.prepend(strip);
+    doc.addEventListener('click',ev=>{
+     const a=ev.target.closest('a');if(!a)return;ev.preventDefault();
+     const dest=files.indexOf(a.getAttribute('href'));
+     if(dest<0)return;
+     showPair9=false;preview(dest);notify('')
+    });
+   };
+   page.srcdoc=Lab.compile(i,i===2?{html:'',css:''}:undefined,false).doc;
+   panel.append(head,page);compare9.append(panel)
+  }
+ }
+ function compareGuide9(){
+  guide('比較兩頁的頂部。「活動資訊」少了甚麼？');
+  btn(cue,'查看代碼',()=>{showPair9=false;draw(1)});
+  if(teacher||maxPage()>=9)btn(cue,'第 10 頁　自己動手',()=>go(9),'accent');
+  else cue.append(el('small','','下一頁，換你來寫選單。'))
+ }
  function labelFile(i){
   const title=q('.barNew b');
   title.replaceChildren(el('span','','預覽'),el('code','',files[i]));
@@ -5438,7 +5494,7 @@ function studio(step,root,teacher){
  }
  function preview(i){
   at=i;labelFile(i);
-  let doc=Lab.compile(i,undefined,n!==9).doc;
+  let doc=Lab.compile(i,undefined,n!==9&&n!==10).doc;
   if(n===11&&(!d.css||paused))doc=doc.replace(/nav a \{/g,'nav.disabledDemo a {');
   frame.srcdoc=doc
  }
@@ -5469,6 +5525,7 @@ function studio(step,root,teacher){
  function changed(v){
   const old=src[edit].html;
   if(old===v)return;
+  if(n===9&&!src[2].html.trim())showPair9=true;
   src[edit].html=v;Lab.persist();note='';
   const c=row(edit);
   for(const k of Object.keys(d.seen)){
@@ -5527,6 +5584,7 @@ function studio(step,root,teacher){
    }
   }
   if(!s&&p.pending===edit)s='檔名齊全。請跟首頁的選項次序排列。';
+  if(n===10&&edit===2&&!src[2].html.trim())s='依次寫出「首頁」、「學校介紹」和「活動資訊」，每行一條。';
   const inputs=Array.from(code.querySelectorAll('input'));
   let index=-1;
   for(const a of inputs){
@@ -5546,7 +5604,7 @@ function studio(step,root,teacher){
     s='第 '+ta.value.slice(0,offset).split('\n').length+' 行　'+s
    }
   }
-  if(ta&&s&&!loc){
+  if(ta&&s&&!loc&&ta.value.trim()){
    const pos=/還欠/.test(s)?ta.value.length:Math.max(0,ta.value.search(/<\/?nav\b/i));
    loc=[pos,Math.min(pos+5,ta.value.length)]
   }
@@ -5577,7 +5635,7 @@ function studio(step,root,teacher){
   const todo=n===12?[0,1,2,3].find(i=>!full(i)):n===11?[0,1,2].find(i=>!z.wrapped(i)):p.pending;
   const finalAction=teacher?'核對':'記錄';
   const idx=level&&n!==11&&ok&&!missing&&(teacher||z[level]&&rec[level])?3:n===9?(p.parts[0].issue?0:ok?2:1):n===11?(!z.scope?0:!d.pred?1:!d.css?2:!d.explained?3:4):!ok?0:missing?1:2;
-  paintRail(n===9?['首頁','學校介紹','預覽']:n===11?['框起選單','預測','切換樣式','解釋']:n===12?['更新四頁','來回測試',finalAction]:['補齊連結','試走三步',finalAction],idx);
+  paintRail(n===9?['首頁','學校介紹','比較兩頁']:n===11?['框起選單','預測','切換樣式','解釋']:n===12?['更新四頁','來回測試',finalAction]:['寫出三條連結','試走三步',finalAction],idx);
   Array.from(tabs.children).forEach((tab,i)=>{
    const done=n===12?full(i):n===11?z.wrapped(i):!p.parts[i].issue&&p.pending!==i;
    tab.classList.toggle('doneTab',done);tab.classList.toggle('selected',i===edit);
@@ -5588,7 +5646,9 @@ function studio(step,root,teacher){
    tab.setAttribute('aria-label',name(i)+' '+files[i]+(done?' 已完成':'')+(edit===i?' 編輯中':''))
   });
   if(n===9){
-   if(ok)guide(at===2?'看看「活動資訊」的選單。和前兩頁相比，哪裏一樣？哪裏不同？':'兩頁選單都填好了。在預覽按「活動資訊」，看看少了甚麼。');
+   pair9(ok&&showPair9);
+   if(ok&&showPair9)compareGuide9();
+   else if(ok)guide('兩頁的導覽選單都完成了。比較「學校介紹」和「活動資訊」的頁首。','比較兩頁',()=>{showPair9=true;notify('')});
    else if(!p.parts[0].issue&&edit===0)guide('首頁完成。下一頁也要有相同的選單。','編輯學校介紹',()=>draw(1));
    else if(!p.parts[1].issue&&edit===1)guide('「學校介紹」已完成。回到首頁補齊選單。','編輯首頁',()=>draw(0));
    else guide('編輯「'+name(edit)+'」的代碼。可以參考分頁上的「檔案名稱」，填好每個超連結代碼。')
@@ -5607,10 +5667,9 @@ function studio(step,root,teacher){
   }else if(!ok){
    const i=n===12?todo:p.pending;
    if(n===10&&i!==2&&i>=0)guide('先修正「'+name(i)+'」的選單，再測試三頁。',i!==edit?'前往修改':'',()=>draw(i));
-   else if(n===10&&edit!==2)guide('請回到活動資訊完成連結。','編輯活動資訊',()=>draw(2));
+   else if(n===10&&edit!==2)guide('參考這頁的選單，再回「活動資訊」編寫三條連結。','編輯活動資訊',()=>draw(2));
    else if(n===10){
-    const hasAbout=row(2).items.some(([l,h])=>l===1&&h===1);
-    guide(!hasAbout?'填上「學校介紹」的檔名，再寫出「活動資訊」整條連結。':!row(2).items.some(([l])=>l===2)?'在「學校介紹」下面另起一行，寫出「活動資訊」的連結。':'按「核對選單」，對照首頁修正連結。')
+    guide('在「活動資訊」頁自行寫出三條超連結，名稱和次序要跟前兩頁相同。')
    }
    else if(!shared)guide('在首頁的選單末尾加上「交通指南」連結。若有 </nav>，就寫在它前面。',edit!==0?'回首頁編輯':'',()=>draw(0));
    else guide(edit===todo?'按「沿用首頁選單」，再核對四個選項。':'把首頁的四個選項同步到其餘分頁。',edit!==todo?'編輯'+name(todo):'',()=>draw(todo));
@@ -5619,12 +5678,12 @@ function studio(step,root,teacher){
    else guide('請在預覽的選單按「'+name(to)+'」，核對目的頁的標題。');
   }else guide(teacher?'測試成功。請學生用自己的網頁再走一次。':z[level]&&rec[level]?'已記錄。可以重看作品，或按老師指示繼續。':'測試通過。按「記錄完成」保存結果。');
   message.replaceChildren(el('span','',note||s||(n===11&&!z.wrapped(edit)?'將開頭和結尾加在選單外。':n===12&&!full(edit)?'這頁的選項或次序尚未與首頁一致。':'✓ 這頁的連結正確。')));
-  const gap=s&&(/還欠|還是空的/.test(s)||(n===9&&pendingInput&&!pendingInput.value.trim()));
+  const gap=s&&(!src[edit].html.trim()||/還欠|還是空的/.test(s)||(n===9&&pendingInput&&!pendingInput.value.trim()));
   message.classList.toggle('trouble',!!s&&!gap&&!note);
   message.classList.toggle('waiting',!!gap||!!note&&!note.startsWith('✓')||!s&&(n===11&&!z.wrapped(edit)||n===12&&!full(edit)));
   if(loc&&s)btn(message,'定位',()=>locate(ta,loc)).prepend(icon('locate'));
   if(q('.azNextField'))q('.azNextField').disabled=!pendingInput;
-  if(ta)ta.setAttribute('aria-invalid',String(!!s&&!/還欠|還是空的/.test(s)));
+  if(ta)ta.setAttribute('aria-invalid',String(!!s&&!gap));
   if(message.textContent.startsWith('✓ ')){
    const label=message.firstElementChild;
    label.textContent=label.textContent.slice(2);label.prepend(icon('tick'))
@@ -5666,7 +5725,7 @@ function studio(step,root,teacher){
    if(n>10&&(!z.b||!rec.b)&&p.ready)btn(end,'回第 10 頁記錄',()=>go(9)).dataset.needBase='yes';
   }
   if(student)btn(end,rec.help?'取消求助':'需要協助',async()=>{await save('P/'+sk(me),{help:!rec.help,t:Date.now()},null,'',true);status()},'askHelp').setAttribute('aria-pressed',String(!!rec.help));
-  root.dataset.hintStep=n===9?(ok?(at===2?'compare':'preview'):'edit'):!ok?'edit':n===11?(needsStyle?'scope':'finish'):missing?'preview':'finish';
+  root.dataset.hintStep=n===9?(ok&&showPair9?'compare':'edit'):!ok?'edit':n===11?(needsStyle?'scope':'finish'):missing?'preview':'finish';
   markPreview();restore?.()
  }
  function draw(i){
@@ -5690,6 +5749,7 @@ function studio(step,root,teacher){
    if(teacher)btn(tools,'示範下一格',()=>{if(pendingInput){pendingInput.value=files[+pendingInput.dataset.idx];pendingInput.oninput()}},'demoCell')
   }else{
    const ta=el('textarea');ta.spellcheck=false;ta.wrap='off';ta.autocapitalize='off';ta.autocomplete='off';
+   if(n===10&&i===2)ta.placeholder='在這裏輸入導覽選單的代碼';
    ta.onscroll=()=>{marks.style.transform='translateY(-'+ta.scrollTop+'px)'};ta.setAttribute('aria-label',name(i)+'的選單程式碼');ta.value=src[i].html;ta.oninput=()=>changed(ta.value);code.append(ta);
    if(n===10)btn(tools,'核對選單',()=>{const p=Lab.progress();checkAttempt(p);notify(p.ready?'✓ 三頁選單一致。試按預覽的選單。':p.parts[edit].issue?'':'還要檢查「'+name(p.pending)+'」的選項及次序。');if(!p.ready)q('.msgNew button')?.click()});
    if(n===11)btn(tools,'暫停樣式',()=>{paused=!paused;preview(edit);notify(!paused?'已還原樣式。':'暫停樣式，試按連結，仍然可以換頁。')},'switchScope');
@@ -6221,7 +6281,7 @@ if (LV) {
 
 const Lab=(()=>{
  const files=Object.keys(D.titles);
- const blank=()=>files.map((f,i)=>({html:i===3?'':files.slice(0,i===2?2:3).map((h,k)=>'<a href="'+((i===0&&k===0||i===2&&k===0)?h:'')+'">'+D.titles[h]+'</a>').join('\n')+(i===2?'\n':''),css:'nav a { background:#185345; color:white; padding:4px; }'}));
+ const blank=()=>files.map((f,i)=>({html:i>=2?'':files.slice(0,3).map((h,k)=>'<a href="'+(i===0&&k===0?h:'')+'">'+D.titles[h]+'</a>').join('\n'),css:'nav a { background:#185345; color:white; padding:4px; }'}));
  let key='',pages=blank(),which=0,field='html',at=0,trail=[],undo=null,tick=0,volatile=false;
  function load(){
   const k='6C-practice-dec15:'+'demo-teacher';
@@ -6229,6 +6289,8 @@ const Lab=(()=>{
 
   key=k; pages=blank();which=0;field='html';undo=null;volatile=false;
   try{const x=JSON.parse(sessionStorage.getItem(k));if(Array.isArray(x)&&x.length===4&&x.every(a=>typeof a.html==='string'&&typeof a.css==='string'))pages=x}catch{volatile=true}
+  try{if(!volatile&&!sessionStorage.getItem(k+':eventsBlank')&&pages[2].html==='<a href="index.html">首頁</a>\n<a href="">學校介紹</a>\n')pages[2].html='';
+  if(!volatile)sessionStorage.setItem(k+':eventsBlank','1')}catch{volatile=true}
  }
  function save(){try{sessionStorage.setItem(key,JSON.stringify(pages));volatile=false}catch{volatile=true}}
  function compile(i,source,showBodyExample=true){
@@ -6542,6 +6604,7 @@ addEventListener('hashchange', fromHash);
  }
  function studio(q,n){
    const box=q('.studioNew'),step=box.dataset.hintStep;
+   if(step==='compare')return pick(q('.labStep span'));
    const add=q('.addPage button'),act=q('.labStep button.accent');
    if(add||act)return pick(add||act,'action');
    if(q('.labStep button'))return task(q('.labStep>span'),q('.labStep'));
@@ -6549,7 +6612,6 @@ addEventListener('hashchange', fromHash);
      const ready=q('.confirmWork:enabled');
      return ready?pick(ready,'action'):pick(q('[data-need-base]'),'action');
    }
-   if(step==='compare')return pick(q('.labStep span'));
    if(step==='preview'){
      const frame=q('.duoNew iframe');
      return previewLink(frame,n===9?'events.html':null)||pick(q('.labStep span'));
